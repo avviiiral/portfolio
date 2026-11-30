@@ -455,6 +455,11 @@ def main() -> int:
                 errors.append(f"index.html: referenced file missing: {ref}")
 
 
+    homepage_source = (ROOT / "index.html").read_text(encoding="utf-8") if (ROOT / "index.html").is_file() else ""
+    for required in ('data-scene-section', 'data-three-scene', 'assets/js/three-d-scene.js', '/assets/3d-experience-poster.svg'):
+        if required not in homepage_source:
+            errors.append(f"index.html: missing homepage 3D progressive-enhancement marker {required}")
+
     # Progressive-enhancement contract for the 3D service page.
     three_d_page = ROOT / "services" / "3d-scroll-websites" / "index.html"
     if not three_d_page.is_file():
