@@ -1,4 +1,4 @@
-# Keep public pages crawlable; utility pages declare noindex in their HTML.
+# Public HTML pages and assets are crawlable by search and answer engines.
 User-agent: *
 Allow: /
 

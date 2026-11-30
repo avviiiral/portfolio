@@ -32,7 +32,7 @@ class Page(HTMLParser):
         self.stack, self.problems = [], []
         self.ids, self.links, self.metas, self.imgs_missing_alt = [], [], {}, 0
         self.title, self._in_title, self.h1 = "", False, 0
-        self.canonical, self.blank_without_noopener = None, []
+        self.canonical, self.canonical_count, self.blank_without_noopener = None, 0, []
         self._ld, self._in_ld = [], False
 
     def handle_starttag(self, tag, attrs):
@@ -53,6 +53,7 @@ class Page(HTMLParser):
             if key:
                 self.metas[key] = a.get("content", "")
         elif tag == "link" and a.get("rel") == "canonical":
+            self.canonical_count += 1
             self.canonical = a.get("href")
         elif tag == "img":
             if "alt" not in a:
@@ -350,8 +351,8 @@ def main() -> int:
             errors.append(f"{rel}: {pg.h1} <h1> elements (expected 1)")
         if not noindex:
             indexable.append(p)
-            if not pg.canonical:
-                errors.append(f"{rel}: missing canonical link")
+            if pg.canonical_count != 1:
+                errors.append(f"{rel}: expected exactly one canonical link, found {pg.canonical_count}")
             elif pg.canonical.rstrip("/") != url_for(p).rstrip("/"):
                 errors.append(f"{rel}: canonical {pg.canonical} does not match {url_for(p)}")
         errors += [f"{rel}: {m}" for m in pg.problems]
@@ -386,7 +387,10 @@ def main() -> int:
     sm = ROOT / "sitemap.xml"
     if sm.is_file():
         ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
-        listed = {e.text.strip() for e in ET.parse(sm).getroot().findall("s:url/s:loc", ns)}
+        locations = [e.text.strip() for e in ET.parse(sm).getroot().findall("s:url/s:loc", ns) if e.text]
+        listed = set(locations)
+        if len(locations) != len(listed):
+            errors.append("sitemap.xml: duplicate URL entries found")
         wanted = {url_for(p) for p in indexable}
         for missing in sorted(wanted - listed):
             errors.append(f"sitemap.xml: missing {missing}")
@@ -404,6 +408,14 @@ def main() -> int:
         expected_sitemap = f"Sitemap: {SITE}/sitemap.xml"
         if expected_sitemap not in directives:
             errors.append(f"robots.txt: missing {expected_sitemap}")
+        if "User-agent: *" not in directives or "Allow: /" not in directives:
+            errors.append("robots.txt: public crawl access must remain allowed")
+
+    llms = ROOT / "llms.txt"
+    if not llms.is_file():
+        errors.append("llms.txt not found")
+    elif "https://aviral-goyal.netlify.app/services/3d-scroll-websites/" not in llms.read_text(encoding="utf-8"):
+        errors.append("llms.txt: missing canonical 3D service URL")
 
     idx = ROOT / "index.html"
     favicon = ROOT / "favicon.svg"
@@ -453,6 +465,88 @@ def main() -> int:
                 continue
             if not (ROOT / ref.lstrip("/")).is_file():
                 errors.append(f"index.html: referenced file missing: {ref}")
+
+
+    homepage_source = (ROOT / "index.html").read_text(encoding="utf-8") if (ROOT / "index.html").is_file() else ""
+    for required in ('data-scene-section', 'data-three-scene', 'assets/js/three-d-scene.js', '/assets/3d-experience-poster.svg'):
+        if required not in homepage_source:
+            errors.append(f"index.html: missing homepage 3D progressive-enhancement marker {required}")
+
+    # Progressive-enhancement contract for the 3D service page.
+    three_d_page = ROOT / "services" / "3d-scroll-websites" / "index.html"
+    if not three_d_page.is_file():
+        errors.append("3D service page not found")
+    else:
+        three_d_source = three_d_page.read_text(encoding="utf-8")
+        for required in (
+            'data-three-scene',
+            'data-scene-section',
+            '/assets/3d-experience-poster.svg',
+            '"@type":"Service"',
+        ):
+            if required not in three_d_source:
+                errors.append(f"3D service page: missing progressive-enhancement/schema marker {required}")
+    three_d_css = ROOT / "services" / "three-d-scroll-websites.css"
+    if not three_d_css.is_file():
+        errors.append("3D service stylesheet not found")
+    else:
+        style_source = three_d_css.read_text(encoding="utf-8")
+        for required in ("@media(max-width:620px)", "@media(prefers-reduced-motion:reduce)"):
+            if required not in style_source:
+                errors.append(f"3D service stylesheet: missing responsive/accessibility rule {required}")
+
+    # The engineering figure is shared by both 3D pages. Its HTML must stay complete without
+    # JavaScript: a static drawing for each theme and a described, focusable control per layer.
+    scene_css = ROOT / "assets" / "css" / "engineering-scene.css"
+    if not scene_css.is_file():
+        errors.append("assets/css/engineering-scene.css not found")
+    else:
+        scene_style = scene_css.read_text(encoding="utf-8")
+        for required in ("scene-poster", "@media (max-width: 979px)", "@media (prefers-reduced-motion: reduce)", "--scene-ink"):
+            if required not in scene_style:
+                errors.append(f"engineering-scene.css: missing fallback/responsive rule {required}")
+    for rel in ("assets/3d-experience-poster.svg", "assets/3d-experience-poster-dark.svg"):
+        if not (ROOT / rel).is_file():
+            errors.append(f"{rel}: static drawing not found (run node scripts/render_scene_poster.mjs)")
+    for module in ("system-model.js", "system-renderer.js", "layer-inspector.js", "leader-lines.js"):
+        if not (ROOT / "assets" / "js" / "scene" / module).is_file():
+            errors.append(f"assets/js/scene/{module}: 3D scene module not found")
+    for rel, source in (("index.html", homepage_source), ("services/3d-scroll-websites/index.html", three_d_source if three_d_page.is_file() else "")):
+        page_ids = set(re.findall(r'\bid="([^"]+)"', source))
+        nodes = re.findall(r'<button\b[^>]*\bdata-scene-node="([^"]+)"[^>]*>', source)
+        if len(nodes) != 6:
+            errors.append(f"{rel}: expected 6 engineering layer controls, found {len(nodes)}")
+        for button in re.findall(r'<button\b[^>]*\bdata-scene-node="[^"]+"[^>]*>', source):
+            described = re.search(r'aria-describedby="([^"]+)"', button)
+            if not described or described.group(1) not in page_ids:
+                errors.append(f"{rel}: layer control without an existing aria-describedby target: {button[:80]}")
+    three_d_script = ROOT / "assets" / "js" / "three-d-scene.js"
+    if not three_d_script.is_file():
+        errors.append("3D scene module not found")
+    else:
+        scene_source = three_d_script.read_text(encoding="utf-8")
+        for required in (
+            "prefers-reduced-motion",
+            "IntersectionObserver",
+            "visibilitychange",
+            "saveData",
+            "deviceMemory",
+            "cdn.jsdelivr.net/npm/three@0.180.0",
+        ):
+            if required not in scene_source:
+                errors.append(f"3D scene module: missing fallback/performance guard {required}")
+    netlify_config = ROOT / "netlify.toml"
+    if not netlify_config.is_file() or 'publish = "."' not in netlify_config.read_text(encoding="utf-8"):
+        errors.append('netlify.toml: static site must publish the repository root')
+
+    lighthouse_config = ROOT / "lighthouserc.json"
+    if not lighthouse_config.is_file():
+        errors.append("lighthouserc.json not found")
+    else:
+        try:
+            json.loads(lighthouse_config.read_text(encoding="utf-8"))
+        except ValueError as exc:
+            errors.append(f"lighthouserc.json: invalid JSON: {exc}")
 
     if errors:
         print(f"{len(errors)} problem(s) found:")
