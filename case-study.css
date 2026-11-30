@@ -307,3 +307,27 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .architecture-case { overflow: visible !important; flex-wrap: wrap; }
   h1, h2, h3 { break-after: avoid; }
 }
+
+
+/* Case-study reading experience on narrow screens. */
+@media (max-width: 680px) {
+  main { width: 100%; max-width: 100%; padding: 18px 16px calc(72px + env(safe-area-inset-bottom)) !important; }
+  h1 { font-size: clamp(2.35rem, 11.5vw, 3.65rem) !important; line-height: 1.02; letter-spacing: -.065em !important; }
+  h2 { font-size: clamp(1.45rem, 7vw, 1.9rem) !important; line-height: 1.12; }
+  p, li { font-size: .94rem; line-height: 1.78; }
+  .grid { gap: 12px !important; }
+  .panel, .callout, .metric, .stack, .architecture, .result, .takeaway { margin: 14px 0 !important; }
+  .chips { gap: 7px; }
+  .chips span { max-width: 100%; overflow-wrap: anywhere; }
+  .architecture-case { scroll-snap-type: x proximity; }
+  .architecture-case > div { scroll-snap-align: start; }
+  pre { max-width: 100%; white-space: pre; -webkit-overflow-scrolling: touch; }
+  .actions { gap: 8px; }
+  .actions .btn { flex: 1 1 100%; min-height: 46px; }
+  .mode-toggle { right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); min-height: 42px; }
+  .to-top { right: 14px; bottom: 64px; }
+}
+@media (max-width: 380px) {
+  main { padding-inline: 14px !important; }
+  .panel, .callout, .metric, .stack, .architecture, .result, .takeaway { padding: 15px !important; }
+}
