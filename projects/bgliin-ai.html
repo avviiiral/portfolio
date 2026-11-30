@@ -352,6 +352,7 @@ pre {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/case-study.css">
+<link rel="stylesheet" href="/assets/css/page-scene.css">
 </head>
 <body>
 <script>
@@ -368,6 +369,24 @@ try {
 <h1>BGLIIN.AI</h1>
 <p class="lead">An industrial production-monitoring system designed to turn camera feeds into more useful, visible production information through computer vision and a web dashboard.</p>
 <div class="chips"><span>Python</span><span>YOLOv8</span><span>OpenCV</span><span>Django</span><span>Angular</span><span>GPU inference</span></div>
+<figure class="page-figure page-figure--wide" data-page-scene="bgliin" data-scene-mode="static">
+  <figcaption class="page-figure-caption">
+    <span class="page-figure-title">Plate 03 — Capture to dashboard</span>
+    <span class="page-figure-status" aria-hidden="true"><span class="page-figure-status-static">Axonometric · schematic</span><span class="page-figure-status-live">Live model · schematic</span></span>
+    <span class="visually-hidden">Drawing of the BGLIIN.AI signal path across five stations: cameras watching a conveyor, a frame-capture worker with frames advancing through a buffer, a GPU card running detection with a bracket around a product, a rack of Django service units, and an Angular dashboard screen.</span>
+  </figcaption>
+  <div class="page-figure-drawing" data-scene-viewport>
+    <img class="page-figure-poster page-figure-poster-light" src="/assets/posters/bgliin.svg" alt="" width="839" height="369" decoding="async">
+    <img class="page-figure-poster page-figure-poster-dark" src="/assets/posters/bgliin-dark.svg" alt="" width="839" height="369" loading="lazy" decoding="async">
+  </div>
+  <ul class="page-figure-keys" aria-label="Highlight a stage in the drawing">
+    <li><button class="page-figure-key" type="button" data-scene-link="cameras" data-scene-label="IP cameras" aria-pressed="false"><span>01 · RTSP</span>IP cameras</button></li>
+    <li><button class="page-figure-key" type="button" data-scene-link="capture" data-scene-label="Frame capture" aria-pressed="false"><span>02 · OpenCV</span>Frame capture</button></li>
+    <li><button class="page-figure-key" type="button" data-scene-link="detect" data-scene-label="Detection" aria-pressed="false"><span>03 · YOLOv8</span>Detection</button></li>
+    <li><button class="page-figure-key" type="button" data-scene-link="service" data-scene-label="Service layer" aria-pressed="false"><span>04 · Django</span>Service layer</button></li>
+    <li><button class="page-figure-key" type="button" data-scene-link="dashboard" data-scene-label="Dashboard" aria-pressed="false"><span>05 · Angular</span>Dashboard</button></li>
+  </ul>
+</figure>
 <div class="grid">
 <section class="panel"><h2>The problem</h2><p>Production teams need a clearer way to observe multiple camera feeds and derive product-counting signals without relying only on manual observation.</p></section>
 <section class="panel"><h2>The approach</h2><p>Separate camera capture, inference, and browser streaming responsibilities so that monitoring views and computer-vision processing can operate with fewer unnecessary dependencies on one another.</p></section>
@@ -419,4 +438,5 @@ try {
   syncThemeToggle();
 })();
 </script>
+<script type="module" src="/assets/js/page-scene.js"></script>
 </body></html>

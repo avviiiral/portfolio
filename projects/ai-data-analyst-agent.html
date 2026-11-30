@@ -352,6 +352,7 @@ pre {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/case-study.css">
+<link rel="stylesheet" href="/assets/css/page-scene.css">
 </head>
 <body>
 <script>
@@ -368,6 +369,24 @@ try {
 <h1>AI Data Analyst Agent</h1>
 <p class="lead">A Python and Streamlit project exploring how an AI-assisted interface can make data analysis more interactive and approachable.</p>
 <div class="chips"><span>Python</span><span>Streamlit</span><span>Data analysis</span><span>AI-assisted workflow</span></div>
+<figure class="page-figure page-figure--wide" data-page-scene="analyst" data-scene-mode="static">
+  <figcaption class="page-figure-caption">
+    <span class="page-figure-title">Plate 05 — Data to explanation</span>
+    <span class="page-figure-status" aria-hidden="true"><span class="page-figure-status-static">Axonometric · schematic</span><span class="page-figure-status-live">Live model · schematic</span></span>
+    <span class="visually-hidden">Drawing of the AI Data Analyst Agent workflow across five stations: a grid of dataset cells, a lens inspecting data quality, a Python calculation engine, an optional AI chip, and a Streamlit review screen.</span>
+  </figcaption>
+  <div class="page-figure-drawing" data-scene-viewport>
+    <img class="page-figure-poster page-figure-poster-light" src="/assets/posters/analyst.svg" alt="" width="839" height="320" decoding="async">
+    <img class="page-figure-poster page-figure-poster-dark" src="/assets/posters/analyst-dark.svg" alt="" width="839" height="320" loading="lazy" decoding="async">
+  </div>
+  <ul class="page-figure-keys" aria-label="Highlight a stage in the drawing">
+    <li><button class="page-figure-key" type="button" data-scene-link="dataset" data-scene-label="Dataset" aria-pressed="false"><span>01 · Input</span>Dataset</button></li>
+    <li><button class="page-figure-key" type="button" data-scene-link="inspect" data-scene-label="Inspect" aria-pressed="false"><span>02 · Quality</span>Inspect</button></li>
+    <li><button class="page-figure-key" type="button" data-scene-link="calculate" data-scene-label="Calculate" aria-pressed="false"><span>03 · Python</span>Calculate</button></li>
+    <li><button class="page-figure-key" type="button" data-scene-link="explain" data-scene-label="Explain" aria-pressed="false"><span>04 · Optional AI</span>Explain</button></li>
+    <li><button class="page-figure-key" type="button" data-scene-link="review" data-scene-label="Review" aria-pressed="false"><span>05 · Streamlit</span>Review</button></li>
+  </ul>
+</figure>
 <div class="grid">
 <section class="panel"><h2>The problem</h2><p>Data exploration often involves repeated steps: understanding columns, checking quality, selecting useful summaries, and translating findings into plain language.</p></section>
 <section class="panel"><h2>The approach</h2><p>Build an interactive application around a Python analysis workflow, using Streamlit to make the exploration process accessible through a browser-based interface.</p></section>
@@ -417,4 +436,5 @@ try {
   syncThemeToggle();
 })();
 </script>
+<script type="module" src="/assets/js/page-scene.js"></script>
 </body></html>

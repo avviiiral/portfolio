@@ -305,16 +305,8 @@ h1 {
   text-transform:uppercase;
 }
 .error-route::before { content:""; width:30px; height:1px; background:var(--page-accent); }
-.error-orbit {
-  position:relative;
-  display:grid;
-  place-items:center;
-  min-height:310px;
-}
-.error-orbit svg { width:min(100%,360px); height:auto; overflow:visible; }
-.error-orbit text { fill:var(--page-subtle); font:700 14px ui-monospace,monospace; letter-spacing:3px; }
-@media(max-width:760px) { .error-orbit { min-height:180px; } .error-orbit svg { width:220px; } }
 </style>
+<link rel="stylesheet" href="/assets/css/page-scene.css">
 </head>
 <body>
 <script>
@@ -343,18 +335,17 @@ try { if (localStorage.getItem("theme") === "dark") document.body.classList.add(
       </div>
       <div class="error-route">Requested route not found</div>
     </section>
-    <aside class="status-aside error-orbit" aria-hidden="true">
-      <svg viewBox="0 0 360 300" fill="none">
-        <circle cx="180" cy="150" r="108" stroke="currentColor" stroke-opacity=".18" stroke-width="1"/>
-        <circle cx="180" cy="150" r="78" stroke="currentColor" stroke-opacity=".28" stroke-width="1" stroke-dasharray="4 8"/>
-        <circle cx="180" cy="150" r="43" stroke="#6f9a7d" stroke-opacity=".65" stroke-width="2"/>
-        <path d="M180 23V65M180 235v42M53 150h42M265 150h42" stroke="currentColor" stroke-opacity=".28"/>
-        <path d="M180 107v43l29 18" stroke="#6f9a7d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="180" cy="150" r="5" fill="#6f9a7d"/>
-        <path d="M42 59h48M42 59l12-12M42 59l12 12M318 241h-48M318 241l-12-12M318 241l-12 12" stroke="currentColor" stroke-opacity=".36" stroke-width="2" stroke-linecap="round"/>
-        <text x="180" y="294" text-anchor="middle">NO ROUTE FOUND</text>
-      </svg>
-    </aside>
+    <figure class="page-figure page-figure--status" data-page-scene="notfound" data-scene-mode="static">
+      <figcaption class="page-figure-caption">
+        <span class="page-figure-title">Plate 404 — Route not found</span>
+        <span class="page-figure-status" aria-hidden="true"><span class="page-figure-status-static">Axonometric · schematic</span><span class="page-figure-status-live">Live model · schematic</span></span>
+        <span class="visually-hidden">Drawing of a route of tiles that stops at a missing tile. The lost tile floats above the gap, with a barrier and a flag on the far side.</span>
+      </figcaption>
+      <div class="page-figure-drawing" data-scene-viewport>
+        <img class="page-figure-poster page-figure-poster-light" src="/assets/posters/notfound.svg" alt="" width="484" height="247" decoding="async">
+        <img class="page-figure-poster page-figure-poster-dark" src="/assets/posters/notfound-dark.svg" alt="" width="484" height="247" loading="lazy" decoding="async">
+      </div>
+    </figure>
   </div>
 </main>
 <footer class="site-footer">Aviral Goyal · Full-stack development · AI/ML · Data analytics</footer>
@@ -377,5 +368,6 @@ try { if (localStorage.getItem("theme") === "dark") document.body.classList.add(
   sync();
 })();
 </script>
+<script type="module" src="/assets/js/page-scene.js"></script>
 </body>
 </html>

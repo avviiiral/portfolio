@@ -29,6 +29,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/services/three-d-scroll-websites.css">
 <link rel="stylesheet" href="/assets/css/engineering-scene.css">
+<link rel="stylesheet" href="/assets/css/page-scene.css">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -89,9 +90,28 @@
       <div class="hero-actions"><a class="button button-primary" href="/contact/">Discuss a 3D web experience</a><a class="button button-secondary" href="#approach">Explore the approach</a></div>
       <ul class="hero-points" aria-label="Implementation principles"><li>HTML-first content</li><li>Desktop 3D enhancement</li><li>Mobile visual fallback</li></ul>
     </div>
+    <div class="hero-aside-stack">
+      <figure class="page-figure page-figure--aside" data-page-scene="web3d" data-scene-mode="static">
+        <figcaption class="page-figure-caption">
+          <span class="page-figure-title">Plate 07 — A page, exploded</span>
+          <span class="page-figure-status" aria-hidden="true"><span class="page-figure-status-static">Axonometric · schematic</span><span class="page-figure-status-live">Live model · schematic</span></span>
+          <span class="visually-hidden">Drawing of a web page separated into four stacked layers that drift apart as the page scrolls: HTML content at the base, the CSS layout of cards above it, an optional WebGL scene with turning shapes, and the browser viewport frame on top, joined by a copper riser.</span>
+        </figcaption>
+        <div class="page-figure-drawing" data-scene-viewport>
+          <img class="page-figure-poster page-figure-poster-light" src="/assets/posters/web3d.svg" alt="" width="351" height="384" decoding="async">
+          <img class="page-figure-poster page-figure-poster-dark" src="/assets/posters/web3d-dark.svg" alt="" width="351" height="384" loading="lazy" decoding="async">
+        </div>
+        <ul class="page-figure-keys" aria-label="Highlight a layer in the drawing">
+          <li><button class="page-figure-key" type="button" data-scene-link="content" data-scene-label="Content" aria-pressed="false"><span>01 · HTML</span>Content</button></li>
+          <li><button class="page-figure-key" type="button" data-scene-link="layout" data-scene-label="Layout" aria-pressed="false"><span>02 · CSS</span>Layout</button></li>
+          <li><button class="page-figure-key" type="button" data-scene-link="scene" data-scene-label="Scene" aria-pressed="false"><span>03 · WebGL</span>Scene</button></li>
+          <li><button class="page-figure-key" type="button" data-scene-link="viewport" data-scene-label="Viewport" aria-pressed="false"><span>04 · Browser</span>Viewport</button></li>
+        </ul>
+      </figure>
     <aside class="hero-note" aria-label="Design principle">
       <span class="note-index">01 / THE PRINCIPLE</span><p>Motion should clarify the story, not compete with it.</p><span class="note-rule"></span><span class="note-caption">Content · Performance · Accessibility</span>
     </aside>
+    </div>
   </section>
   <section class="scene-section" id="experience" data-scene-section aria-label="An interactive engineering system drawing">
     <figure class="engineering-visual" data-three-scene data-scene-mode="static">
@@ -158,7 +178,7 @@
     <div class="section-heading"><p class="eyebrow">Common questions</p><h2>Useful answers before the first brief.</h2></div>
     <div class="faq-list">
       <article><h3>What is a 3D scroll-led website?</h3><p>It is a web page where scroll progress helps reveal or transform a 3D visual while the page's text, navigation and calls to action remain ordinary HTML.</p></article>
-      <article><h3>Will the experience work on mobile?</h3><p>Yes. The page content remains responsive HTML, while the heavier WebGL scene is replaced by a static visual on mobile and constrained devices.</p></article>
+      <article><h3>Will the experience work on mobile?</h3><p>Yes. The page content remains responsive HTML. Lighter 3D plates can run on capable phones, while the heavier WebGL scene is replaced by a static visual on mobile and constrained devices.</p></article>
       <article><h3>Will 3D content affect SEO?</h3><p>It should not be the source of essential page content. Titles, headings, descriptive copy, links and structured data are delivered in HTML; the 3D layer is optional enhancement.</p></article>
       <article><h3>Can this be added to an existing website?</h3><p>Potentially. The existing framework, content structure, browser support and performance budget should be reviewed before choosing an implementation.</p></article>
       <article><h3>How is a project scoped?</h3><p>Scope depends on the story, number of scenes, asset complexity, responsive behavior and review requirements. Requirements and pricing are discussed before work begins.</p></article>
@@ -178,5 +198,6 @@
 })();
 </script>
 <script type="module" src="/assets/js/three-d-scene.js"></script>
+<script type="module" src="/assets/js/page-scene.js"></script>
 </body>
 </html>

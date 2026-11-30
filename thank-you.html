@@ -224,6 +224,8 @@ h1 {
   border-radius:50%;
 }
 .status-aside::after { width:190px; height:190px; right:-30px; top:-45px; }
+.status-stack { display:grid; gap:18px; min-width:0; }
+.status-stack .status-aside { min-height:0; }
 .aside-kicker {
   position:relative;
   z-index:1;
@@ -285,6 +287,7 @@ h1 {
   *,*::before,*::after { transition:none!important; animation:none!important; }
 }
 </style>
+<link rel="stylesheet" href="/assets/css/page-scene.css">
 </head>
 <body>
 <script>
@@ -314,6 +317,18 @@ try { if (localStorage.getItem("theme") === "dark") document.body.classList.add(
         <a class="status-button secondary" href="mailto:aviralgoyal739@gmail.com">Email directly</a>
       </div>
     </section>
+    <div class="status-stack">
+    <figure class="page-figure page-figure--status" data-page-scene="delivered" data-scene-mode="static">
+      <figcaption class="page-figure-caption">
+        <span class="page-figure-title">Plate 200 — Message received</span>
+        <span class="page-figure-status" aria-hidden="true"><span class="page-figure-status-static">Axonometric · schematic</span><span class="page-figure-status-live">Live model · schematic</span></span>
+        <span class="visually-hidden">Drawing of an enquiry card travelling from the contact form along a signal route into an inbox tray marked with a check.</span>
+      </figcaption>
+      <div class="page-figure-drawing" data-scene-viewport>
+        <img class="page-figure-poster page-figure-poster-light" src="/assets/posters/delivered.svg" alt="" width="509" height="341" decoding="async">
+        <img class="page-figure-poster page-figure-poster-dark" src="/assets/posters/delivered-dark.svg" alt="" width="509" height="341" loading="lazy" decoding="async">
+      </div>
+    </figure>
     <aside class="status-aside" aria-label="What happens next">
       <span class="aside-kicker">Next step</span>
       <h2 class="aside-title">A clear brief makes the first conversation more useful.</h2>
@@ -323,6 +338,7 @@ try { if (localStorage.getItem("theme") === "dark") document.body.classList.add(
         <span><b>03</b> Agree on a practical next step</span>
       </div>
     </aside>
+    </div>
   </div>
 </main>
 <footer class="site-footer">Aviral Goyal · Full-stack development · AI/ML · Data analytics</footer>
@@ -345,5 +361,6 @@ try { if (localStorage.getItem("theme") === "dark") document.body.classList.add(
   sync();
 })();
 </script>
+<script type="module" src="/assets/js/page-scene.js"></script>
 </body>
 </html>

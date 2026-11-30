@@ -36,6 +36,7 @@
 <link rel="stylesheet" href="/portfolio-refresh.css">
 <link rel="stylesheet" href="/editorial.css">
 <link rel="stylesheet" href="/audience-pages.css">
+<link rel="stylesheet" href="/assets/css/page-scene.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ContactPage","name":"Contact Aviral Goyal","url":"https://aviral-goyal.netlify.app/contact/","mainEntity":{"@type":"Person","@id":"https://aviral-goyal.netlify.app/#person","name":"Aviral Goyal","url":"https://aviral-goyal.netlify.app/"}}
 </script>
@@ -53,11 +54,28 @@
 </nav>
 <main id="main-content" class="audience-page">
   <header class="audience-hero">
-    <div class="container"><div class="audience-hero-copy">
+    <div class="container audience-hero-split"><div class="audience-hero-copy">
       <span class="audience-eyebrow">Contact · India · Remote worldwide</span>
       <h1>Start a conversation.</h1>
       <p>Use this form for freelance project enquiries, full-time opportunities, collaborations or technical questions. Share only the context needed to start the conversation.</p>
-    </div></div>
+    </div>
+    <figure class="page-figure page-figure--hero" data-page-scene="contact" data-scene-mode="static">
+      <figcaption class="page-figure-caption">
+        <span class="page-figure-title">Plate 12 — From India, to anywhere</span>
+        <span class="page-figure-status" aria-hidden="true"><span class="page-figure-status-static">Axonometric · schematic</span><span class="page-figure-status-live">Live model · schematic</span></span>
+        <span class="visually-hidden">Drawing of a route map: messages leave a beacon in India and arc across a grid to three destinations, a screen for freelance projects, an office building for full-time roles and two linked blocks for collaboration.</span>
+      </figcaption>
+      <div class="page-figure-drawing" data-scene-viewport>
+        <img class="page-figure-poster page-figure-poster-light" src="/assets/posters/contact.svg" alt="" width="612" height="330" decoding="async">
+        <img class="page-figure-poster page-figure-poster-dark" src="/assets/posters/contact-dark.svg" alt="" width="612" height="330" loading="lazy" decoding="async">
+      </div>
+      <ul class="page-figure-keys" aria-label="Highlight an enquiry type in the drawing">
+        <li><button class="page-figure-key" type="button" data-scene-link="freelance" data-scene-label="Freelance" aria-pressed="false"><span>Projects</span>Freelance</button></li>
+        <li><button class="page-figure-key" type="button" data-scene-link="fulltime" data-scene-label="Full-time" aria-pressed="false"><span>Roles</span>Full-time</button></li>
+        <li><button class="page-figure-key" type="button" data-scene-link="collaboration" data-scene-label="Collaboration" aria-pressed="false"><span>Partners</span>Collaboration</button></li>
+      </ul>
+    </figure>
+    </div>
   </header>
   <section id="contact">
   <div class="container">
@@ -301,5 +319,6 @@ document.querySelectorAll(".contact-copy").forEach(btn => {
   });
 });
 </script>
+<script type="module" src="/assets/js/page-scene.js"></script>
 </body>
 </html>

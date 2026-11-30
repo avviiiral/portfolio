@@ -160,6 +160,7 @@ h3 {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/case-study.css">
+<link rel="stylesheet" href="/assets/css/page-scene.css">
 </head>
 <body>
 <script>
@@ -175,6 +176,23 @@ try {
 <div class="eyebrow">Data engineering / Financial reporting</div>
 <h1>Making portfolio calculations auditable</h1>
 <p class="lead">A portfolio dashboard is only as reliable as the data and conventions behind it. Showing a value is useful; explaining where it came from, how old its price is and how the result reconciles is what makes it auditable.</p>
+<figure class="page-figure page-figure--wide" data-page-scene="audit" data-scene-mode="static">
+  <figcaption class="page-figure-caption">
+    <span class="page-figure-title">Plate 11 — Value, with its evidence</span>
+    <span class="page-figure-status" aria-hidden="true"><span class="page-figure-status-static">Axonometric · schematic</span><span class="page-figure-status-live">Live model · schematic</span></span>
+    <span class="visually-hidden">Drawing of an auditable calculation path across four stations: an ordered transaction ledger, a tray of defined measures, a balance scale comparing derived and imported units, and a checked report screen.</span>
+  </figcaption>
+  <div class="page-figure-drawing" data-scene-viewport>
+    <img class="page-figure-poster page-figure-poster-light" src="/assets/posters/audit.svg" alt="" width="741" height="300" decoding="async">
+    <img class="page-figure-poster page-figure-poster-dark" src="/assets/posters/audit-dark.svg" alt="" width="741" height="300" loading="lazy" decoding="async">
+  </div>
+  <ul class="page-figure-keys" aria-label="Highlight a stage in the drawing">
+    <li><button class="page-figure-key" type="button" data-scene-link="ledger" data-scene-label="Ledger" aria-pressed="false"><span>01 · Provenance</span>Ledger</button></li>
+    <li><button class="page-figure-key" type="button" data-scene-link="measures" data-scene-label="Measures" aria-pressed="false"><span>02 · Conventions</span>Measures</button></li>
+    <li><button class="page-figure-key" type="button" data-scene-link="reconcile" data-scene-label="Reconcile" aria-pressed="false"><span>03 · Checks</span>Reconcile</button></li>
+    <li><button class="page-figure-key" type="button" data-scene-link="report" data-scene-label="Report" aria-pressed="false"><span>04 · Tested</span>Report</button></li>
+  </ul>
+</figure>
 <h2>Keep transaction provenance</h2>
 <p>Maintain an ordered record of buys, sells, units, fees, dates and any corporate-action adjustments used by the calculation. A position should be traceable to the transactions that contribute to it, while imported closing balances can serve as a separate reconciliation source.</p>
 <h2>Define each measure</h2>
@@ -218,4 +236,5 @@ try {
   syncThemeToggle();
 })();
 </script>
+<script type="module" src="/assets/js/page-scene.js"></script>
 </body></html>

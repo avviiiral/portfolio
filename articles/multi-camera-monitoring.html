@@ -174,6 +174,7 @@ h3 {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/case-study.css">
+<link rel="stylesheet" href="/assets/css/page-scene.css">
 </head>
 <body>
 <script>
@@ -189,6 +190,23 @@ try {
 <div class="eyebrow">Computer vision / Engineering notes</div>
 <h1>Designing a multi-camera monitoring pipeline</h1>
 <p class="lead">When an application must show multiple live camera feeds and run computer-vision inference, treating everything as one loop makes debugging and capacity planning harder. Separate responsibilities first, then measure the system under its actual network conditions.</p>
+<figure class="page-figure page-figure--wide" data-page-scene="multicam" data-scene-mode="static">
+  <figcaption class="page-figure-caption">
+    <span class="page-figure-title">Plate 10 — Three workloads, kept apart</span>
+    <span class="page-figure-status" aria-hidden="true"><span class="page-figure-status-static">Axonometric · schematic</span><span class="page-figure-status-live">Live model · schematic</span></span>
+    <span class="visually-hidden">Drawing of the multi-camera pipeline across four stations: RTSP cameras on posts, a capture worker with frames advancing through a buffer, an inference worker on a GPU card behind a short queue, and the API with a dashboard screen.</span>
+  </figcaption>
+  <div class="page-figure-drawing" data-scene-viewport>
+    <img class="page-figure-poster page-figure-poster-light" src="/assets/posters/multicam.svg" alt="" width="741" height="344" decoding="async">
+    <img class="page-figure-poster page-figure-poster-dark" src="/assets/posters/multicam-dark.svg" alt="" width="741" height="344" loading="lazy" decoding="async">
+  </div>
+  <ul class="page-figure-keys" aria-label="Highlight a stage in the drawing">
+    <li><button class="page-figure-key" type="button" data-scene-link="source" data-scene-label="RTSP camera" aria-pressed="false"><span>01 · Video source</span>RTSP camera</button></li>
+    <li><button class="page-figure-key" type="button" data-scene-link="capture" data-scene-label="Frame capture" aria-pressed="false"><span>02 · Latest frame</span>Frame capture</button></li>
+    <li><button class="page-figure-key" type="button" data-scene-link="inference" data-scene-label="Inference" aria-pressed="false"><span>03 · Model workload</span>Inference</button></li>
+    <li><button class="page-figure-key" type="button" data-scene-link="delivery" data-scene-label="API + dashboard" aria-pressed="false"><span>04 · Results</span>API + dashboard</button></li>
+  </ul>
+</figure>
 <div class="callout"><strong>Example flow</strong><div class="flow" aria-label="Camera to browser and inference pipeline"><span>RTSP camera<br><small>Video source</small></span><span>Frame capture<br><small>Reconnect / latest frame</small></span><span>Inference worker<br><small>Model workload</small></span><span>API + dashboard<br><small>Results / stream</small></span></div></div>
 <h2>Separate three workloads</h2>
 <p><strong>Capture</strong> keeps a usable frame available and recovers from camera or network interruptions. It should expose stale-frame and reconnect conditions instead of hiding them.</p>
@@ -229,4 +247,5 @@ try {
   syncThemeToggle();
 })();
 </script>
+<script type="module" src="/assets/js/page-scene.js"></script>
 </body></html>

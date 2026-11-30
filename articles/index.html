@@ -36,6 +36,7 @@
 <link rel="stylesheet" href="/portfolio-refresh.css">
 <link rel="stylesheet" href="/editorial.css">
 <link rel="stylesheet" href="/audience-pages.css">
+<link rel="stylesheet" href="/assets/css/page-scene.css">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -70,12 +71,27 @@
 </nav>
 <main id="main-content" class="audience-page">
   <header class="audience-hero">
-    <div class="container">
+    <div class="container audience-hero-split">
       <div class="audience-hero-copy">
         <span class="audience-eyebrow">Engineering journal · Practical notes</span>
         <h1>Notes from building real systems.</h1>
         <p>Technical write-ups on architecture, reliability, computer vision and auditable data workflows. These articles focus on implementation choices and the trade-offs behind them.</p>
       </div>
+      <figure class="page-figure page-figure--hero" data-page-scene="articles" data-scene-mode="static">
+        <figcaption class="page-figure-caption">
+          <span class="page-figure-title">Plate 09 — Notes on the drafting table</span>
+          <span class="page-figure-status" aria-hidden="true"><span class="page-figure-status-static">Axonometric · schematic</span><span class="page-figure-status-live">Live model · schematic</span></span>
+          <span class="visually-hidden">Drawing of two engineering notes on a drafting desk: one card sketches a camera, a frame buffer and a capture worker for the multi-camera monitoring article; the other holds a ledger and a balance scale for the auditable portfolio calculations article. A pen and a ruler lie beside them.</span>
+        </figcaption>
+        <div class="page-figure-drawing" data-scene-viewport>
+          <img class="page-figure-poster page-figure-poster-light" src="/assets/posters/articles.svg" alt="" width="606" height="366" decoding="async">
+          <img class="page-figure-poster page-figure-poster-dark" src="/assets/posters/articles-dark.svg" alt="" width="606" height="366" loading="lazy" decoding="async">
+        </div>
+        <ul class="page-figure-keys" aria-label="Highlight an article in the drawing">
+          <li><button class="page-figure-key" type="button" data-scene-link="multicam" data-scene-label="Multi-camera pipeline" aria-pressed="false"><span>Computer vision</span>Multi-camera pipeline</button></li>
+          <li><button class="page-figure-key" type="button" data-scene-link="audit" data-scene-label="Auditable calculations" aria-pressed="false"><span>Data engineering</span>Auditable calculations</button></li>
+        </ul>
+      </figure>
     </div>
   </header>
   <section class="audience-section" aria-labelledby="articles-heading">
@@ -83,13 +99,13 @@
       <div class="section-tag">Published notes</div>
       <h2 id="articles-heading">Engineering articles</h2>
       <div class="audience-grid">
-        <article class="audience-card">
+        <article class="audience-card" data-tilt>
           <span class="card-index">COMPUTER VISION / ARCHITECTURE</span>
           <h3>Designing a multi-camera monitoring pipeline</h3>
           <p>How to separate RTSP capture, browser streaming and model inference, then reason about network constraints, reliability and useful performance measurements.</p>
           <a class="text-link" href="/articles/multi-camera-monitoring">Read the article →</a>
         </article>
-        <article class="audience-card">
+        <article class="audience-card" data-tilt>
           <span class="card-index">DATA ENGINEERING / FINANCE</span>
           <h3>Making portfolio calculations auditable</h3>
           <p>Designing investment reporting around transaction provenance, explicit assumptions, price and NAV freshness, calculation conventions and reconciliation checks.</p>
@@ -130,5 +146,6 @@ themeToggle.addEventListener("click",()=>{
 });
 syncThemeToggle();
 </script>
+<script type="module" src="/assets/js/page-scene.js"></script>
 </body>
 </html>

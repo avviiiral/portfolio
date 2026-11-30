@@ -535,6 +535,61 @@ def main() -> int:
         ):
             if required not in scene_source:
                 errors.append(f"3D scene module: missing fallback/performance guard {required}")
+    # Page plates: every page other than the homepage carries one live 3D plate with a static
+    # drawing for each theme, the shared stylesheet and the progressive-enhancement module.
+    page_plates = {
+        "projects/index.html": "projects",
+        "projects/bgliin-ai.html": "bgliin",
+        "projects/personal-wealth-monitoring.html": "pwms",
+        "projects/ai-data-analyst-agent.html": "analyst",
+        "services/index.html": "services",
+        "services/3d-scroll-websites/index.html": "web3d",
+        "resume/index.html": "skills",
+        "articles/index.html": "articles",
+        "articles/multi-camera-monitoring.html": "multicam",
+        "articles/auditable-portfolio-calculations.html": "audit",
+        "contact/index.html": "contact",
+        "404.html": "notfound",
+        "thank-you.html": "delivered",
+    }
+    models_path = ROOT / "assets" / "js" / "scene" / "page-models.js"
+    models_source = models_path.read_text(encoding="utf-8") if models_path.is_file() else ""
+    if not models_source:
+        errors.append("assets/js/scene/page-models.js: page plate models not found")
+    for rel, model in page_plates.items():
+        page = ROOT / rel
+        if not page.is_file():
+            continue
+        source = page.read_text(encoding="utf-8")
+        scenes = re.findall(r'data-page-scene="([^"]+)"', source)
+        if scenes != [model]:
+            errors.append(f"{rel}: expected one page plate data-page-scene=\"{model}\", found {scenes}")
+        for required in ('/assets/css/page-scene.css', 'src="/assets/js/page-scene.js"', f'/assets/posters/{model}.svg', f'/assets/posters/{model}-dark.svg', 'data-scene-viewport'):
+            if required not in source:
+                errors.append(f"{rel}: page plate is missing {required}")
+        if f"MODELS.{model} = " not in models_source:
+            errors.append(f"{rel}: page plate model {model} is not defined in page-models.js")
+        for theme_suffix in ("", "-dark"):
+            if not (ROOT / "assets" / "posters" / f"{model}{theme_suffix}.svg").is_file():
+                errors.append(f"assets/posters/{model}{theme_suffix}.svg: static drawing not found (run node scripts/render_page_posters.mjs)")
+    if "data-page-scene" in homepage_source:
+        errors.append("index.html: the homepage keeps the engineering figure; it should not also carry a page plate")
+    for rel in ("assets/js/page-scene.js", "assets/js/depth-tilt.js", "assets/js/scene/page-renderer.js", "assets/css/page-scene.css"):
+        if not (ROOT / rel).is_file():
+            errors.append(f"{rel}: page plate file not found")
+    plate_script = ROOT / "assets" / "js" / "page-scene.js"
+    if plate_script.is_file():
+        plate_source = plate_script.read_text(encoding="utf-8")
+        for required in ("prefers-reduced-motion", "IntersectionObserver", "visibilitychange", "saveData", "deviceMemory", "failIfMajorPerformanceCaveat", "cdn.jsdelivr.net/npm/three@0.180.0"):
+            if required not in plate_source:
+                errors.append(f"page plate module: missing fallback/performance guard {required}")
+    plate_css = ROOT / "assets" / "css" / "page-scene.css"
+    if plate_css.is_file():
+        plate_style = plate_css.read_text(encoding="utf-8")
+        for required in ("--scene-ink", "page-figure-poster", "@media (prefers-reduced-motion: reduce)", "@media (max-width: 560px)", "@media print"):
+            if required not in plate_style:
+                errors.append(f"page-scene.css: missing fallback/responsive rule {required}")
+
     netlify_config = ROOT / "netlify.toml"
     if not netlify_config.is_file() or 'publish = "."' not in netlify_config.read_text(encoding="utf-8"):
         errors.append('netlify.toml: static site must publish the repository root')
