@@ -376,3 +376,18 @@
   .scene-node,
   .home-3d-chapter { transition: none !important; }
 }
+
+
+/* Keep the full static diagram and node controls in normal document flow on compact layouts. */
+.scene-node { font: inherit; }
+.scene-section .scene-chapter {
+  opacity: .58;
+  transition: opacity .25s ease;
+}
+.scene-section .scene-chapter.is-active { opacity: 1; }
+@media (max-width: 979px) {
+  .engineering-visual {
+    width: 100%;
+    aspect-ratio: auto;
+  }
+}
