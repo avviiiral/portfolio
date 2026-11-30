@@ -32,7 +32,7 @@ class Page(HTMLParser):
         self.stack, self.problems = [], []
         self.ids, self.links, self.metas, self.imgs_missing_alt = [], [], {}, 0
         self.title, self._in_title, self.h1 = "", False, 0
-        self.canonical, self.blank_without_noopener = None, []
+        self.canonical, self.canonical_count, self.blank_without_noopener = None, 0, []
         self._ld, self._in_ld = [], False
 
     def handle_starttag(self, tag, attrs):
@@ -53,6 +53,7 @@ class Page(HTMLParser):
             if key:
                 self.metas[key] = a.get("content", "")
         elif tag == "link" and a.get("rel") == "canonical":
+            self.canonical_count += 1
             self.canonical = a.get("href")
         elif tag == "img":
             if "alt" not in a:
@@ -350,8 +351,8 @@ def main() -> int:
             errors.append(f"{rel}: {pg.h1} <h1> elements (expected 1)")
         if not noindex:
             indexable.append(p)
-            if not pg.canonical:
-                errors.append(f"{rel}: missing canonical link")
+            if pg.canonical_count != 1:
+                errors.append(f"{rel}: expected exactly one canonical link, found {pg.canonical_count}")
             elif pg.canonical.rstrip("/") != url_for(p).rstrip("/"):
                 errors.append(f"{rel}: canonical {pg.canonical} does not match {url_for(p)}")
         errors += [f"{rel}: {m}" for m in pg.problems]
@@ -386,7 +387,10 @@ def main() -> int:
     sm = ROOT / "sitemap.xml"
     if sm.is_file():
         ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
-        listed = {e.text.strip() for e in ET.parse(sm).getroot().findall("s:url/s:loc", ns)}
+        locations = [e.text.strip() for e in ET.parse(sm).getroot().findall("s:url/s:loc", ns) if e.text]
+        listed = set(locations)
+        if len(locations) != len(listed):
+            errors.append("sitemap.xml: duplicate URL entries found")
         wanted = {url_for(p) for p in indexable}
         for missing in sorted(wanted - listed):
             errors.append(f"sitemap.xml: missing {missing}")
@@ -404,6 +408,14 @@ def main() -> int:
         expected_sitemap = f"Sitemap: {SITE}/sitemap.xml"
         if expected_sitemap not in directives:
             errors.append(f"robots.txt: missing {expected_sitemap}")
+        if "User-agent: *" not in directives or "Allow: /" not in directives:
+            errors.append("robots.txt: public crawl access must remain allowed")
+
+    llms = ROOT / "llms.txt"
+    if not llms.is_file():
+        errors.append("llms.txt not found")
+    elif "https://aviral-goyal.netlify.app/services/3d-scroll-websites/" not in llms.read_text(encoding="utf-8"):
+        errors.append("llms.txt: missing canonical 3D service URL")
 
     idx = ROOT / "index.html"
     favicon = ROOT / "favicon.svg"
