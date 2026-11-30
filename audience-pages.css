@@ -407,3 +407,44 @@
   .project-more-details > .projects-subnote,
   .project-more-details > .projects-grid { margin-inline: 16px; }
 }
+
+
+/* Mobile navigation and content refinements for audience landing pages. */
+@media (max-width: 760px) {
+  .audience-nav {
+    min-height: 64px; padding: 10px 16px !important; gap: 8px 14px;
+  }
+  .audience-nav-links {
+    flex-wrap: nowrap; justify-content: flex-start; gap: 6px;
+    width: 100%; padding: 2px 0 8px; overflow-x: auto; overflow-y: hidden;
+    overscroll-behavior-x: contain; scrollbar-width: thin; scroll-snap-type: x proximity;
+  }
+  .audience-nav-links a {
+    flex: 0 0 auto; display: inline-flex; align-items: center;
+    min-height: 42px; padding: 8px 10px; white-space: nowrap; scroll-snap-align: start;
+  }
+  .audience-nav-cta { min-height: 44px; margin-left: auto; }
+  .audience-hero { padding: 48px 0 42px; }
+  .audience-hero-grid { gap: 24px; }
+  .audience-hero h1 { font-size: clamp(2.5rem, 11vw, 4.2rem); letter-spacing: -.065em; }
+  .audience-hero p, .audience-section .section-intro { line-height: 1.75; }
+  .audience-section { padding: 46px 0; }
+  .audience-section > .container, .audience-hero > .container { padding-inline: 18px; }
+  .audience-card, .audience-project { padding: 20px; }
+  .audience-actions a { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; }
+  .audience-footer { padding: 24px 18px calc(28px + env(safe-area-inset-bottom)); }
+  .audience-footer-inner { align-items: flex-start; }
+}
+@media (max-width: 560px) {
+  .audience-nav { gap: 8px 12px; }
+  .audience-nav-links { order: 3; }
+  .audience-nav-links a { font-size: .8rem; }
+  .audience-nav-cta { font-size: .75rem; padding-inline: 12px; }
+  .audience-hero { padding-top: 38px; }
+  .audience-hero h1 { font-size: clamp(2.35rem, 11.5vw, 3.5rem); }
+  .audience-section h2 { font-size: clamp(1.8rem, 8vw, 2.35rem); }
+  .audience-profile img { width: min(46vw, 150px) !important; height: auto !important; aspect-ratio: 4 / 5; }
+  .audience-footer-inner { gap: 12px; }
+  .audience-footer-inner nav { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+  .audience-footer-inner a { min-height: 38px; display: inline-flex; align-items: center; }
+}
