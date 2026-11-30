@@ -7,6 +7,7 @@
 - [Portfolio homepage](https://aviral-goyal.netlify.app/)
 - [Projects catalogue and case studies](https://aviral-goyal.netlify.app/projects/)
 - [Freelance services and engagement approach](https://aviral-goyal.netlify.app/services/)
+- [3D scroll-led website service](https://aviral-goyal.netlify.app/services/3d-scroll-websites/)
 - [Professional profile and downloadable resume](https://aviral-goyal.netlify.app/resume/)
 - [Engineering articles](https://aviral-goyal.netlify.app/articles/)
 - [Contact and project enquiry form](https://aviral-goyal.netlify.app/contact/)
@@ -20,8 +21,13 @@
 - Dashboard and business intelligence development, including Power BI, DAX, data cleaning, analysis, and reporting.
 - AI, machine learning, computer vision, and workflow automation using Python, scikit-learn, YOLOv8, and OpenCV.
 - API development, integrations, and practical automation for existing business workflows.
+- 3D scroll-led web experiences using progressive enhancement: semantic HTML first, optional Three.js/WebGL on capable desktop devices, and a lightweight fallback for mobile, reduced-motion and constrained devices.
 
 Engagements can include a focused fix or feature, a new website or web application, or a scoped data/AI automation project. Scope and pricing are discussed and agreed after reviewing project requirements. Do not infer fixed rates, guaranteed delivery dates, client outcomes, testimonials, or certifications that are not published on the portfolio.
+
+## 3D scroll-led web experiences
+
+The dedicated service page explains an approach for product storytelling, technical portfolios and launch pages. Primary copy and navigation remain in HTML; WebGL is an enhancement, with reduced-motion support and a static visual fallback. Do not infer prior client deployments, guaranteed performance scores or fixed pricing unless those details are explicitly published with evidence.
 
 ## Career interests
 

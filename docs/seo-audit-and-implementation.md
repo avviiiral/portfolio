@@ -66,11 +66,11 @@ The _headers file now activates baseline security headers. The Content Security 
 
 CSS/JS receive bounded one-week caching and images 30-day caching; crawler files revalidate hourly. If asset filenames become content-hashed, increase their cache lifetime to public, max-age=31536000, immutable. Avoid one-year immutable caching for unversioned filenames because updated files can remain stale.
 
-Do not add speculative redirects. The current canonical host is aviral-goyal.netlify.app and case studies use explicit .html URLs. Preserve these URLs unless a real custom domain or migration is introduced. If a URL changes, add a one-to-one 301 redirect and update internal links, canonicals and sitemap together.
+Do not add speculative redirects. The current canonical host is `aviral-goyal.netlify.app`; public case studies use clean Netlify Pretty URLs and legacy `.html` paths redirect permanently. Preserve these URLs unless a real custom domain or migration is introduced. If a URL changes, add a one-to-one 301 redirect and update internal links, canonicals and sitemap together.
 
 ### robots.txt and sitemap.xml
 
-Keep robots.txt public and allow crawling of public pages. Its Sitemap directive should use the absolute HTTPS sitemap URL. The current sitemap includes the homepage, three project pages and two engineering articles. Add each new public, indexable HTML page and remove deleted pages. Do not include 404.html or the noindex thank-you page. Set lastmod only when a page materially changes.
+Keep robots.txt public and allow crawling of public pages. Its Sitemap directive should use the absolute HTTPS sitemap URL. The sitemap contains the homepage, projects/services/profile/articles/contact indexes, three project case studies, two engineering articles and the dedicated 3D website service page. Add each new public, indexable HTML page and remove deleted pages. Do not include 404.html or the noindex thank-you page. Set lastmod only when a page materially changes.
 
 After deployment, submit https://aviral-goyal.netlify.app/sitemap.xml in Google Search Console and inspect the homepage and each case study. A sitemap aids discovery but does not guarantee indexing.
 
@@ -177,3 +177,28 @@ After deployment, check:
 - Security and cache headers are present in DevTools or with curl -I.
 
 Search visibility depends on content usefulness, external signals, competition and search-engine decisions; no implementation can guarantee rankings.
+
+
+## Implementation update — 30 November 2026
+
+The approved implementation keeps the existing static HTML/CSS/vanilla JavaScript deployment and the Netlify hostname. No SPA migration, build system or Docker setup is required.
+
+### Search and answer-engine foundations
+- Homepage Person and WebSite entities use the existing WebP portrait consistently; service channels point to the published contact page.
+- The articles index exposes a CollectionPage and ItemList for its two published engineering notes.
+- Project case-study pages use CreativeWork for the documented engineering work and retain BreadcrumbList data. Article detail pages retain TechArticle.
+- Titles, descriptions and social snippets are distinct and aligned with each page's visible purpose.
+- `robots.txt`, `sitemap.xml` and `llms.txt` describe public canonical content and the new 3D scroll-led service. The sitemap excludes noindex utility pages and sets lastmod only on materially updated URLs.
+- Public page content remains HTML-first. AI and answer engines should use the published pages as source of truth and must not infer unpublished client outcomes, rates or performance claims.
+
+### 3D scroll-led website service
+- Semantic HTML renders first; Three.js is dynamically loaded only on capable desktop devices.
+- Mobile, reduced-motion, Save-Data, low-memory and WebGL-unavailable environments retain the static poster and all explanatory content.
+- The scene is decorative; it does not contain essential information. Scroll progress updates the scene without scroll hijacking; rendering pauses when off-screen or the tab is hidden.
+- The Three.js module is pinned to a versioned jsDelivr URL and permitted by the Netlify Content Security Policy.
+
+### Validation and deployment
+- Run `python3 scripts/check_site.py` from the repository root before deployment.
+- Run the Lighthouse workflow manually against the Netlify deploy-preview URL after Netlify has built this branch. It audits the home, projects, services and new 3D service routes.
+- Repository checks validate metadata, canonical consistency, internal links, JSON-LD parsing, sitemap coverage, redirects and local assets. Lighthouse is a separate browser-level check; its scores must be measured on the deployed preview, not guessed from source code.
+- Review Search Console indexing and Core Web Vitals again after deployment. A sitemap or schema update does not guarantee indexing or rankings.

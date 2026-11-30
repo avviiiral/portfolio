@@ -454,6 +454,46 @@ def main() -> int:
             if not (ROOT / ref.lstrip("/")).is_file():
                 errors.append(f"index.html: referenced file missing: {ref}")
 
+
+    # Progressive-enhancement contract for the 3D service page.
+    three_d_page = ROOT / "services" / "3d-scroll-websites" / "index.html"
+    if not three_d_page.is_file():
+        errors.append("3D service page not found")
+    else:
+        three_d_source = three_d_page.read_text(encoding="utf-8")
+        for required in (
+            'data-three-scene',
+            'data-scene-section',
+            '/assets/3d-experience-poster.svg',
+            'prefers-reduced-motion',
+            '"@type":"Service"',
+        ):
+            if required not in three_d_source:
+                errors.append(f"3D service page: missing progressive-enhancement/schema marker {required}")
+    three_d_script = ROOT / "assets" / "js" / "three-d-scene.js"
+    if not three_d_script.is_file():
+        errors.append("3D scene module not found")
+    else:
+        scene_source = three_d_script.read_text(encoding="utf-8")
+        for required in (
+            "prefers-reduced-motion",
+            "IntersectionObserver",
+            "visibilitychange",
+            "saveData",
+            "deviceMemory",
+            "cdn.jsdelivr.net/npm/three@0.180.0",
+        ):
+            if required not in scene_source:
+                errors.append(f"3D scene module: missing fallback/performance guard {required}")
+    lighthouse_config = ROOT / "lighthouserc.json"
+    if not lighthouse_config.is_file():
+        errors.append("lighthouserc.json not found")
+    else:
+        try:
+            json.loads(lighthouse_config.read_text(encoding="utf-8"))
+        except ValueError as exc:
+            errors.append(f"lighthouserc.json: invalid JSON: {exc}")
+
     if errors:
         print(f"{len(errors)} problem(s) found:")
         for e in errors:

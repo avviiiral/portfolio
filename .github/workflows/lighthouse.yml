@@ -1,0 +1,40 @@
+name: Lighthouse site audit
+
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: Netlify deploy-preview URL (include the trailing slash)
+        required: true
+        default: https://aviral-goyal.netlify.app/
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate target URL
+        id: target
+        shell: bash
+        env:
+          INPUT_URL: \${{ inputs.base_url }}
+        run: |
+          case "$INPUT_URL" in
+            https://*) ;;
+            *) echo "Provide an HTTPS deploy-preview URL." >&2; exit 1 ;;
+          esac
+          echo "base_url=\${INPUT_URL%/}/" >> "$GITHUB_OUTPUT"
+      - name: Run Lighthouse on key routes
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          urls: |
+            \${{ steps.target.outputs.base_url }}
+            \${{ steps.target.outputs.base_url }}projects/
+            \${{ steps.target.outputs.base_url }}services/
+            \${{ steps.target.outputs.base_url }}services/3d-scroll-websites/
+          configPath: ./lighthouserc.json
+          uploadArtifacts: true
+          temporaryPublicStorage: true
