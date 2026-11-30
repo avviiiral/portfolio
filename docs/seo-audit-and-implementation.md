@@ -181,7 +181,7 @@ Search visibility depends on content usefulness, external signals, competition a
 
 ## Implementation update — 30 November 2026
 
-The approved implementation keeps the existing static HTML/CSS/vanilla JavaScript deployment and the Netlify hostname. No SPA migration, build system or Docker setup is required.
+The approved implementation keeps the existing static HTML/CSS/vanilla JavaScript deployment and the Netlify hostname. `netlify.toml` explicitly publishes the repository root without a build command; `_headers` and `_redirects` remain the delivery-policy sources of truth. No SPA migration or Docker setup is required.
 
 ### Search and answer-engine foundations
 - Homepage Person and WebSite entities use the existing WebP portrait consistently; service channels point to the published contact page.

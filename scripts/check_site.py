@@ -509,6 +509,10 @@ def main() -> int:
         ):
             if required not in scene_source:
                 errors.append(f"3D scene module: missing fallback/performance guard {required}")
+    netlify_config = ROOT / "netlify.toml"
+    if not netlify_config.is_file() or 'publish = "."' not in netlify_config.read_text(encoding="utf-8"):
+        errors.append('netlify.toml: static site must publish the repository root')
+
     lighthouse_config = ROOT / "lighthouserc.json"
     if not lighthouse_config.is_file():
         errors.append("lighthouserc.json not found")
