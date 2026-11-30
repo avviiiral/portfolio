@@ -202,6 +202,32 @@ try { if (localStorage.getItem('theme') === 'dark') document.body.classList.add(
   </div>
 </section>
 
+
+<section class="home-3d-showcase" data-scene-section aria-label="Interactive engineering showcase">
+  <div class="home-3d-shell">
+    <div class="home-3d-visual" data-three-scene>
+      <img class="scene-poster" src="/assets/3d-experience-poster.svg" alt="" aria-hidden="true" width="1200" height="800" loading="lazy" decoding="async">
+      <div class="home-3d-shade" aria-hidden="true"></div>
+      <div class="home-3d-topline"><span>ENGINEERING / IN MOTION</span><span>3D · OPTIONAL</span></div>
+      <p class="home-3d-caption">See how the pieces connect.</p>
+      <span class="visually-hidden" data-scene-status aria-live="polite">Static visual preview. All information is available in the page text.</span>
+    </div>
+    <div class="home-3d-chapters">
+      <article class="home-3d-chapter">
+        <span>01 / SYSTEMS</span>
+        <h2 id="home-3d-heading">Connect the moving parts.</h2>
+        <p>From camera streams and application APIs to data pipelines and dashboards, useful software depends on how its components work together.</p>
+      </article>
+      <article class="home-3d-chapter">
+        <span>02 / EXPERIENCE</span>
+        <h3>Make the story easier to follow.</h3>
+        <p>Interactive 3D can add context to a product or technical narrative—but the content, navigation and next step should always remain accessible.</p>
+        <a class="home-3d-link" href="/services/3d-scroll-websites/">Explore 3D scroll-led web experiences →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="home-section" id="home-pathways" aria-labelledby="pathways-heading">
   <div class="container">
     <div class="home-section-heading">
@@ -365,5 +391,6 @@ document.querySelectorAll('a[href="/contact/"], a[href="/services/"], a[href="/r
   link.addEventListener("click", () => trackPortfolioEvent("audience_path_click", { path: link.getAttribute("href") }));
 });
 </script>
+<script type="module" src="/assets/js/three-d-scene.js"></script>
 </body>
 </html>
