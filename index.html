@@ -134,6 +134,7 @@
 <link rel="stylesheet" href="/portfolio-refresh.css">
 <link rel="stylesheet" href="/editorial.css">
 <link rel="stylesheet" href="/home-index.css">
+<link rel="stylesheet" href="/assets/css/engineering-scene.css">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
 <body>
@@ -203,26 +204,58 @@ try { if (localStorage.getItem('theme') === 'dark') document.body.classList.add(
 </section>
 
 
-<section class="home-3d-showcase" data-scene-section aria-label="Interactive engineering showcase">
+<section class="home-3d-showcase" data-scene-section aria-labelledby="engineering-lab-title">
+  <div class="home-3d-intro">
+    <div class="home-3d-intro-meta"><span>ENGINEERING NOTE / 001</span><span>END-TO-END SYSTEMS</span></div>
+    <h2 id="engineering-lab-title">Digital systems, connected with intent.</h2>
+    <p>Explore the layers behind the work—from industrial signals and application services to applied intelligence, data and the interfaces people rely on.</p>
+  </div>
   <div class="home-3d-shell">
-    <div class="home-3d-visual" data-three-scene>
+    <div class="home-3d-visual engineering-visual" data-three-scene>
       <img class="scene-poster" src="/assets/3d-experience-poster.svg" alt="" aria-hidden="true" width="1200" height="800" loading="lazy" decoding="async">
-      <div class="home-3d-shade" aria-hidden="true"></div>
-      <div class="home-3d-topline"><span>ENGINEERING / IN MOTION</span><span>3D · OPTIONAL</span></div>
-      <p class="home-3d-caption">See how the pieces connect.</p>
-      <span class="visually-hidden" data-scene-status aria-live="polite">Static visual preview. All information is available in the page text.</span>
+      <div class="scene-grid-overlay" aria-hidden="true"></div>
+      <div class="scene-shade" aria-hidden="true"></div>
+      <div class="scene-topline"><span>SYSTEM MAP / 001</span><span>WEBGL · PROGRESSIVE</span></div>
+      <div class="scene-core" aria-hidden="true"><span>PLATFORM CORE</span><strong>ORCHESTRATION</strong><small>EVENTS · SERVICES · DATA</small></div>
+      <div class="scene-node-grid" role="group" aria-label="Select a layer of the engineering system">
+        <button class="scene-node" type="button" data-scene-node="interface" aria-pressed="false" aria-describedby="scene-readout">
+          <span class="scene-node-index">01 / EXPERIENCE</span><strong>Interface</strong><small>Angular · TypeScript</small>
+        </button>
+        <button class="scene-node" type="button" data-scene-node="api" aria-pressed="false" aria-describedby="scene-readout">
+          <span class="scene-node-index">02 / SERVICES</span><strong>Application API</strong><small>Python · Django · REST</small>
+        </button>
+        <button class="scene-node" type="button" data-scene-node="ai" aria-pressed="false" aria-describedby="scene-readout">
+          <span class="scene-node-index">03 / INTELLIGENCE</span><strong>AI &amp; ML</strong><small>OpenCV · Model workflows</small>
+        </button>
+        <button class="scene-node" type="button" data-scene-node="data" aria-pressed="false" aria-describedby="scene-readout">
+          <span class="scene-node-index">04 / DATA</span><strong>Data platform</strong><small>SQL · Pipelines · Events</small>
+        </button>
+        <button class="scene-node is-in-focus" type="button" data-scene-node="edge" aria-pressed="true" aria-describedby="scene-readout">
+          <span class="scene-node-index">05 / INDUSTRIAL EDGE</span><strong>Connected systems</strong><small>PLC · HMI · Telemetry</small>
+        </button>
+        <button class="scene-node" type="button" data-scene-node="analytics" aria-pressed="false" aria-describedby="scene-readout">
+          <span class="scene-node-index">06 / DECISIONS</span><strong>Analytics &amp; BI</strong><small>Power BI · DAX</small>
+        </button>
+      </div>
+      <div class="scene-readout" id="scene-readout" aria-live="polite" aria-atomic="true">
+        <span data-scene-readout-kicker>05 / INDUSTRIAL EDGE</span>
+        <strong data-scene-readout-title>Connected systems</strong>
+        <p data-scene-readout-copy>PLC and HMI signals, heartbeat checks and production events connect shop-floor equipment with the software platform.</p>
+      </div>
+      <div class="scene-bottomline" aria-hidden="true"><span>SELECT A NODE TO INSPECT</span><span>SCROLL TO TRACE THE SYSTEM</span></div>
+      <span class="visually-hidden" data-scene-status aria-live="polite">Static engineering diagram. Select a system layer to inspect it; all information is available in the page text.</span>
     </div>
     <div class="home-3d-chapters">
-      <article class="home-3d-chapter">
+      <article class="home-3d-chapter" data-scene-chapter data-focus="edge,api,data">
         <span>01 / SYSTEMS</span>
-        <h2 id="home-3d-heading">Connect the moving parts.</h2>
-        <p>From camera streams and application APIs to data pipelines and dashboards, useful software depends on how its components work together.</p>
+        <h3>Design around the system boundary.</h3>
+        <p>Industrial controllers, camera streams and operational events are only the beginning. Reliable products need clear interfaces, resilient APIs, deliberate data models and traceable event paths.</p>
       </article>
-      <article class="home-3d-chapter">
-        <span>02 / EXPERIENCE</span>
-        <h3>Make the story easier to follow.</h3>
-        <p>Interactive 3D can add context to a product or technical narrative—but the content, navigation and next step should always remain accessible.</p>
-        <a class="home-3d-link" href="/services/3d-scroll-websites/">Explore 3D scroll-led web experiences →</a>
+      <article class="home-3d-chapter" data-scene-chapter data-focus="interface,ai,analytics">
+        <span>02 / INTELLIGENCE</span>
+        <h3>Turn connected data into useful decisions.</h3>
+        <p>Applied machine learning, focused Angular experiences and Power BI analytics make complex systems understandable to the people who operate and improve them.</p>
+        <a class="home-3d-link" href="/projects/">Explore the systems behind selected projects →</a>
       </article>
     </div>
   </div>

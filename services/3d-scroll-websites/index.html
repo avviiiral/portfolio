@@ -28,6 +28,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/services/three-d-scroll-websites.css">
+<link rel="stylesheet" href="/assets/css/engineering-scene.css">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -92,18 +93,33 @@
       <span class="note-index">01 / THE PRINCIPLE</span><p>Motion should clarify the story, not compete with it.</p><span class="note-rule"></span><span class="note-caption">Content · Performance · Accessibility</span>
     </aside>
   </section>
-  <section class="scene-section" id="experience" data-scene-section aria-label="A scroll-led 3D experience demonstration">
-    <div class="scene-visual" data-three-scene>
+  <section class="scene-section" id="experience" data-scene-section aria-label="An interactive engineering system map">
+    <div class="scene-visual engineering-visual" data-three-scene>
       <img class="scene-poster" src="/assets/3d-experience-poster.svg" alt="" aria-hidden="true" width="1200" height="800">
+      <div class="scene-grid-overlay" aria-hidden="true"></div>
       <div class="scene-shade" aria-hidden="true"></div>
-      <div class="scene-topline"><span>SCROLL STUDY / 001</span><span>WEBGL · OPTIONAL</span></div>
-      <p class="scene-caption">A visual layer that responds to the story.</p>
-      <span class="visually-hidden" data-scene-status aria-live="polite">Static visual preview. All information is available in the page text.</span>
+      <div class="scene-topline"><span>SYSTEM MAP / 001</span><span>WEBGL · PROGRESSIVE</span></div>
+      <div class="scene-core" aria-hidden="true"><span>PLATFORM CORE</span><strong>ORCHESTRATION</strong><small>EVENTS · SERVICES · DATA</small></div>
+      <div class="scene-node-grid" role="group" aria-label="Select a layer of the engineering system">
+        <button class="scene-node" type="button" data-scene-node="interface" aria-pressed="false" aria-describedby="service-scene-readout"><span class="scene-node-index">01 / EXPERIENCE</span><strong>Interface</strong><small>Angular · TypeScript</small></button>
+        <button class="scene-node" type="button" data-scene-node="api" aria-pressed="false" aria-describedby="service-scene-readout"><span class="scene-node-index">02 / SERVICES</span><strong>Application API</strong><small>Python · Django · REST</small></button>
+        <button class="scene-node" type="button" data-scene-node="ai" aria-pressed="false" aria-describedby="service-scene-readout"><span class="scene-node-index">03 / INTELLIGENCE</span><strong>AI &amp; ML</strong><small>OpenCV · Model workflows</small></button>
+        <button class="scene-node" type="button" data-scene-node="data" aria-pressed="false" aria-describedby="service-scene-readout"><span class="scene-node-index">04 / DATA</span><strong>Data platform</strong><small>SQL · Pipelines · Events</small></button>
+        <button class="scene-node is-in-focus" type="button" data-scene-node="edge" aria-pressed="true" aria-describedby="service-scene-readout"><span class="scene-node-index">05 / INDUSTRIAL EDGE</span><strong>Connected systems</strong><small>PLC · HMI · Telemetry</small></button>
+        <button class="scene-node" type="button" data-scene-node="analytics" aria-pressed="false" aria-describedby="service-scene-readout"><span class="scene-node-index">06 / DECISIONS</span><strong>Analytics &amp; BI</strong><small>Power BI · DAX</small></button>
+      </div>
+      <div class="scene-readout" id="service-scene-readout" aria-live="polite" aria-atomic="true">
+        <span data-scene-readout-kicker>05 / INDUSTRIAL EDGE</span>
+        <strong data-scene-readout-title>Connected systems</strong>
+        <p data-scene-readout-copy>PLC and HMI signals, heartbeat checks and production events connect shop-floor equipment with the software platform.</p>
+      </div>
+      <div class="scene-bottomline" aria-hidden="true"><span>SELECT A NODE TO INSPECT</span><span>SCROLL TO TRACE THE SYSTEM</span></div>
+      <span class="visually-hidden" data-scene-status aria-live="polite">Static engineering diagram. Select a system layer to inspect it; all information is available in the page text.</span>
     </div>
     <div class="scene-chapters">
-      <article class="scene-chapter"><span>01 — INTRODUCE</span><h2>Give the idea a shape.</h2><p>Start with the message, audience and action. A 3D object earns its place when it helps someone understand a product, system or process.</p></article>
-      <article class="scene-chapter"><span>02 — EXPLORE</span><h2>Let the scroll reveal detail.</h2><p>Use restrained movement, depth and transitions to guide attention. Keep the narrative readable and the navigation predictable.</p></article>
-      <article class="scene-chapter"><span>03 — CONVERT</span><h2>Finish with a useful next step.</h2><p>Make the call to action, supporting details and contact route available as normal page content—not hidden inside the 3D scene.</p></article>
+      <article class="scene-chapter" data-scene-chapter data-focus="edge,api"><span>01 — CONNECT</span><h2>Bring the edge into the system.</h2><p>PLC and HMI tags, camera streams, device heartbeats and production events form the boundary between physical operations and software services.</p></article>
+      <article class="scene-chapter" data-scene-chapter data-focus="api,ai,data"><span>02 — ORCHESTRATE</span><h2>Route signals through reliable services.</h2><p>Python services, application APIs, model workflows and persistent data stores establish a traceable path from incoming events to usable application state.</p></article>
+      <article class="scene-chapter" data-scene-chapter data-focus="analytics,interface"><span>03 — ACT</span><h2>Make system state actionable.</h2><p>Operator-facing interfaces and analytics turn operational records into clear workflows, investigation tools and business insight.</p></article>
     </div>
   </section>
   <section class="content-section" id="approach">

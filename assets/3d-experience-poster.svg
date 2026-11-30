@@ -1,20 +1,41 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" fill="none">
-<defs>
-<radialGradient id="bg" cx="0" cy="0" r="1" gradientTransform="matrix(0 650 -850 0 600 120)" gradientUnits="userSpaceOnUse"><stop stop-color="#263c30"/><stop offset="1" stop-color="#0c1510"/></radialGradient>
-<radialGradient id="core" cx="0" cy="0" r="1" gradientTransform="matrix(220 240 -210 190 475 230)" gradientUnits="userSpaceOnUse"><stop stop-color="#d8e7d5"/><stop offset=".42" stop-color="#89ad91"/><stop offset="1" stop-color="#355b43"/></radialGradient>
-<linearGradient id="ring" x1="210" y1="210" x2="980" y2="600" gradientUnits="userSpaceOnUse"><stop stop-color="#d4e6d3" stop-opacity=".8"/><stop offset=".5" stop-color="#7ba78a" stop-opacity=".3"/><stop offset="1" stop-color="#c4d9c8" stop-opacity=".75"/></linearGradient>
-<filter id="glow" x="250" y="90" width="700" height="650" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="32"/></filter>
-</defs>
-<path fill="url(#bg)" d="M0 0h1200v800H0z"/>
-<g opacity=".2" stroke="#b7d0bb"><path d="M0 160h1200M0 320h1200M0 480h1200M0 640h1200"/><path d="M150 0v800M300 0v800M450 0v800M600 0v800M750 0v800M900 0v800M1050 0v800"/></g>
-<circle cx="600" cy="400" r="210" fill="#8bb397" opacity=".22" filter="url(#glow)"/>
-<g transform="translate(600 400)">
-<ellipse rx="330" ry="132" transform="rotate(-26)" stroke="url(#ring)" stroke-width="3"/><ellipse rx="280" ry="170" transform="rotate(54)" stroke="url(#ring)" stroke-width="2" opacity=".75"/><ellipse rx="365" ry="205" transform="rotate(12)" stroke="#8eb49a" stroke-opacity=".35" stroke-width="1.5"/>
-<path d="M-220-60C-90-240 130-230 230-40C300 95 180 235 30 220C-115 204-210 100-220-60Z" stroke="#d2e4d3" stroke-opacity=".42" stroke-width="2"/>
-<circle r="128" fill="url(#core)" stroke="#d8e8d9" stroke-opacity=".55" stroke-width="2"/>
-<path d="M-90-45 0-128 95-42 54 86-60 102Z" stroke="#e3eee1" stroke-opacity=".48" stroke-width="2"/><path d="M0-128 10 0 95-42M10 0-60 102M10 0 54 86" stroke="#e3eee1" stroke-opacity=".38"/>
-<circle cx="-230" cy="-90" r="8" fill="#d5e8d6"/><circle cx="230" cy="18" r="8" fill="#d5e8d6"/><circle cx="65" cy="-215" r="7" fill="#a9c9ae"/><circle cx="-45" cy="215" r="6" fill="#a9c9ae"/>
-<path d="M-230-90 0 0 230 18M65-215 0 0-45 215" stroke="#b7d1bb" stroke-opacity=".38" stroke-dasharray="5 10"/>
-</g>
-<g fill="#d7e5d6" font-family="Arial,sans-serif"><text x="64" y="76" font-size="15" letter-spacing="4" opacity=".72">SCROLL STUDY / 001</text><text x="1135" y="76" text-anchor="end" font-size="15" letter-spacing="4" opacity=".72">WEBGL · OPTIONAL</text></g>
+  <defs>
+    <linearGradient id="bg" x1="80" y1="40" x2="1110" y2="780" gradientUnits="userSpaceOnUse"><stop stop-color="#102330"/><stop offset=".55" stop-color="#08131c"/><stop offset="1" stop-color="#0b1720"/></linearGradient>
+    <radialGradient id="halo" cx="0" cy="0" r="1" gradientTransform="matrix(0 260 -330 0 600 395)" gradientUnits="userSpaceOnUse"><stop stop-color="#1b5265" stop-opacity=".48"/><stop offset="1" stop-color="#0a1720" stop-opacity="0"/></radialGradient>
+    <linearGradient id="node" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#172f3c"/><stop offset="1" stop-color="#0c1b25"/></linearGradient>
+    <linearGradient id="wire" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7fd4dc" stop-opacity=".8"/><stop offset="1" stop-color="#4d8ca6" stop-opacity=".28"/></linearGradient>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h1200v800H0z"/>
+  <path fill="url(#halo)" d="M0 0h1200v800H0z"/>
+  <g stroke="#7ca4b4" stroke-opacity=".09"><path d="M0 80h1200M0 160h1200M0 240h1200M0 320h1200M0 400h1200M0 480h1200M0 560h1200M0 640h1200M0 720h1200"/><path d="M80 0v800M160 0v800M240 0v800M320 0v800M400 0v800M480 0v800M560 0v800M640 0v800M720 0v800M800 0v800M880 0v800M960 0v800M1040 0v800M1120 0v800"/></g>
+  <g stroke="url(#wire)" stroke-width="3" opacity=".8">
+    <path d="M600 400C490 330 330 260 180 220"/>
+    <path d="M600 400C600 300 600 220 600 160"/>
+    <path d="M600 400C710 330 870 260 1020 220"/>
+    <path d="M600 400C740 450 880 540 1020 580"/>
+    <path d="M600 400C600 500 600 580 600 640"/>
+    <path d="M600 400C460 450 320 540 180 580"/>
+  </g>
+  <g fill="#81d5df"><circle cx="180" cy="220" r="6"/><circle cx="600" cy="160" r="6"/><circle cx="1020" cy="220" r="6"/><circle cx="1020" cy="580" r="6"/><circle cx="600" cy="640" r="6"/><circle cx="180" cy="580" r="6"/></g>
+  <g stroke="#82c6d3" stroke-opacity=".45" fill="url(#node)">
+    <rect x="75" y="164" width="210" height="112" rx="3"/><rect x="495" y="104" width="210" height="112" rx="3"/><rect x="915" y="164" width="210" height="112" rx="3"/>
+    <rect x="915" y="524" width="210" height="112" rx="3"/><rect x="495" y="584" width="210" height="112" rx="3"/><rect x="75" y="524" width="210" height="112" rx="3"/>
+    <rect x="468" y="326" width="264" height="148" rx="4" fill="#102634" stroke="#92dce3" stroke-opacity=".75"/>
+  </g>
+  <g fill="#7fc9d5" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="2">
+    <text x="96" y="193">01 / EXPERIENCE</text><text x="516" y="133">02 / SERVICES</text><text x="936" y="193">03 / INTELLIGENCE</text>
+    <text x="936" y="553">04 / DATA</text><text x="516" y="613">05 / INDUSTRIAL EDGE</text><text x="96" y="553">06 / DECISIONS</text>
+    <text x="600" y="363" text-anchor="middle">PLATFORM CORE</text>
+  </g>
+  <g fill="#e5eef1" font-family="Arial,sans-serif" font-size="22" font-weight="700">
+    <text x="96" y="231">INTERFACE</text><text x="516" y="171">APPLICATION API</text><text x="936" y="231">AI / ML</text>
+    <text x="936" y="591">DATA PLATFORM</text><text x="516" y="651">INDUSTRIAL EDGE</text><text x="96" y="591">ANALYTICS / BI</text>
+    <text x="600" y="407" text-anchor="middle">ORCHESTRATION</text>
+  </g>
+  <g fill="#9db2bd" font-family="Arial,sans-serif" font-size="14">
+    <text x="96" y="254">Angular · TypeScript</text><text x="516" y="194">Python · Django · REST</text><text x="936" y="254">Computer vision · Models</text>
+    <text x="936" y="614">SQL · Pipelines · Events</text><text x="516" y="674">PLC · HMI · Telemetry</text><text x="96" y="614">Power BI · DAX</text>
+    <text x="600" y="440" text-anchor="middle">EVENTS · SERVICES · DATA</text>
+  </g>
+  <g fill="#9db2bd" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="3"><text x="64" y="66">ENGINEERING SYSTEM MAP / 001</text><text x="1136" y="66" text-anchor="end">STATIC FALLBACK / WEBGL OPTIONAL</text></g>
 </svg>
