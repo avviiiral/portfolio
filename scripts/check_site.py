@@ -465,11 +465,18 @@ def main() -> int:
             'data-three-scene',
             'data-scene-section',
             '/assets/3d-experience-poster.svg',
-            'prefers-reduced-motion',
             '"@type":"Service"',
         ):
             if required not in three_d_source:
                 errors.append(f"3D service page: missing progressive-enhancement/schema marker {required}")
+    three_d_css = ROOT / "services" / "three-d-scroll-websites.css"
+    if not three_d_css.is_file():
+        errors.append("3D service stylesheet not found")
+    else:
+        style_source = three_d_css.read_text(encoding="utf-8")
+        for required in ("scene-poster", "@media(max-width:620px)", "@media(prefers-reduced-motion:reduce)"):
+            if required not in style_source:
+                errors.append(f"3D service stylesheet: missing responsive/accessibility rule {required}")
     three_d_script = ROOT / "assets" / "js" / "three-d-scene.js"
     if not three_d_script.is_file():
         errors.append("3D scene module not found")

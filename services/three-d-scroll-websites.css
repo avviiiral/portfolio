@@ -1,4 +1,3 @@
-@import url("/editorial.css");
 :root{color-scheme:light;--paper:#f3f1eb;--ink:#202722;--muted:#66716a;--line:#d9ddd4;--accent:#617b68;--deep:#101814;--serif:"Instrument Serif",Georgia,serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:5rem}
