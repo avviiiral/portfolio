@@ -232,7 +232,7 @@ html.dark .page-figure-poster-dark { display: block; }
   text-transform: uppercase;
 }
 .page-figure-key:hover,
-.page-figure-key.is-hovered,
+.page-figure-key.is-hovered { background: color-mix(in srgb, var(--scene-key-active) 55%, transparent); }
 .page-figure-key[aria-pressed="true"] {
   background: var(--scene-key-active);
   box-shadow: inset 0 -2px 0 var(--scene-signal);
@@ -241,6 +241,27 @@ html.dark .page-figure-poster-dark { display: block; }
   outline: 2px solid var(--scene-accent);
   outline-offset: -2px;
 }
+/* Footer link from the plate to the 3D web service. */
+.page-figure-cta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding: 10px 16px 11px;
+  border-top: 1px solid var(--scene-rule);
+  border-bottom: 0;
+  color: var(--scene-muted);
+  font: 600 .6rem/1.5 var(--scene-mono);
+  letter-spacing: .09em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color .2s ease, color .2s ease;
+}
+.page-figure-cta span { color: var(--scene-ink); white-space: nowrap; }
+.page-figure-cta:hover { background: var(--scene-key-active); color: var(--scene-ink); }
+.page-figure-cta:focus-visible { outline: 2px solid var(--scene-accent); outline-offset: -2px; }
+
 /* Without the live model the key is a legend. */
 .page-figure:not([data-scene-mode="webgl"]) .page-figure-key { cursor: default; }
 .page-figure:not([data-scene-mode="webgl"]) .page-figure-key:hover { background: transparent; box-shadow: none; }

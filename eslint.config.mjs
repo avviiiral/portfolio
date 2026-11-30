@@ -18,7 +18,8 @@ export default [
         getComputedStyle: "readonly",
         IntersectionObserver: "readonly",
         MutationObserver: "readonly",
-        ResizeObserver: "readonly"
+        ResizeObserver: "readonly",
+        URLSearchParams: "readonly"
       }
     },
     rules

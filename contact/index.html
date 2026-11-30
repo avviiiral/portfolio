@@ -21,14 +21,14 @@
 <meta property="og:title" content="Contact Aviral Goyal | Freelance &amp; Career Enquiries">
 <meta property="og:description" content="Discuss a full-stack, AI/ML or data analytics project, or get in touch about a professional opportunity.">
 <meta property="og:url" content="https://aviral-goyal.netlify.app/contact/">
-<meta property="og:image" content="https://aviral-goyal.netlify.app/og-image.jpg">
+<meta property="og:image" content="https://aviral-goyal.netlify.app/assets/social/contact.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Aviral Goyal developer portfolio">
+<meta property="og:image:alt" content="Contact card with a route map from India to remote collaborators">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Contact Aviral Goyal | Freelance &amp; Career Enquiries">
 <meta name="twitter:description" content="Discuss a full-stack, AI/ML or data analytics project, or get in touch about a professional opportunity.">
-<meta name="twitter:image" content="https://aviral-goyal.netlify.app/og-image.jpg">
+<meta name="twitter:image" content="https://aviral-goyal.netlify.app/assets/social/contact.jpg">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -149,6 +149,7 @@
       >
 
         <input type="hidden" name="form-name" value="contact">
+        <input type="hidden" name="enquiry-context" value="">
 
         <p hidden>
           <label>
@@ -160,6 +161,8 @@
         <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:1.2rem;margin-bottom:1.5rem">
           Send a message
         </div>
+
+        <p class="form-context-note" data-enquiry-note hidden>You came here from <strong data-enquiry-topic></strong>, so the project type and subject are filled in. Change anything that doesn’t fit.</p>
 
         <div class="form-row">
 
@@ -210,6 +213,7 @@
               <option>Website or web application</option>
               <option>Data analytics or Power BI</option>
               <option>AI, data or automation</option>
+              <option>3D or interactive web experience</option>
               <option>Bug fix or feature improvement</option>
               <option>Other / not sure yet</option>
             </select>
@@ -320,5 +324,6 @@ document.querySelectorAll(".contact-copy").forEach(btn => {
 });
 </script>
 <script type="module" src="/assets/js/page-scene.js"></script>
+<script type="module" src="/assets/js/enquiry-context.js"></script>
 </body>
 </html>

@@ -22,6 +22,8 @@ There is no build step: plain HTML, CSS and a little vanilla JavaScript, deploye
 | `assets/js/page-scene.js`, `assets/js/scene/page-models.js`, `assets/js/scene/page-renderer.js` | Page plates: the live 3D model on every other page (see below). Capability checks and lifecycle (`page-scene.js`), one model per page built from that page's content (`page-models.js`) and the Three.js renderer (`page-renderer.js`) |
 | `assets/css/page-scene.css`, `assets/posters/*.svg` | Plate layout, key and palette (`--scene-*` tokens, matching the homepage figure), card depth styles, and the light and dark static drawings generated from the models by `scripts/render_page_posters.mjs` |
 | `assets/js/depth-tilt.js` | Subtle pointer-led depth on cards marked `data-tilt` (mouse only; off with reduced motion) |
+| `assets/js/enquiry-context.js` | Contact form context: `/contact/?topic=<id>` pre-selects the project type and subject and records the topic in the hidden `enquiry-context` field |
+| `assets/social/*.jpg`, `scripts/render_social_cards.py` | Per-page 1200×630 social preview cards (title plus the page's plate), used by `og:image`/`twitter:image`. Re-render after changing a page title or plate; needs Playwright, see the script header |
 | `thank-you.html` | Redirect target after a Netlify Forms submission (`noindex`) |
 | `404.html` | Custom "page not found" page (served automatically by Netlify) |
 | `_headers` | Netlify security headers, including the Content-Security-Policy |
@@ -29,7 +31,7 @@ There is no build step: plain HTML, CSS and a little vanilla JavaScript, deploye
 | `robots.txt`, `sitemap.xml`, `llms.txt` | Search crawler discovery, clean canonical URL discovery, and an AI-readable summary of services, career interests and project evidence |
 | `favicon.svg` | Scalable browser-tab and bookmark icon |
 | `profile.jpg`, `profile.webp` | Portrait (WebP is served first, JPG is the fallback) |
-| `og-image.jpg` | 1200×630 social-share image used by Open Graph and Twitter cards |
+| `og-image.jpg` | 1200×630 social-share image for the homepage, 404 and thank-you pages (other pages use their own card in `assets/social/`) |
 | `Aviral_Goyal_Resume.pdf` | Downloadable resume |
 | `docs/` | Analytics set-up notes and a private-lead-tracker template |
 | `scripts/check_site.py` | Offline checks (broken links, sitemap, meta tags, markup) |
