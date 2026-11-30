@@ -491,9 +491,35 @@ def main() -> int:
         errors.append("3D service stylesheet not found")
     else:
         style_source = three_d_css.read_text(encoding="utf-8")
-        for required in ("scene-poster", "@media(max-width:620px)", "@media(prefers-reduced-motion:reduce)"):
+        for required in ("@media(max-width:620px)", "@media(prefers-reduced-motion:reduce)"):
             if required not in style_source:
                 errors.append(f"3D service stylesheet: missing responsive/accessibility rule {required}")
+
+    # The engineering figure is shared by both 3D pages. Its HTML must stay complete without
+    # JavaScript: a static drawing for each theme and a described, focusable control per layer.
+    scene_css = ROOT / "assets" / "css" / "engineering-scene.css"
+    if not scene_css.is_file():
+        errors.append("assets/css/engineering-scene.css not found")
+    else:
+        scene_style = scene_css.read_text(encoding="utf-8")
+        for required in ("scene-poster", "@media (max-width: 979px)", "@media (prefers-reduced-motion: reduce)", "--scene-ink"):
+            if required not in scene_style:
+                errors.append(f"engineering-scene.css: missing fallback/responsive rule {required}")
+    for rel in ("assets/3d-experience-poster.svg", "assets/3d-experience-poster-dark.svg"):
+        if not (ROOT / rel).is_file():
+            errors.append(f"{rel}: static drawing not found (run node scripts/render_scene_poster.mjs)")
+    for module in ("system-model.js", "system-renderer.js", "layer-inspector.js", "leader-lines.js"):
+        if not (ROOT / "assets" / "js" / "scene" / module).is_file():
+            errors.append(f"assets/js/scene/{module}: 3D scene module not found")
+    for rel, source in (("index.html", homepage_source), ("services/3d-scroll-websites/index.html", three_d_source if three_d_page.is_file() else "")):
+        page_ids = set(re.findall(r'\bid="([^"]+)"', source))
+        nodes = re.findall(r'<button\b[^>]*\bdata-scene-node="([^"]+)"[^>]*>', source)
+        if len(nodes) != 6:
+            errors.append(f"{rel}: expected 6 engineering layer controls, found {len(nodes)}")
+        for button in re.findall(r'<button\b[^>]*\bdata-scene-node="[^"]+"[^>]*>', source):
+            described = re.search(r'aria-describedby="([^"]+)"', button)
+            if not described or described.group(1) not in page_ids:
+                errors.append(f"{rel}: layer control without an existing aria-describedby target: {button[:80]}")
     three_d_script = ROOT / "assets" / "js" / "three-d-scene.js"
     if not three_d_script.is_file():
         errors.append("3D scene module not found")

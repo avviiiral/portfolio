@@ -93,29 +93,52 @@
       <span class="note-index">01 / THE PRINCIPLE</span><p>Motion should clarify the story, not compete with it.</p><span class="note-rule"></span><span class="note-caption">Content · Performance · Accessibility</span>
     </aside>
   </section>
-  <section class="scene-section" id="experience" data-scene-section aria-label="An interactive engineering system map">
-    <div class="scene-visual engineering-visual" data-three-scene>
-      <img class="scene-poster" src="/assets/3d-experience-poster.svg" alt="" aria-hidden="true" width="1200" height="800">
-      <div class="scene-grid-overlay" aria-hidden="true"></div>
-      <div class="scene-shade" aria-hidden="true"></div>
-      <div class="scene-topline"><span>SYSTEM MAP / 001</span><span>WEBGL · PROGRESSIVE</span></div>
-      <div class="scene-core" aria-hidden="true"><span>PLATFORM CORE</span><strong>ORCHESTRATION</strong><small>EVENTS · SERVICES · DATA</small></div>
-      <div class="scene-node-grid" role="group" aria-label="Select a layer of the engineering system">
-        <button class="scene-node" type="button" data-scene-node="interface" aria-pressed="false" aria-describedby="service-scene-readout"><span class="scene-node-index">01 / EXPERIENCE</span><strong>Interface</strong><small>Angular · TypeScript</small></button>
-        <button class="scene-node" type="button" data-scene-node="api" aria-pressed="false" aria-describedby="service-scene-readout"><span class="scene-node-index">02 / SERVICES</span><strong>Application API</strong><small>Python · Django · REST</small></button>
-        <button class="scene-node" type="button" data-scene-node="ai" aria-pressed="false" aria-describedby="service-scene-readout"><span class="scene-node-index">03 / INTELLIGENCE</span><strong>AI &amp; ML</strong><small>OpenCV · Model workflows</small></button>
-        <button class="scene-node" type="button" data-scene-node="data" aria-pressed="false" aria-describedby="service-scene-readout"><span class="scene-node-index">04 / DATA</span><strong>Data platform</strong><small>SQL · Pipelines · Events</small></button>
-        <button class="scene-node is-in-focus" type="button" data-scene-node="edge" aria-pressed="true" aria-describedby="service-scene-readout"><span class="scene-node-index">05 / INDUSTRIAL EDGE</span><strong>Connected systems</strong><small>PLC · HMI · Telemetry</small></button>
-        <button class="scene-node" type="button" data-scene-node="analytics" aria-pressed="false" aria-describedby="service-scene-readout"><span class="scene-node-index">06 / DECISIONS</span><strong>Analytics &amp; BI</strong><small>Power BI · DAX</small></button>
+  <section class="scene-section" id="experience" data-scene-section aria-label="An interactive engineering system drawing">
+    <figure class="engineering-visual" data-three-scene data-scene-mode="static">
+      <figcaption class="scene-topline">
+        <span>Fig. 1 — Signal path, plant floor to decision</span>
+        <span aria-hidden="true">Axonometric · not to scale</span>
+        <span class="visually-hidden">Exploded drawing of five stacked system levels: industrial equipment at the bottom, then application services, the data platform and applied intelligence, with the operator interface and analytics reports at the top, linked by the path a production signal takes. The layer list describes each level.</span>
+      </figcaption>
+      <div class="scene-drawing" data-scene-viewport>
+        <img class="scene-poster scene-poster-light" src="/assets/3d-experience-poster.svg" alt="" width="554" height="813" loading="lazy" decoding="async">
+        <img class="scene-poster scene-poster-dark" src="/assets/3d-experience-poster-dark.svg" alt="" width="554" height="813" loading="lazy" decoding="async">
       </div>
-      <div class="scene-readout" id="service-scene-readout" aria-live="polite" aria-atomic="true">
-        <span data-scene-readout-kicker>05 / INDUSTRIAL EDGE</span>
-        <strong data-scene-readout-title>Connected systems</strong>
-        <p data-scene-readout-copy>PLC and HMI signals, heartbeat checks and production events connect shop-floor equipment with the software platform.</p>
+      <div class="scene-legend">
+        <p class="scene-legend-title" id="system-layers-title">System layers <span>Select to inspect</span></p>
+        <ul class="scene-node-list" aria-labelledby="system-layers-title">
+          <li>
+            <button class="scene-node" type="button" data-scene-node="interface" aria-pressed="false" aria-describedby="layer-interface-detail"><span class="scene-node-index">L5 / EXPERIENCE</span><strong>Interface</strong><small>Angular · TypeScript</small></button>
+            <p class="scene-node-detail" id="layer-interface-detail">Angular and TypeScript frontends turn live system state into focused workflows for operators, analysts and product users.</p>
+          </li>
+          <li>
+            <button class="scene-node" type="button" data-scene-node="analytics" aria-pressed="false" aria-describedby="layer-analytics-detail"><span class="scene-node-index">L5 / DECISIONS</span><strong>Analytics &amp; BI</strong><small>Power BI · DAX</small></button>
+            <p class="scene-node-detail" id="layer-analytics-detail">Power BI, DAX and application metrics turn traceable records into operational insight and measurable business context.</p>
+          </li>
+          <li>
+            <button class="scene-node" type="button" data-scene-node="ai" aria-pressed="false" aria-describedby="layer-ai-detail"><span class="scene-node-index">L4 / INTELLIGENCE</span><strong>AI &amp; ML</strong><small>OpenCV · Model workflows</small></button>
+            <p class="scene-node-detail" id="layer-ai-detail">Computer vision and machine-learning workflows interpret image or operational signals and pass useful results into the product.</p>
+          </li>
+          <li>
+            <button class="scene-node" type="button" data-scene-node="data" aria-pressed="false" aria-describedby="layer-data-detail"><span class="scene-node-index">L3 / DATA</span><strong>Data platform</strong><small>SQL · Pipelines · Events</small></button>
+            <p class="scene-node-detail" id="layer-data-detail">SQL-backed models and event pipelines preserve operational history and make application data available for reliable analysis.</p>
+          </li>
+          <li>
+            <button class="scene-node" type="button" data-scene-node="api" aria-pressed="false" aria-describedby="layer-api-detail"><span class="scene-node-index">L2 / SERVICES</span><strong>Application API</strong><small>Python · Django · REST</small></button>
+            <p class="scene-node-detail" id="layer-api-detail">Python and Django services coordinate domain logic, validation and REST APIs across the application boundary.</p>
+          </li>
+          <li>
+            <button class="scene-node" type="button" data-scene-node="edge" aria-pressed="false" aria-describedby="layer-edge-detail"><span class="scene-node-index">L1 / INDUSTRIAL EDGE</span><strong>Connected systems</strong><small>PLC · HMI · Telemetry</small></button>
+            <p class="scene-node-detail" id="layer-edge-detail">PLC and HMI signals, heartbeat checks and production events connect shop-floor equipment with the software platform.</p>
+          </li>
+        </ul>
       </div>
-      <div class="scene-bottomline" aria-hidden="true"><span>SELECT A NODE TO INSPECT</span><span>SCROLL TO TRACE THE SYSTEM</span></div>
-      <span class="visually-hidden" data-scene-status aria-live="polite">Static engineering diagram. Select a system layer to inspect it; all information is available in the page text.</span>
-    </div>
+      <div class="scene-readout" data-scene-readout aria-hidden="true">
+        <span data-scene-readout-kicker></span>
+        <strong data-scene-readout-title></strong>
+        <p data-scene-readout-copy></p>
+      </div>
+    </figure>
     <div class="scene-chapters">
       <article class="scene-chapter" data-scene-chapter data-focus="edge,api"><span>01 — CONNECT</span><h2>Bring the edge into the system.</h2><p>PLC and HMI tags, camera streams, device heartbeats and production events form the boundary between physical operations and software services.</p></article>
       <article class="scene-chapter" data-scene-chapter data-focus="api,ai,data"><span>02 — ORCHESTRATE</span><h2>Route signals through reliable services.</h2><p>Python services, application APIs, model workflows and persistent data stores establish a traceable path from incoming events to usable application state.</p></article>
@@ -152,8 +175,6 @@
   theme.addEventListener("click", () => { document.documentElement.classList.toggle("dark"); try { localStorage.setItem("theme", document.documentElement.classList.contains("dark") ? "dark" : "light"); } catch (error) {} sync(); });
   try { if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark"); } catch (error) {}
   sync();
-  const status = document.querySelector("[data-scene-status]");
-  if (status && !("WebGLRenderingContext" in window)) status.textContent = "Static visual preview. This browser does not support WebGL; all information remains available in the page text.";
 })();
 </script>
 <script type="module" src="/assets/js/three-d-scene.js"></script>

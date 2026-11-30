@@ -21,4 +21,11 @@ jobs:
         with:
           node-version: "22"
       - name: Check progressive 3D module syntax
-        run: node --check assets/js/three-d-scene.js
+        run: |
+          for file in assets/js/three-d-scene.js assets/js/scene/*.js scripts/render_scene_poster.mjs; do
+            node --check "$file"
+          done
+      - name: Lint 3D modules for undefined identifiers and unused bindings
+        run: npx --yes eslint@10.16.0 assets/js scripts/render_scene_poster.mjs
+      - name: Check the static drawings match the scene model
+        run: node scripts/render_scene_poster.mjs --check

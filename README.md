@@ -17,6 +17,8 @@ There is no build step: plain HTML, CSS and a little vanilla JavaScript, deploye
 | `articles/*.html` | Short engineering notes on reliability and auditable data workflows |
 | `portfolio-refresh.css`, `editorial.css`, `case-study.css`, `project-gallery.css`, `project-gallery.scss`, `portfolio.js` | Shared layout foundations, editorial design system, case-study styling, responsive project UI gallery and its SCSS source, and the architecture switcher |
 | `assets/previews/` | Three self-contained synthetic SVG interface previews for PWMS, BGLIIN.AI and the AI Data Analyst Agent |
+| `assets/js/three-d-scene.js`, `assets/js/scene/` | Engineering figure on the homepage and the 3D service page: capability checks and WebGL lifecycle (`three-d-scene.js`), the shared system model (`system-model.js`), the layer legend and scroll state (`layer-inspector.js`), the Three.js renderer (`system-renderer.js`) and drawing leaders (`leader-lines.js`) |
+| `assets/css/engineering-scene.css`, `assets/3d-experience-poster*.svg` | Figure layout and drawing palette (`--scene-*` tokens), plus the light and dark static drawings generated from the model by `scripts/render_scene_poster.mjs` |
 | `thank-you.html` | Redirect target after a Netlify Forms submission (`noindex`) |
 | `404.html` | Custom "page not found" page (served automatically by Netlify) |
 | `_headers` | Netlify security headers, including the Content-Security-Policy |
@@ -43,6 +45,8 @@ Netlify Forms only work once deployed, so the contact form will not submit local
 ```bash
 python3 scripts/check_site.py
 ```
+
+After changing `assets/js/scene/system-model.js` or the `--scene-*` colours, regenerate the static drawings with `node scripts/render_scene_poster.mjs`; CI fails if they are stale (`--check`). CI also runs `node --check` and a pinned ESLint (`eslint.config.mjs`, via `npx`) on the scene modules.
 
 The checker validates page titles/descriptions/canonicals, social metadata, markup structure, duplicate IDs, image alt text, safe external links, internal links/anchors, referenced homepage assets, the robots.txt sitemap directive, favicon availability, and sitemap consistency. Google Search Console verification token files are excluded from page validation. The same script runs in GitHub Actions on every push and pull request (`.github/workflows/site-checks.yml`). It needs only Python 3.
 
