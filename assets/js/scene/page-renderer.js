@@ -586,6 +586,8 @@ export function createPageRenderer(THREE, { figure, viewport, model, compact, on
   }
 
   function handleCanvasMove(event) {
+    // Touch has no hover: a drag that starts on the model is a scroll, so only a tap picks.
+    if (event.pointerType === "touch" && event.type === "pointermove") return;
     const bounds = canvas.getBoundingClientRect();
     pointer.set(((event.clientX - bounds.left) / bounds.width) * 2 - 1, -(((event.clientY - bounds.top) / bounds.height) * 2 - 1));
     pickPending = true;

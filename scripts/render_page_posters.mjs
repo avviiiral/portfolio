@@ -36,6 +36,38 @@ const EPSILON = 0.006;
 const EPSILON_Y = 0.0005;
 const REQUIRED_TOKENS = ["sheet", "plate", "part", "ink", "ghost", "accent", "wash", "signal", "shadow", "shadow-strength"];
 
+/* ---------- File access with readable failures ---------- */
+
+const relative = (path) => path.slice(ROOT.length + 1) || path;
+
+/** Stop with one clear line instead of a stack trace when a file cannot be read or written. */
+function fail(action, path, error) {
+  console.error(`render_page_posters: could not ${action} ${relative(path)} (${error.code || error.message})`);
+  process.exit(1);
+}
+
+function readText(path) {
+  try {
+    return readFileSync(path, "utf8");
+  } catch (error) {
+    return fail("read", path, error);
+  }
+}
+
+/** Contents of a file, or null when it does not exist yet (a poster not generated so far). */
+function readOptional(path) {
+  if (!existsSync(path)) return null;
+  return readText(path);
+}
+
+function writeText(path, text) {
+  try {
+    writeFileSync(path, text);
+  } catch (error) {
+    fail("write", path, error);
+  }
+}
+
 /* ---------- Palette from the stylesheet ---------- */
 
 function readPalette(css, pattern, label) {
@@ -339,14 +371,18 @@ function renderPoster(id, model, palette, theme) {
   ].join("\n");
 }
 
-const css = readFileSync(CSS_PATH, "utf8");
+const css = readText(CSS_PATH);
 const palettes = {
   light: readPalette(css, /\n\.page-figure \{([^}]*)\}/, "Light"),
   dark: readPalette(css, /\nbody\.dark \.page-figure,\s*html\.dark \.page-figure \{([^}]*)\}/, "Dark")
 };
 const checkOnly = process.argv.includes("--check");
 const only = process.argv.slice(2).filter((arg) => !arg.startsWith("--"));
-mkdirSync(OUTPUT_DIR, { recursive: true });
+try {
+  mkdirSync(OUTPUT_DIR, { recursive: true });
+} catch (error) {
+  fail("create", OUTPUT_DIR, error);
+}
 let stale = 0;
 Object.entries(PAGE_MODELS).forEach(([id, model]) => {
   if (only.length && !only.includes(id)) return;
@@ -355,13 +391,13 @@ Object.entries(PAGE_MODELS).forEach(([id, model]) => {
     const name = theme === "light" ? `${id}.svg` : `${id}-dark.svg`;
     const target = join(OUTPUT_DIR, name);
     if (checkOnly) {
-      if (!existsSync(target) || readFileSync(target, "utf8") !== output) {
+      if (readOptional(target) !== output) {
         console.error(`assets/posters/${name} is out of date; run node scripts/render_page_posters.mjs`);
         stale += 1;
       }
       return;
     }
-    writeFileSync(target, output);
+    writeText(target, output);
     const size = output.match(/width="(\d+)" height="(\d+)"/);
     console.log(`wrote assets/posters/${name} (${size[1]}×${size[2]}, ${output.length} bytes)`);
   });
@@ -370,16 +406,31 @@ Object.entries(PAGE_MODELS).forEach(([id, model]) => {
 function checkPageLinks() {
   const problems = [];
   const pages = [];
-  const walk = (dir) => readdirSync(dir, { withFileTypes: true }).forEach((entry) => {
-    if (entry.name.startsWith(".") || entry.name === "node_modules") return;
-    const path = join(dir, entry.name);
-    if (entry.isDirectory()) walk(path);
-    else if (entry.name.endsWith(".html")) pages.push(path);
-  });
+  const walk = (dir) => {
+    let entries;
+    try {
+      entries = readdirSync(dir, { withFileTypes: true });
+    } catch (error) {
+      problems.push(`could not list ${relative(dir)} (${error.code || error.message})`);
+      return;
+    }
+    entries.forEach((entry) => {
+      if (entry.name.startsWith(".") || entry.name === "node_modules") return;
+      const path = join(dir, entry.name);
+      if (entry.isDirectory()) walk(path);
+      else if (entry.name.endsWith(".html")) pages.push(path);
+    });
+  };
   walk(ROOT);
   pages.forEach((path) => {
-    const html = readFileSync(path, "utf8");
-    const rel = path.slice(ROOT.length + 1);
+    let html;
+    try {
+      html = readFileSync(path, "utf8");
+    } catch (error) {
+      problems.push(`could not read ${relative(path)} (${error.code || error.message})`);
+      return;
+    }
+    const rel = relative(path);
     for (const figure of html.matchAll(/<figure\b[^>]*data-page-scene="([^"]+)"[^>]*>([\s\S]*?)<\/figure>/g)) {
       const [whole, id, inner] = figure;
       const model = PAGE_MODELS[id];
@@ -400,7 +451,7 @@ function checkPageLinks() {
       });
       for (const [, name, width, height] of inner.matchAll(/src="\/assets\/posters\/([a-z0-9-]+\.svg)" alt="" width="(\d+)" height="(\d+)"/g)) {
         const target = join(OUTPUT_DIR, name);
-        const size = existsSync(target) ? readFileSync(target, "utf8").match(/width="(\d+)" height="(\d+)"/) : null;
+        const size = readOptional(target)?.match(/width="(\d+)" height="(\d+)"/) ?? null;
         if (!size || size[1] !== width || size[2] !== height) problems.push(`${rel}: ${name} is drawn at ${size ? `${size[1]}×${size[2]}` : "nothing"}, but the page declares ${width}×${height}`);
       }
     }

@@ -19,6 +19,11 @@ const RUN_MARGIN = "80px 0px";
 
 const figures = [...document.querySelectorAll("[data-page-scene]")];
 
+/** Analytics through the site's existing gtag/GTM helper; never sends personal data. */
+function track(name, parameters) {
+  if (typeof window.gtag === "function") window.gtag("event", name, { event_category: "portfolio", ...parameters });
+}
+
 if (figures.length) {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const compactQuery = window.matchMedia("(hover: none), (max-width: 760px)");
@@ -78,7 +83,15 @@ if (figures.length) {
     tag.setAttribute("aria-hidden", "true");
     viewport.append(tag);
 
-    const plate = { id, figure, viewport, keys, linked, tag, renderer: null, failed: "", loading: false, generation: 0, onScreen: false, pinned: null, preview: null };
+    const plate = { id, figure, viewport, keys, linked, tag, renderer: null, failed: "", loading: false, generation: 0, onScreen: false, pinned: null, preview: null, engaged: false };
+
+    /** First deliberate interaction with this plate on this page view. */
+    function engage(how) {
+      if (plate.engaged) return;
+      plate.engaged = true;
+      track("plate_interaction", { plate: id, interaction: how, mode: figure.dataset.sceneMode || "static" });
+    }
+    figure.querySelector("[data-plate-cta]")?.addEventListener("click", () => track("plate_cta_click", { plate: id }));
 
     function setMode(mode, reason) {
       figure.dataset.sceneMode = mode;
@@ -101,14 +114,17 @@ if (figures.length) {
       key.addEventListener("click", () => {
         plate.pinned = plate.pinned === key.dataset.sceneLink ? null : key.dataset.sceneLink;
         syncEmphasis();
+        engage("key");
       });
     });
     [...keys, ...linked].forEach((element) => {
       const enter = () => { plate.preview = element.dataset.sceneLink; syncEmphasis(); };
       const leave = () => { if (plate.preview === element.dataset.sceneLink) plate.preview = null; syncEmphasis(); };
-      element.addEventListener("pointerenter", enter);
+      element.addEventListener("pointerenter", (event) => { if (event.pointerType !== "touch") enter(); });
       element.addEventListener("pointerleave", leave);
-      element.addEventListener("focusin", enter);
+      // Preview on keyboard focus only; a mouse click focuses the button too, and that focus
+      // must not keep a station highlighted after it has been unpinned.
+      element.addEventListener("focusin", () => { if (element.matches(":focus-visible")) enter(); });
       element.addEventListener("focusout", leave);
     });
     figure.addEventListener("keydown", (event) => {
@@ -168,7 +184,11 @@ if (figures.length) {
           model,
           compact: compactQuery.matches,
           onHover: (groupId) => { plate.preview = groupId; syncEmphasis(); },
-          onSelect: (groupId) => { plate.pinned = groupId && plate.pinned !== groupId ? groupId : null; syncEmphasis(); },
+          onSelect: (groupId) => {
+            plate.pinned = groupId && plate.pinned !== groupId ? groupId : null;
+            syncEmphasis();
+            if (groupId) engage("model");
+          },
           onAnchor: (x, y, visible) => {
             const show = visible && Boolean(tag.textContent);
             tag.classList.toggle("is-visible", show);
