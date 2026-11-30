@@ -66,8 +66,20 @@ CARDS = {
 FONT_LINK = "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap"
 
 
+def fail(action: str, path: Path, error: Exception) -> None:
+    """Stop with one readable line instead of a traceback when a file cannot be used."""
+    sys.exit(f"render_social_cards: could not {action} {path.relative_to(ROOT)} ({error})")
+
+
+def read_text(path: Path) -> str:
+    try:
+        return path.read_text(encoding="utf-8")
+    except OSError as error:
+        fail("read", path, error)
+
+
 def canonical_path(page: str) -> str:
-    source = (ROOT / page).read_text(encoding="utf-8")
+    source = read_text(ROOT / page)
     match = re.search(r'<link rel="canonical" href="https://[^/]+(/[^"]*)"', source)
     return match.group(1) if match else "/"
 
@@ -75,13 +87,16 @@ def canonical_path(page: str) -> str:
 def tight_poster(card_id: str):
     """The plate's poster cropped to its drawing: posters keep headroom for the live model's
     exploded and rotated states, which a still card does not need."""
-    svg = (ROOT / "assets" / "posters" / f"{card_id}.svg").read_text(encoding="utf-8")
+    poster_path = ROOT / "assets" / "posters" / f"{card_id}.svg"
+    svg = read_text(poster_path)
     numbers = []
     for attr in re.findall(r'(?:points|d)="([^"]+)"', svg):
         values = [float(v) for v in re.findall(r"-?\d+(?:\.\d+)?", attr)]
         numbers.extend(zip(values[0::2], values[1::2]))
     for cx, cy, r in re.findall(r'<circle cx="(-?[\d.]+)" cy="(-?[\d.]+)" r="([\d.]+)"', svg):
         numbers.append((float(cx), float(cy)))
+    if not numbers:
+        sys.exit(f"render_social_cards: {poster_path.relative_to(ROOT)} has no drawing; run node scripts/render_page_posters.mjs")
     xs, ys = [x for x, _ in numbers], [y for _, y in numbers]
     margin = 16
     x0, y0 = min(xs) - margin, min(ys) - margin
@@ -130,7 +145,10 @@ async def main(selected):
         from playwright.async_api import async_playwright
     except ImportError:
         sys.exit("render_social_cards: needs Playwright (pip install playwright && playwright install chromium)")
-    OUTPUT.mkdir(parents=True, exist_ok=True)
+    try:
+        OUTPUT.mkdir(parents=True, exist_ok=True)
+    except OSError as error:
+        fail("create", OUTPUT, error)
     async with async_playwright() as playwright:
         # CHROME_PATH lets the script use an installed Chrome instead of Playwright's download.
         browser = await playwright.chromium.launch(executable_path=os.environ.get("CHROME_PATH") or None)
@@ -139,7 +157,11 @@ async def main(selected):
             await page.set_content(card_html(card_id), wait_until="networkidle")
             await page.evaluate("document.fonts.ready")
             target = OUTPUT / f"{card_id}.jpg"
-            await page.screenshot(path=str(target), type="jpeg", quality=84)
+            try:
+                await page.screenshot(path=str(target), type="jpeg", quality=84)
+            except Exception as error:  # Playwright wraps OS errors in its own type.
+                await browser.close()
+                fail("write", target, error)
             print(f"wrote {target.relative_to(ROOT)} ({target.stat().st_size // 1024} KB)")
         await browser.close()
 

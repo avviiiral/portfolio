@@ -35,8 +35,9 @@ if (form && topic) {
   }
   if (subject && !subject.value) subject.value = topic.subject;
   if (context) context.value = topicId;
-  if (note) {
-    note.querySelector("[data-enquiry-topic]").textContent = topic.note;
+  const noteTopic = note?.querySelector("[data-enquiry-topic]");
+  if (note && noteTopic) {
+    noteTopic.textContent = topic.note;
     note.hidden = false;
   }
   if (typeof window.gtag === "function") {
