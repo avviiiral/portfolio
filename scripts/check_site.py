@@ -12,6 +12,7 @@ Checks (exit code 1 if any fail):
   * local files referenced from <meta og:image>/<twitter:image> exist
   * JSON-LD script blocks parse as JSON and include a schema context
 """
+import html
 import json
 import re
 import sys
@@ -157,6 +158,70 @@ def resolve_internal(href: str, page: Path):
             target = index_candidate
     return target, u.fragment
 
+def visible_text(fragment: str) -> str:
+    """Text of an HTML fragment as a reader (or answer engine) sees it: tags dropped, entities decoded."""
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", "", fragment)).split())
+
+
+def check_home_answers(source: str) -> list:
+    """The homepage's answer-ready content: the FAQ and how-to steps that structured data repeats,
+    one dated "last updated" signal, and an id on every heading for deep links."""
+    problems = []
+    graph = []
+    for raw in re.findall(r'<script type="application/ld\+json">(.*?)</script>', source, re.S):
+        try:
+            doc = json.loads(raw)
+        except ValueError:
+            continue  # reported by the general JSON-LD check
+        graph += doc.get("@graph", [doc]) if isinstance(doc, dict) else doc
+    nodes = {}
+    for node in graph:
+        types = node.get("@type") if isinstance(node, dict) else None
+        for name in types if isinstance(types, list) else [types]:
+            nodes.setdefault(name, node)
+
+    # FAQPage answers must say exactly what the visible FAQ says (schema that drifts from the page is misleading).
+    visible_faq = [(visible_text(q), visible_text(a)) for q, a in re.findall(
+        r'<div class="home-faq-item">\s*<h3 id="[^"]+">(.*?)</h3>\s*<p class="home-faq-answer">(.*?)</p>', source, re.S)]
+    faq = nodes.get("FAQPage")
+    schema_faq = [(item.get("name", ""), item.get("acceptedAnswer", {}).get("text", "")) for item in (faq or {}).get("mainEntity", [])]
+    if not visible_faq:
+        problems.append("index.html: missing the visible FAQ (#faq .home-faq-item)")
+    elif schema_faq != visible_faq:
+        problems.append("index.html: FAQPage structured data does not match the visible FAQ questions and answers")
+    for question, answer in visible_faq:
+        words = len(answer.split())
+        if not 35 <= words <= 70:
+            problems.append(f"index.html: FAQ answer to '{question}' has {words} words; keep answers about 40-60 words for answer engines")
+
+    # HowTo steps must match the visible ordered list.
+    visible_steps = [(visible_text(name), visible_text(text)) for name, text in re.findall(
+        r'<li id="step-[^"]+">\s*<h3 id="[^"]+">(.*?)</h3>\s*<p>(.*?)</p>\s*</li>', source, re.S)]
+    howto = nodes.get("HowTo")
+    schema_steps = [(step.get("name", ""), step.get("text", "")) for step in (howto or {}).get("step", [])]
+    if not visible_steps or schema_steps != visible_steps:
+        problems.append("index.html: HowTo structured data does not match the visible 'How to start a project' steps")
+
+    # One "last updated" date: the visible <time>, WebPage.dateModified and the sitemap's homepage lastmod.
+    page = nodes.get("WebPage") or {}
+    footer_dates = re.findall(r'class="home-footer-updated">Last updated <time datetime="([\d-]+)">', source)
+    sitemap = ROOT / "sitemap.xml"
+    lastmod = re.search(r"<loc>https://aviral-goyal\.netlify\.app/</loc><lastmod>([\d-]+)</lastmod>", sitemap.read_text(encoding="utf-8")) if sitemap.is_file() else None
+    dates = {page.get("dateModified"), footer_dates[0] if footer_dates else None, lastmod.group(1) if lastmod else None}
+    if len(dates) != 1 or None in dates:
+        problems.append(f"index.html: WebPage dateModified, the footer 'Last updated' <time> and the sitemap lastmod must match (found {sorted(map(str, dates))})")
+    if not page.get("speakable"):
+        problems.append("index.html: WebPage structured data is missing its speakable sections")
+
+    for tag, attrs in re.findall(r"<(h[1-6])\b([^>]*)>", source):
+        if 'id="' not in attrs:
+            problems.append(f"index.html: <{tag}> without an id (every heading needs one for deep links)")
+    for href in ('href="#about"', 'href="#faq"', 'href="/privacy/"', 'src="/assets/js/home.js"'):
+        if href not in source:
+            problems.append(f"index.html: missing {href}")
+    return problems
+
+
 def main() -> int:
     errors = []
     pages = {p: Page() for p in html_files()}
@@ -166,13 +231,14 @@ def main() -> int:
     if homepage.is_file():
         home_source = homepage.read_text(encoding="utf-8")
         home_sections = re.findall(r'<section\b[^>]*\bid="([^"]+)"', home_source)
-        expected_home_sections = {"hero", "home-pathways", "featured-work", "home-writing", "home-contact"}
+        expected_home_sections = {"hero", "about", "home-pathways", "featured-work", "how-to-start", "home-writing", "faq", "home-contact"}
         if set(home_sections) != expected_home_sections:
             errors.append(f"index.html: expected compact homepage sections {sorted(expected_home_sections)}, found {sorted(set(home_sections))}")
         if not re.search(r'<h1\b[^>]*>\s*Aviral Goyal\s*</h1>', home_source):
             errors.append("index.html: primary heading should identify Aviral Goyal")
         if re.search(r'<form\b', home_source, re.I):
             errors.append("index.html: move the long enquiry form to /contact/ to keep the homepage concise")
+        errors += check_home_answers(home_source)
     contact_page = ROOT / "contact" / "index.html"
     contact_forms = []
     for page_path in pages:
@@ -471,6 +537,7 @@ def main() -> int:
         ("/resume/index.html", "/resume/", "301"),
         ("/articles/index.html", "/articles/", "301"),
         ("/contact/index.html", "/contact/", "301"),
+        ("/privacy/index.html", "/privacy/", "301"),
         ("/projects/bgliin-ai.html", "/projects/bgliin-ai", "301"),
         ("/projects/personal-wealth-monitoring.html", "/projects/personal-wealth-monitoring", "301"),
         ("/projects/ai-data-analyst-agent.html", "/projects/ai-data-analyst-agent", "301"),
@@ -487,6 +554,24 @@ def main() -> int:
                 actual_redirects.add((parts[0], parts[1], parts[2]))
         for source, target, code in sorted(required_redirects - actual_redirects):
             errors.append(f"_redirects: missing permanent redirect {source} -> {target} ({code})")
+
+    # Privacy notice: dated, reachable from every site footer and from the form that collects data.
+    privacy_page = ROOT / "privacy" / "index.html"
+    if not privacy_page.is_file():
+        errors.append("privacy/index.html: privacy notice not found")
+    else:
+        privacy_source = privacy_page.read_text(encoding="utf-8")
+        modified = re.search(r'"dateModified": "([\d-]+)"', privacy_source)
+        if not modified or f'Last updated <time datetime="{modified.group(1)}">' not in privacy_source:
+            errors.append("privacy/index.html: the visible 'Last updated' <time> must match WebPage dateModified")
+    for rel in ("index.html", "contact/index.html", "projects/index.html", "services/index.html",
+                "services/3d-scroll-websites/index.html", "resume/index.html", "articles/index.html"):
+        page = ROOT / rel
+        if page.is_file() and 'href="/privacy/"' not in page.read_text(encoding="utf-8"):
+            errors.append(f"{rel}: footer is missing the link to the privacy notice")
+    contact_source = contact_page.read_text(encoding="utf-8") if contact_page.is_file() else ""
+    if 'class="form-privacy-note"' in contact_source and not re.search(r'class="form-privacy-note">[^<]*(?:<(?!/p>)[^<]*)*href="/privacy/"', contact_source):
+        errors.append("contact/index.html: the form's privacy note should link to the privacy notice")
 
     # Sitemap URLs should be absolute HTTPS URLs on the configured site.
     if sm.is_file():
@@ -587,6 +672,7 @@ def main() -> int:
         "articles/multi-camera-monitoring.html": "multicam",
         "articles/auditable-portfolio-calculations.html": "audit",
         "contact/index.html": "contact",
+        "privacy/index.html": "privacy",
         "404.html": "notfound",
         "thank-you.html": "delivered",
     }

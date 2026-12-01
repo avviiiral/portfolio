@@ -146,6 +146,8 @@
         netlify-honeypot="bot-field"
         action="/thank-you.html"
         class="contact-form"
+        toolname="send_project_enquiry"
+        tooldescription="Send Aviral Goyal an enquiry about a freelance project, a full-time role, a collaboration or a technical question. Use it when the visitor wants to start a conversation; they review and submit the form themselves."
       >
 
         <input type="hidden" name="form-name" value="contact">
@@ -154,7 +156,7 @@
         <p hidden>
           <label>
             Don’t fill this out:
-            <input name="bot-field">
+            <input name="bot-field" toolparamdescription="Spam check. Always leave this field empty.">
           </label>
         </p>
 
@@ -208,7 +210,7 @@
         <div class="form-row">
           <div class="form-group">
             <label class="form-label" for="project-type">What do you need?</label>
-            <select id="project-type" name="project-type" class="form-input">
+            <select id="project-type" name="project-type" class="form-input" toolparamdescription="The kind of work the enquiry is about. Choose Other / not sure yet when none fits.">
               <option value="">Choose a project type</option>
               <option>Website or web application</option>
               <option>Data analytics or Power BI</option>
@@ -220,7 +222,7 @@
           </div>
           <div class="form-group">
             <label class="form-label" for="project-budget">Budget range (optional)</label>
-            <select id="project-budget" name="budget-range" class="form-input">
+            <select id="project-budget" name="budget-range" class="form-input" toolparamdescription="Optional budget range in Indian rupees. Leave on Prefer to discuss if the visitor has not given one.">
               <option value="">Prefer to discuss</option>
               <option>Under ₹10,000</option>
               <option>₹10,000–₹25,000</option>
@@ -231,7 +233,7 @@
         </div>
         <div class="form-group">
           <label class="form-label" for="project-timeline">Expected timeline (optional)</label>
-          <select id="project-timeline" name="project-timeline" class="form-input">
+          <select id="project-timeline" name="project-timeline" class="form-input" toolparamdescription="Optional timeline the visitor has in mind.">
             <option value="">Flexible / not decided</option>
             <option>Within 1 week</option>
             <option>Within 2–4 weeks</option>
@@ -246,12 +248,13 @@
             id="contact-message"
             name="message"
             class="form-textarea"
+            toolparamdescription="The visitor's brief in their own words: what they want to build or discuss, must-have features, constraints and any links."
             placeholder="What are you trying to achieve? Include useful context, must-have features, or links if available."
             required
           ></textarea>
         </div>
 
-        <p class="form-privacy-note">Your details are used to respond to this enquiry. Please do not include passwords, API keys, or sensitive financial information.</p>
+        <p class="form-privacy-note">Your details are used only to respond to this enquiry (see the <a href="/privacy/">privacy notice</a>). Please do not include passwords, API keys, or sensitive financial information.</p>
         <button type="submit" class="form-submit">
           Send Project Enquiry →
         </button>
@@ -265,7 +268,7 @@
 </main>
 <footer class="audience-footer"><div class="audience-footer-inner">
 <span>© 2026 Aviral Goyal</span>
-<span><a href="/">Home</a> · <a href="/projects/">Projects</a> · <a href="/services/">Services</a> · <a href="/resume/">Recruiter profile</a> · <a href="/articles/">Articles</a></span>
+<span><a href="/">Home</a> · <a href="/projects/">Projects</a> · <a href="/services/">Services</a> · <a href="/resume/">Recruiter profile</a> · <a href="/articles/">Articles</a> · <a href="/privacy/">Privacy</a></span>
 </div></footer>
 <a class="to-top" href="#main-content" aria-label="Back to top"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></a>
 <button class="mode-toggle" id="modeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">DARK</button>

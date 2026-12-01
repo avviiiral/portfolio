@@ -11,9 +11,17 @@
 - [Professional profile and downloadable resume](https://aviral-goyal.netlify.app/resume/)
 - [Engineering articles](https://aviral-goyal.netlify.app/articles/)
 - [Contact and project enquiry form](https://aviral-goyal.netlify.app/contact/)
+- [About Aviral Goyal (homepage section)](https://aviral-goyal.netlify.app/#about)
+- [How to start a project (homepage section)](https://aviral-goyal.netlify.app/#how-to-start)
+- [Frequently asked questions (homepage section)](https://aviral-goyal.netlify.app/#faq)
+- [Privacy notice](https://aviral-goyal.netlify.app/privacy/)
 - [LinkedIn profile](https://www.linkedin.com/in/avviiiral)
 - [GitHub profile](https://github.com/avviiiral)
 - [Download resume PDF](https://aviral-goyal.netlify.app/Aviral_Goyal_Resume.pdf)
+
+## About
+
+Aviral Goyal is a full-stack developer and AI/ML engineer based in India. He builds web applications, data dashboards and computer vision systems with Python, Django, Angular, Power BI, YOLOv8 and OpenCV. His published work covers industrial production monitoring, investment tracking and AI-assisted data analysis.
 
 ## Freelance services
 
@@ -24,6 +32,13 @@
 - 3D scroll-led web experiences using progressive enhancement: semantic HTML first, optional Three.js/WebGL on capable desktop devices, and a lightweight fallback for mobile, reduced-motion and constrained devices.
 
 Engagements can include a focused fix or feature, a new website or web application, or a scoped data/AI automation project. Scope and pricing are discussed and agreed after reviewing project requirements. Do not infer fixed rates, guaranteed delivery dates, client outcomes, testimonials, or certifications that are not published on the portfolio.
+
+## How a project starts
+
+1. Share the problem: send a short brief through the contact form describing the workflow, the people who use it, current tools and the outcome needed.
+2. Agree on the scope: the first useful version, technical approach, milestones, acceptance criteria and price are agreed before work begins.
+3. Build and review: the agreed work is built, with important decisions and features reviewed along the way.
+4. Verify and hand over: deliverables are checked against the agreed criteria, with practical next steps documented for use and maintenance.
 
 ## 3D scroll-led web experiences
 
@@ -48,6 +63,17 @@ Python, Django, Django REST Framework, Angular, TypeScript, JavaScript, SQL, Pos
 ## Location and collaboration
 
 Based in India. Available for remote collaboration. For project enquiries, use the [contact page](https://aviral-goyal.netlify.app/contact/), the [freelance services page](https://aviral-goyal.netlify.app/services/), or the [published LinkedIn profile](https://www.linkedin.com/in/avviiiral).
+
+## Frequently asked questions
+
+- Works with clients outside India? Yes, remotely, with time zones, communication and deliveries agreed before work begins.
+- Improves existing applications? Yes: bug fixes, features, API integrations and dashboard improvements, scoped around the current system.
+- Pricing? Depends on requirements, complexity and deliverables. No fixed rates are published; scope, milestones and price are agreed before work starts.
+- Open to full-time roles? Yes: full-stack or Python developer, Django and REST API developer, AI/ML or computer vision developer, and data analyst (Power BI).
+
+## Privacy
+
+The [privacy notice](https://aviral-goyal.netlify.app/privacy/) explains how enquiries (Netlify Forms), analytics (Google Analytics through Google Tag Manager) and browser storage are handled.
 
 ## Source of truth
 

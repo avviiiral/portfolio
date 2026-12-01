@@ -13,7 +13,9 @@ The site uses the existing Google Tag Manager web container `GTM-TT9Q7MHF`. Its 
    - `plate_cta_click`: the plate's "Get a 3D experience for your product" link (`plate`).
    - `enquiry_bar_click`: the sticky "Discuss a similar project" bar on a case study (`topic`). Compared with `enquiry_context`, it shows how many contact-page visits came from the bar rather than the page's closing link.
    - `enquiry_bar_dismiss`: a visitor closed that bar; it then stays hidden for the rest of the visit (`topic`).
-   - `enquiry_context`: the contact page was opened from a topic link such as a case study's "Discuss a similar project" (`topic`). The site's `gtag()` helper pushes those events to `dataLayer`; GTM must have matching tags/triggers and the container changes must be published.
+   - `enquiry_context`: the contact page was opened from a topic link such as a case study's "Discuss a similar project" (`topic`).
+
+   The homepage adds `agent_navigate_section` when a browser agent uses its WebMCP `navigateToSection` tool (`section`); it only fires in browsers that support the experimental WebMCP API. The site's `gtag()` helper pushes all of these events to `dataLayer`; GTM must have matching tags/triggers and the container changes must be published.
 4. Use GTM Preview / Tag Assistant, then confirm page views and test events in GA4 Realtime. Check the browser console and Network panel for blocked requests.
 5. Review the consent and privacy obligations for the audiences you serve before enabling analytics. Do not send contact-form field values, message contents, or other personal information as event parameters.
 
