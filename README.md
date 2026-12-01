@@ -19,6 +19,11 @@ There is no build step: plain HTML, CSS and a little vanilla JavaScript, deploye
 | `assets/previews/` | Three self-contained synthetic SVG interface previews for PWMS, BGLIIN.AI and the AI Data Analyst Agent |
 | `assets/js/three-d-scene.js`, `assets/js/scene/` | Engineering figure on the homepage and the 3D service page: capability checks and WebGL lifecycle (`three-d-scene.js`), the shared system model (`system-model.js`), the layer legend and scroll state (`layer-inspector.js`), the Three.js renderer (`system-renderer.js`) and drawing leaders (`leader-lines.js`) |
 | `assets/css/engineering-scene.css`, `assets/3d-experience-poster*.svg` | Figure layout and drawing palette (`--scene-*` tokens), plus the light and dark static drawings generated from the model by `scripts/render_scene_poster.mjs` |
+| `assets/js/page-scene.js`, `assets/js/scene/page-models.js`, `assets/js/scene/page-renderer.js` | Page plates: the live 3D model on every other page (see below). Capability checks and lifecycle (`page-scene.js`), one model per page built from that page's content (`page-models.js`) and the Three.js renderer (`page-renderer.js`) |
+| `assets/css/page-scene.css`, `assets/posters/*.svg` | Plate layout, key and palette (`--scene-*` tokens, matching the homepage figure), card depth styles, and the light and dark static drawings generated from the models by `scripts/render_page_posters.mjs` |
+| `assets/js/depth-tilt.js` | Subtle pointer-led depth on cards marked `data-tilt` (mouse only; off with reduced motion) |
+| `assets/js/enquiry-context.js` | Contact form context: `/contact/?topic=<id>` pre-selects the project type and subject and records the topic in the hidden `enquiry-context` field |
+| `assets/social/*.jpg`, `scripts/render_social_cards.py` | Per-page 1200×630 social preview cards (title plus the page's plate), used by `og:image`/`twitter:image`. Re-render after changing a page title or plate; needs Playwright, see the script header |
 | `thank-you.html` | Redirect target after a Netlify Forms submission (`noindex`) |
 | `404.html` | Custom "page not found" page (served automatically by Netlify) |
 | `_headers` | Netlify security headers, including the Content-Security-Policy |
@@ -26,7 +31,7 @@ There is no build step: plain HTML, CSS and a little vanilla JavaScript, deploye
 | `robots.txt`, `sitemap.xml`, `llms.txt` | Search crawler discovery, clean canonical URL discovery, and an AI-readable summary of services, career interests and project evidence |
 | `favicon.svg` | Scalable browser-tab and bookmark icon |
 | `profile.jpg`, `profile.webp` | Portrait (WebP is served first, JPG is the fallback) |
-| `og-image.jpg` | 1200×630 social-share image used by Open Graph and Twitter cards |
+| `og-image.jpg` | 1200×630 social-share image for the homepage, 404 and thank-you pages (other pages use their own card in `assets/social/`) |
 | `Aviral_Goyal_Resume.pdf` | Downloadable resume |
 | `docs/` | Analytics set-up notes and a private-lead-tracker template |
 | `scripts/check_site.py` | Offline checks (broken links, sitemap, meta tags, markup) |
@@ -46,11 +51,15 @@ Netlify Forms only work once deployed, so the contact form will not submit local
 python3 scripts/check_site.py
 ```
 
-After changing `assets/js/scene/system-model.js` or the `--scene-*` colours, regenerate the static drawings with `node scripts/render_scene_poster.mjs`; CI fails if they are stale (`--check`). CI also runs `node --check` and a pinned ESLint (`eslint.config.mjs`, via `npx`) on the scene modules.
+After changing `assets/js/scene/system-model.js` or the `--scene-*` colours, regenerate the static drawings with `node scripts/render_scene_poster.mjs`; CI fails if they are stale (`--check`). Likewise, after changing `assets/js/scene/page-models.js` or the tokens in `assets/css/page-scene.css`, run `node scripts/render_page_posters.mjs`; its `--check` also fails when a key's `data-scene-link` does not name a station of its plate. CI also runs `node --check` and a pinned ESLint (`eslint.config.mjs`, via `npx`) on the scene modules.
 
 The checker validates page titles/descriptions/canonicals, social metadata, markup structure, duplicate IDs, image alt text, safe external links, internal links/anchors, referenced homepage assets, the robots.txt sitemap directive, favicon availability, and sitemap consistency. Google Search Console verification token files are excluded from page validation. The same script runs in GitHub Actions on every push and pull request (`.github/workflows/site-checks.yml`). It needs only Python 3.
 
-## Visual direction\n\nThe homepage uses a restrained editorial layout: warm neutral surfaces, strong typography, a concise introduction, curated project case studies, and restrained interactions. Project and engineering-note pages share the same visual language. The light theme is the default; the dark theme is an explicit user preference.\n\n## Search, accessibility and performance
+## Visual direction
+
+The homepage uses a restrained editorial layout: warm neutral surfaces, strong typography, a concise introduction, curated project case studies, and restrained interactions. Project and engineering-note pages share the same visual language. The light theme is the default; the dark theme is an explicit user preference.
+
+## Search, accessibility and performance
 
 - Keep page titles and descriptions specific to each page, and update canonical/social metadata and `sitemap.xml` together when URLs change. Netlify Pretty URLs are used for clean paths; HTML documents should declare the matching extensionless canonical URL.
 - Keep `llms.txt` accurate when services, skills, contact details, or featured project URLs change. It is a supplementary discovery aid, not a guarantee of AI recommendations or inclusion.
@@ -59,6 +68,15 @@ The checker validates page titles/descriptions/canonicals, social metadata, mark
 - The featured-project SVGs are schematic architecture illustrations, not screenshots of a deployed application. Replace or supplement them with approved, redacted product screenshots when available.
 - The project UI gallery uses synthetic SVG dashboard concepts. All figures, labels and records are fictional; they do not depict live production, client or account data.
 - Check the live site with Lighthouse/PageSpeed Insights and at least one narrow mobile viewport before merging changes. Search ranking depends on external indexing and relevance; metadata improvements do not guarantee rankings.
+
+## Page plates (3D on every page)
+
+Every page except the homepage carries one "plate": an axonometric model drawn from that page's own content, in the same white-card, hairline and copper-signal language as the homepage figure. Case studies and articles show their real pipeline stages (for example cameras → frame capture → detection → service layer → dashboard), the profile shows the four tool groups, and the services, projects, articles, contact, 404 and thank-you pages each have their own scene. Shapes are schematic and never encode a metric.
+
+- **HTML first.** Each plate is a `<figure data-page-scene="…">` with a caption, a described static drawing per theme and, where the page has stages, a key. It is complete without JavaScript.
+- **Live model.** `page-scene.js` loads the pinned Three.js build only after the page has loaded and gone idle, when the plate nears the viewport, and only without reduced motion, Save-Data, a low-memory device or a WebGL performance caveat. Pulses travel the route, parts move, stations assemble on first view and separate as the page scrolls. The key, or hovering a station, isolates it; on narrow screens the model is shown closer and pans with the scroll or to the chosen station.
+- **Budget.** The loop runs only while the plate is visible and the tab is active, touch devices are capped at 30 fps and 1.5× resolution, resolution steps down on slow frames, and a device that still cannot keep up returns to the static drawing.
+- **Adding a plate.** Add a model to `page-models.js`, run `node scripts/render_page_posters.mjs`, add the figure markup (copy an existing plate) plus `page-scene.css` and `page-scene.js` to the page, and register the page in the plate list in `scripts/check_site.py`.
 
 ## Architecture and technical notes
 

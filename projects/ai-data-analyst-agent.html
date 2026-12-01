@@ -23,13 +23,14 @@
 <meta property="og:description" content="A practical look at making data exploration interactive while keeping calculations traceable and data privacy in view.">
 <meta property="og:url" content="https://aviral-goyal.netlify.app/projects/ai-data-analyst-agent">
 <meta property="og:site_name" content="Aviral Goyal">
-<meta property="og:image" content="https://aviral-goyal.netlify.app/og-image.jpg">
+<meta property="og:image" content="https://aviral-goyal.netlify.app/assets/social/analyst.jpg">
+<meta property="og:image:alt" content="AI Data Analyst Agent case study card with a drawing of the data-to-explanation workflow">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AI Data Analyst Agent | Python, Streamlit &amp; AI-Assisted Analytics">
 <meta name="twitter:description" content="A Python and Streamlit case study exploring interactive data inspection, reproducible calculations and optional AI-assisted explanations.">
-<meta name="twitter:image" content="https://aviral-goyal.netlify.app/og-image.jpg">
+<meta name="twitter:image" content="https://aviral-goyal.netlify.app/assets/social/analyst.jpg">
 <style>:root {
   color-scheme:dark;
   --bg:#050810;
@@ -352,6 +353,7 @@ pre {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/case-study.css">
+<link rel="stylesheet" href="/assets/css/page-scene.css">
 </head>
 <body>
 <script>
@@ -368,6 +370,25 @@ try {
 <h1>AI Data Analyst Agent</h1>
 <p class="lead">A Python and Streamlit project exploring how an AI-assisted interface can make data analysis more interactive and approachable.</p>
 <div class="chips"><span>Python</span><span>Streamlit</span><span>Data analysis</span><span>AI-assisted workflow</span></div>
+<figure class="page-figure page-figure--wide" data-page-scene="analyst" data-scene-mode="static">
+  <figcaption class="page-figure-caption">
+    <span class="page-figure-title">Plate 05 — Data to explanation</span>
+    <span class="page-figure-status" aria-hidden="true"><span class="page-figure-status-static">Axonometric · schematic</span><span class="page-figure-status-live">Live model · schematic</span></span>
+    <span class="visually-hidden">Drawing of the AI Data Analyst Agent workflow across five stations: a grid of dataset cells, a lens inspecting data quality, a Python calculation engine, an optional AI chip, and a Streamlit review screen.</span>
+  </figcaption>
+  <div class="page-figure-drawing" data-scene-viewport>
+    <img class="page-figure-poster page-figure-poster-light" src="/assets/posters/analyst.svg" alt="" width="839" height="320" decoding="async">
+    <img class="page-figure-poster page-figure-poster-dark" src="/assets/posters/analyst-dark.svg" alt="" width="839" height="320" loading="lazy" decoding="async">
+  </div>
+  <ul class="page-figure-keys" aria-label="Highlight a stage in the drawing">
+    <li><button class="page-figure-key" type="button" data-scene-link="dataset" data-scene-label="Dataset" aria-pressed="false"><span>01 · Input</span>Dataset</button></li>
+    <li><button class="page-figure-key" type="button" data-scene-link="inspect" data-scene-label="Inspect" aria-pressed="false"><span>02 · Quality</span>Inspect</button></li>
+    <li><button class="page-figure-key" type="button" data-scene-link="calculate" data-scene-label="Calculate" aria-pressed="false"><span>03 · Python</span>Calculate</button></li>
+    <li><button class="page-figure-key" type="button" data-scene-link="explain" data-scene-label="Explain" aria-pressed="false"><span>04 · Optional AI</span>Explain</button></li>
+    <li><button class="page-figure-key" type="button" data-scene-link="review" data-scene-label="Review" aria-pressed="false"><span>05 · Streamlit</span>Review</button></li>
+  </ul>
+  <a class="page-figure-cta" href="/services/3d-scroll-websites/" data-plate-cta>Designed and built for this site <span>Get a 3D experience for your product →</span></a>
+</figure>
 <div class="grid">
 <section class="panel"><h2>The problem</h2><p>Data exploration often involves repeated steps: understanding columns, checking quality, selecting useful summaries, and translating findings into plain language.</p></section>
 <section class="panel"><h2>The approach</h2><p>Build an interactive application around a Python analysis workflow, using Streamlit to make the exploration process accessible through a browser-based interface.</p></section>
@@ -388,7 +409,7 @@ try {
 <h2>What this demonstrates</h2>
 <ul><li>Prototyping an interactive data application with Python and Streamlit.</li><li>Thinking through how AI can support, rather than obscure, analytical work.</li><li>Designing an extensible workflow that can be tested with different datasets.</li></ul>
 <div class="panel"><p><strong>Next steps for a production version:</strong> add automated tests for calculations, explicit file-size and type limits, clear error messages, traceable model outputs, and a privacy review for any external AI provider.</p></div>
-<div class="actions"><a class="btn primary" href="/contact/">Discuss an AI or analytics project</a><a class="btn" href="https://github.com/avviiiral/AI-Data-Analyst-Agent_v1" target="_blank" rel="noopener noreferrer">GitHub repository</a><a class="btn" href="/projects/">More projects</a></div>
+<div class="actions"><a class="btn primary" href="/contact/?topic=analyst">Discuss an AI or analytics project</a><a class="btn" href="https://github.com/avviiiral/AI-Data-Analyst-Agent_v1" target="_blank" rel="noopener noreferrer">GitHub repository</a><a class="btn" href="/projects/">More projects</a></div>
 </main>
 <a class="to-top" href="#main-content" aria-label="Back to top"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></a>
 <script>
@@ -417,4 +438,5 @@ try {
   syncThemeToggle();
 })();
 </script>
+<script type="module" src="/assets/js/page-scene.js"></script>
 </body></html>

@@ -448,3 +448,18 @@
   .audience-footer-inner nav { display: flex; flex-wrap: wrap; gap: 8px 14px; }
   .audience-footer-inner a { min-height: 38px; display: inline-flex; align-items: center; }
 }
+
+/* Direct enquiry link at the foot of a service card. */
+.audience-card .audience-card-link { display: inline-block; margin-top: 20px; font-size: .86rem; }
+
+/* Contact form: what the visitor's previous page carried over (assets/js/enquiry-context.js). */
+.form-context-note {
+  margin: -6px 0 18px;
+  padding: 11px 14px;
+  border: 1px solid var(--line, #d9d8d0);
+  border-left: 2px solid var(--accent, #344b3d);
+  color: var(--muted, #59615b);
+  font-size: .84rem;
+  line-height: 1.6;
+}
+.form-context-note strong { color: var(--ink, #1c211f); font-weight: 650; }

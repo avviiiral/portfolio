@@ -23,9 +23,11 @@
 <meta name="twitter:title" content="Auditable Portfolio Calculations | Investment Data Engineering Notes">
 <meta name="twitter:description" content="Engineering notes for auditable investment reporting: transaction provenance, price and NAV freshness, cost basis conventions, realized results and reconciliation.">
 <meta property="og:site_name" content="Aviral Goyal">
-<meta property="og:image" content="https://aviral-goyal.netlify.app/og-image.jpg">
-<meta property="og:image:alt" content="Aviral Goyal portfolio — auditable portfolio calculations">
-<meta name="twitter:image" content="https://aviral-goyal.netlify.app/og-image.jpg">
+<meta property="og:image" content="https://aviral-goyal.netlify.app/assets/social/audit.jpg">
+<meta property="og:image:alt" content="Auditable portfolio calculations article card with a drawing of the ledger-to-report path">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://aviral-goyal.netlify.app/assets/social/audit.jpg">
 <style>:root {
   color-scheme:dark;
   --bg:#080a0f;
@@ -160,6 +162,7 @@ h3 {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/case-study.css">
+<link rel="stylesheet" href="/assets/css/page-scene.css">
 </head>
 <body>
 <script>
@@ -175,6 +178,24 @@ try {
 <div class="eyebrow">Data engineering / Financial reporting</div>
 <h1>Making portfolio calculations auditable</h1>
 <p class="lead">A portfolio dashboard is only as reliable as the data and conventions behind it. Showing a value is useful; explaining where it came from, how old its price is and how the result reconciles is what makes it auditable.</p>
+<figure class="page-figure page-figure--wide" data-page-scene="audit" data-scene-mode="static">
+  <figcaption class="page-figure-caption">
+    <span class="page-figure-title">Plate 11 — Value, with its evidence</span>
+    <span class="page-figure-status" aria-hidden="true"><span class="page-figure-status-static">Axonometric · schematic</span><span class="page-figure-status-live">Live model · schematic</span></span>
+    <span class="visually-hidden">Drawing of an auditable calculation path across four stations: an ordered transaction ledger, a tray of defined measures, a balance scale comparing derived and imported units, and a checked report screen.</span>
+  </figcaption>
+  <div class="page-figure-drawing" data-scene-viewport>
+    <img class="page-figure-poster page-figure-poster-light" src="/assets/posters/audit.svg" alt="" width="741" height="300" decoding="async">
+    <img class="page-figure-poster page-figure-poster-dark" src="/assets/posters/audit-dark.svg" alt="" width="741" height="300" loading="lazy" decoding="async">
+  </div>
+  <ul class="page-figure-keys" aria-label="Highlight a stage in the drawing">
+    <li><button class="page-figure-key" type="button" data-scene-link="ledger" data-scene-label="Ledger" aria-pressed="false"><span>01 · Provenance</span>Ledger</button></li>
+    <li><button class="page-figure-key" type="button" data-scene-link="measures" data-scene-label="Measures" aria-pressed="false"><span>02 · Conventions</span>Measures</button></li>
+    <li><button class="page-figure-key" type="button" data-scene-link="reconcile" data-scene-label="Reconcile" aria-pressed="false"><span>03 · Checks</span>Reconcile</button></li>
+    <li><button class="page-figure-key" type="button" data-scene-link="report" data-scene-label="Report" aria-pressed="false"><span>04 · Tested</span>Report</button></li>
+  </ul>
+  <a class="page-figure-cta" href="/services/3d-scroll-websites/" data-plate-cta>Designed and built for this site <span>Get a 3D experience for your product →</span></a>
+</figure>
 <h2>Keep transaction provenance</h2>
 <p>Maintain an ordered record of buys, sells, units, fees, dates and any corporate-action adjustments used by the calculation. A position should be traceable to the transactions that contribute to it, while imported closing balances can serve as a separate reconciliation source.</p>
 <h2>Define each measure</h2>
@@ -189,7 +210,7 @@ try {
 <p>Compare transaction-derived units to imported or custodian closing units, report unexplained differences, and retain rounding rules. Reconciliation differences should be visible and investigated rather than silently overwritten. For mutual funds, capture the NAV date as part of the price record.</p>
 <div class="callout"><strong>Practical rule:</strong> calculations should be testable independently of the UI. Keep example ledgers for buys, partial sells, fees, missing prices and date boundaries, then assert expected units, cost, value and realized/unrealized outcomes.</div>
 <h2>Related project</h2><p>See the <a href="/projects/personal-wealth-monitoring">Personal Wealth Monitoring System case study</a> for the product scope and data considerations.</p>
-<footer><a href="/projects/">Back to projects</a> · <a href="/contact/">Discuss an analytics application</a></footer>
+<footer><a href="/projects/">Back to projects</a> · <a href="/contact/?topic=audit">Discuss an analytics application</a></footer>
 </main>
 <a class="to-top" href="#main-content" aria-label="Back to top"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></a>
 <script>
@@ -218,4 +239,5 @@ try {
   syncThemeToggle();
 })();
 </script>
+<script type="module" src="/assets/js/page-scene.js"></script>
 </body></html>

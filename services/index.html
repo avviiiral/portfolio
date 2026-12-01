@@ -21,14 +21,14 @@
 <meta property="og:title" content="Freelance Web, AI &amp; Power BI Services | Aviral Goyal">
 <meta property="og:description" content="Full-stack development, analytics, applied AI and scroll-led 3D web experiences. Based in India; remote collaboration available worldwide.">
 <meta property="og:url" content="https://aviral-goyal.netlify.app/services/">
-<meta property="og:image" content="https://aviral-goyal.netlify.app/og-image.jpg">
+<meta property="og:image" content="https://aviral-goyal.netlify.app/assets/social/services.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Aviral Goyal portfolio — web development, AI and data analytics">
+<meta property="og:image:alt" content="Freelance web, data and AI services card with a drawing of three service areas">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Freelance Web, AI &amp; Power BI Services | Aviral Goyal">
 <meta name="twitter:description" content="Full-stack development, analytics, applied AI and scroll-led 3D web experiences. Based in India; remote collaboration available worldwide.">
-<meta name="twitter:image" content="https://aviral-goyal.netlify.app/og-image.jpg">
+<meta name="twitter:image" content="https://aviral-goyal.netlify.app/assets/social/services.jpg">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,6 +36,7 @@
 <link rel="stylesheet" href="/portfolio-refresh.css">
 <link rel="stylesheet" href="/editorial.css">
 <link rel="stylesheet" href="/audience-pages.css">
+<link rel="stylesheet" href="/assets/css/page-scene.css">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -73,7 +74,7 @@ try { if (localStorage.getItem('theme') === 'dark') document.body.classList.add(
 </nav>
 <main id="main-content" class="audience-page">
   <header class="audience-hero">
-    <div class="container">
+    <div class="container audience-hero-split">
       <div class="audience-hero-copy">
         <span class="audience-eyebrow">Freelance services · Remote collaboration</span>
         <h1>Web, data and AI solutions shaped around real work.</h1>
@@ -86,6 +87,23 @@ try { if (localStorage.getItem('theme') === 'dark') document.body.classList.add(
           <span>Python</span><span>Django REST</span><span>Angular</span><span>Power BI</span><span>YOLOv8</span><span>OpenCV</span>
         </div>
       </div>
+      <figure class="page-figure page-figure--hero" data-page-scene="services" data-scene-mode="static">
+        <figcaption class="page-figure-caption">
+          <span class="page-figure-title">Plate 06 — Three areas of practice</span>
+          <span class="page-figure-status" aria-hidden="true"><span class="page-figure-status-static">Axonometric · schematic</span><span class="page-figure-status-live">Live model · schematic</span></span>
+          <span class="visually-hidden">Drawing of three service modules on one plate: a browser window and a server for websites and full-stack applications, rising bars beside a table for analytics and Power BI dashboards, and a camera over a conveyor with an AI chip for applied AI and automation, linked by a signal route.</span>
+        </figcaption>
+        <div class="page-figure-drawing" data-scene-viewport>
+          <img class="page-figure-poster page-figure-poster-light" src="/assets/posters/services.svg" alt="" width="607" height="395" decoding="async">
+          <img class="page-figure-poster page-figure-poster-dark" src="/assets/posters/services-dark.svg" alt="" width="607" height="395" loading="lazy" decoding="async">
+        </div>
+        <ul class="page-figure-keys" aria-label="Highlight a service area in the drawing">
+          <li><button class="page-figure-key" type="button" data-scene-link="web" data-scene-label="Websites &amp; apps" aria-pressed="false"><span>01 · Web</span>Websites &amp; apps</button></li>
+          <li><button class="page-figure-key" type="button" data-scene-link="data" data-scene-label="Dashboards" aria-pressed="false"><span>02 · Data &amp; BI</span>Dashboards</button></li>
+          <li><button class="page-figure-key" type="button" data-scene-link="ai" data-scene-label="Applied AI" aria-pressed="false"><span>03 · AI</span>Applied AI</button></li>
+        </ul>
+        <a class="page-figure-cta" href="/services/3d-scroll-websites/" data-plate-cta>Designed and built for this site <span>Get a 3D experience for your product →</span></a>
+      </figure>
     </div>
   </header>
 
@@ -95,7 +113,7 @@ try { if (localStorage.getItem('theme') === 'dark') document.body.classList.add(
       <h2 id="services-heading">Three areas of practical engineering</h2>
       <p class="section-intro">The right solution depends on the workflow, the people using it and the information it needs to handle. Work is scoped around those requirements rather than a fixed technology checklist.</p>
       <div class="audience-grid">
-        <article class="audience-card">
+        <article class="audience-card" data-tilt>
           <span class="card-index">01 / WEB APPLICATIONS</span>
           <h3>Websites and full-stack applications</h3>
           <p>Responsive interfaces and application workflows connected to reliable backend services and structured data.</p>
@@ -105,8 +123,9 @@ try { if (localStorage.getItem('theme') === 'dark') document.body.classList.add(
             <li>Database-backed features and integrations</li>
             <li>Existing application fixes and enhancements</li>
           </ul>
+          <a class="text-link audience-card-link" href="/contact/?topic=web">Discuss a web project →</a>
         </article>
-        <article class="audience-card">
+        <article class="audience-card" data-tilt>
           <span class="card-index">02 / DATA &amp; BI</span>
           <h3>Analytics and Power BI dashboards</h3>
           <p>Turn operational or business data into reports that are easier to understand, validate and use.</p>
@@ -116,8 +135,9 @@ try { if (localStorage.getItem('theme') === 'dark') document.body.classList.add(
             <li>Operational dashboards and KPI reporting</li>
             <li>Calculation checks and reporting workflows</li>
           </ul>
+          <a class="text-link audience-card-link" href="/contact/?topic=dashboards">Discuss a dashboard →</a>
         </article>
-        <article class="audience-card">
+        <article class="audience-card" data-tilt>
           <span class="card-index">03 / AI &amp; AUTOMATION</span>
           <h3>Applied AI and workflow automation</h3>
           <p>Focused automation and machine-learning prototypes designed around a specific process or use case.</p>
@@ -127,6 +147,7 @@ try { if (localStorage.getItem('theme') === 'dark') document.body.classList.add(
             <li>Computer vision with YOLO and OpenCV</li>
             <li>Connecting model output to application workflows</li>
           </ul>
+          <a class="text-link audience-card-link" href="/contact/?topic=ai">Discuss an AI workflow →</a>
         </article>
       </div>
     </div>
@@ -160,19 +181,19 @@ try { if (localStorage.getItem('theme') === 'dark') document.body.classList.add(
       <h2 id="evidence-heading">See how these tools are applied</h2>
       <p class="section-intro">These case studies describe project scope, architecture and engineering considerations. They do not publish unverified client results or performance claims.</p>
       <div class="audience-projects">
-        <a class="audience-project" href="/projects/bgliin-ai">
+        <a class="audience-project" data-tilt href="/projects/bgliin-ai">
           <span>Industrial computer vision</span>
           <h3>BGLIIN.AI</h3>
           <p>Multi-camera production monitoring using RTSP capture, YOLOv8, OpenCV, Django and Angular.</p>
           <strong>Read the case study →</strong>
         </a>
-        <a class="audience-project" href="/projects/personal-wealth-monitoring">
+        <a class="audience-project" data-tilt href="/projects/personal-wealth-monitoring">
           <span>Full-stack data product</span>
           <h3>Personal Wealth Monitoring System</h3>
           <p>Investment tracking, transaction data, market prices, mutual-fund NAVs and portfolio reporting.</p>
           <strong>Read the case study →</strong>
         </a>
-        <a class="audience-project" href="/projects/ai-data-analyst-agent">
+        <a class="audience-project" data-tilt href="/projects/ai-data-analyst-agent">
           <span>AI-assisted analytics</span>
           <h3>AI Data Analyst Agent</h3>
           <p>Interactive data inspection, reproducible calculations and optional AI-assisted explanations.</p>
@@ -188,7 +209,7 @@ try { if (localStorage.getItem('theme') === 'dark') document.body.classList.add(
       <div class="section-tag">Interactive web experiences</div>
       <h2 id="three-d-service-heading">3D and scroll-led websites</h2>
       <p class="section-intro">Use motion and 3D to explain a product, system or idea. The experience stays content-first, responsive and progressively enhanced rather than making WebGL a requirement.</p>
-      <div class="audience-grid"><article class="audience-card">
+      <div class="audience-grid"><article class="audience-card" data-tilt>
         <span class="card-index">PROGRESSIVE ENHANCEMENT / WEBGL</span>
         <h3>Scroll-led 3D experiences</h3>
         <p>Plan the narrative, build the accessible HTML experience, then add an optional Three.js scene for capable desktop devices with a lightweight visual fallback elsewhere.</p>
@@ -202,9 +223,9 @@ try { if (localStorage.getItem('theme') === 'dark') document.body.classList.add(
       <div class="section-tag">Common questions</div>
       <h2 id="faq-heading">Before starting a project</h2>
       <div class="audience-grid">
-        <article class="audience-card"><h3>Do you work with clients outside India?</h3><p>Yes. Remote collaboration is available for projects in India and internationally. Time zones, communication and delivery expectations are discussed before work begins.</p></article>
-        <article class="audience-card"><h3>Can you work on an existing application?</h3><p>Yes. A focused bug fix, feature, API integration or dashboard improvement can be scoped around the current application and its constraints.</p></article>
-        <article class="audience-card"><h3>How is pricing decided?</h3><p>Pricing depends on requirements, complexity and deliverables. Scope and pricing are discussed and agreed before the engagement starts.</p></article>
+        <article class="audience-card" data-tilt><h3>Do you work with clients outside India?</h3><p>Yes. Remote collaboration is available for projects in India and internationally. Time zones, communication and delivery expectations are discussed before work begins.</p></article>
+        <article class="audience-card" data-tilt><h3>Can you work on an existing application?</h3><p>Yes. A focused bug fix, feature, API integration or dashboard improvement can be scoped around the current application and its constraints.</p></article>
+        <article class="audience-card" data-tilt><h3>How is pricing decided?</h3><p>Pricing depends on requirements, complexity and deliverables. Scope and pricing are discussed and agreed before the engagement starts.</p></article>
       </div>
       <p class="service-detail-link"><a class="text-link" href="/resume/">Are you a recruiter? View my professional profile and resume →</a></p>
     </div>
@@ -244,5 +265,6 @@ themeToggle.addEventListener("click", () => {
 });
 syncThemeToggle();
 </script>
+<script type="module" src="/assets/js/page-scene.js"></script>
 </body>
 </html>

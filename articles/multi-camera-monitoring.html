@@ -23,9 +23,11 @@
 <meta name="twitter:title" content="Multi-Camera Monitoring Architecture | Aviral Goyal">
 <meta name="twitter:description" content="Engineering notes on separating RTSP capture, computer-vision inference and browser streaming; includes reliability, network constraints and performance metrics to measure.">
 <meta property="og:site_name" content="Aviral Goyal">
-<meta property="og:image" content="https://aviral-goyal.netlify.app/og-image.jpg">
-<meta property="og:image:alt" content="Aviral Goyal portfolio — multi-camera monitoring architecture">
-<meta name="twitter:image" content="https://aviral-goyal.netlify.app/og-image.jpg">
+<meta property="og:image" content="https://aviral-goyal.netlify.app/assets/social/multicam.jpg">
+<meta property="og:image:alt" content="Multi-camera monitoring pipeline article card with a drawing of its four workloads">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://aviral-goyal.netlify.app/assets/social/multicam.jpg">
 <style>:root {
   color-scheme:dark;
   --bg:#080a0f;
@@ -174,6 +176,7 @@ h3 {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/case-study.css">
+<link rel="stylesheet" href="/assets/css/page-scene.css">
 </head>
 <body>
 <script>
@@ -189,6 +192,24 @@ try {
 <div class="eyebrow">Computer vision / Engineering notes</div>
 <h1>Designing a multi-camera monitoring pipeline</h1>
 <p class="lead">When an application must show multiple live camera feeds and run computer-vision inference, treating everything as one loop makes debugging and capacity planning harder. Separate responsibilities first, then measure the system under its actual network conditions.</p>
+<figure class="page-figure page-figure--wide" data-page-scene="multicam" data-scene-mode="static">
+  <figcaption class="page-figure-caption">
+    <span class="page-figure-title">Plate 10 — Three workloads, kept apart</span>
+    <span class="page-figure-status" aria-hidden="true"><span class="page-figure-status-static">Axonometric · schematic</span><span class="page-figure-status-live">Live model · schematic</span></span>
+    <span class="visually-hidden">Drawing of the multi-camera pipeline across four stations: RTSP cameras on posts, a capture worker with frames advancing through a buffer, an inference worker on a GPU card behind a short queue, and the API with a dashboard screen.</span>
+  </figcaption>
+  <div class="page-figure-drawing" data-scene-viewport>
+    <img class="page-figure-poster page-figure-poster-light" src="/assets/posters/multicam.svg" alt="" width="741" height="344" decoding="async">
+    <img class="page-figure-poster page-figure-poster-dark" src="/assets/posters/multicam-dark.svg" alt="" width="741" height="344" loading="lazy" decoding="async">
+  </div>
+  <ul class="page-figure-keys" aria-label="Highlight a stage in the drawing">
+    <li><button class="page-figure-key" type="button" data-scene-link="source" data-scene-label="RTSP camera" aria-pressed="false"><span>01 · Video source</span>RTSP camera</button></li>
+    <li><button class="page-figure-key" type="button" data-scene-link="capture" data-scene-label="Frame capture" aria-pressed="false"><span>02 · Latest frame</span>Frame capture</button></li>
+    <li><button class="page-figure-key" type="button" data-scene-link="inference" data-scene-label="Inference" aria-pressed="false"><span>03 · Model workload</span>Inference</button></li>
+    <li><button class="page-figure-key" type="button" data-scene-link="delivery" data-scene-label="API + dashboard" aria-pressed="false"><span>04 · Results</span>API + dashboard</button></li>
+  </ul>
+  <a class="page-figure-cta" href="/services/3d-scroll-websites/" data-plate-cta>Designed and built for this site <span>Get a 3D experience for your product →</span></a>
+</figure>
 <div class="callout"><strong>Example flow</strong><div class="flow" aria-label="Camera to browser and inference pipeline"><span>RTSP camera<br><small>Video source</small></span><span>Frame capture<br><small>Reconnect / latest frame</small></span><span>Inference worker<br><small>Model workload</small></span><span>API + dashboard<br><small>Results / stream</small></span></div></div>
 <h2>Separate three workloads</h2>
 <p><strong>Capture</strong> keeps a usable frame available and recovers from camera or network interruptions. It should expose stale-frame and reconnect conditions instead of hiding them.</p>
@@ -200,7 +221,7 @@ try {
 <ul><li>Capture uptime, reconnect count and time since the last good frame.</li><li>Inference throughput, queue depth and end-to-end detection latency.</li><li>Stream startup time, browser rendering stability and bandwidth.</li><li>CPU/GPU utilization and memory at the intended camera count.</li></ul>
 <div class="callout"><strong>Reporting rule:</strong> publish FPS, detection accuracy or capacity numbers only after recording camera count, frame size, model version, hardware, network conditions and the measurement method.</div>
 <h2>Related project</h2><p>See the <a href="/projects/bgliin-ai">BGLIIN.AI case study</a> for the system components and implementation considerations.</p>
-<footer><a href="/projects/">Back to projects</a> · <a href="/contact/">Discuss a similar system</a></footer>
+<footer><a href="/projects/">Back to projects</a> · <a href="/contact/?topic=multicam">Discuss a similar system</a></footer>
 </main>
 <a class="to-top" href="#main-content" aria-label="Back to top"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></a>
 <script>
@@ -229,4 +250,5 @@ try {
   syncThemeToggle();
 })();
 </script>
+<script type="module" src="/assets/js/page-scene.js"></script>
 </body></html>

@@ -1,0 +1,375 @@
+/*
+ * Page plates: the axonometric figure shown on every page (see assets/js/page-scene.js).
+ *
+ * The figure is complete without JavaScript: a caption, a static drawing for each theme and,
+ * where the page has stages, a key. page-scene.js replaces the drawing with a live WebGL
+ * model when the device can afford it and sets data-scene-mode="webgl" after the first frame.
+ * The --scene-* tokens below are read by the WebGL renderer and by
+ * scripts/render_page_posters.mjs, so this block is the single source of the plate palette.
+ * The values match the homepage figure (engineering-scene.css) so both drawings read as one set.
+ */
+.page-figure {
+  --scene-sheet: #fbfaf7;
+  --scene-plate: #eeece5;
+  --scene-part: #ffffff;
+  --scene-ink: #1c211f;
+  --scene-ghost: #c6c9bf;
+  --scene-accent: #344b3d;
+  --scene-wash: #d9e3d6;
+  --scene-signal: #9a693d;
+  --scene-shadow: #1c211f;
+  --scene-shadow-strength: 0.11;
+  --scene-rule: #d9d8d0;
+  --scene-muted: #59615b;
+  --scene-grid: rgba(28, 33, 31, .07);
+  --scene-key-active: rgba(217, 227, 214, .55);
+  --scene-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --figure-ratio: 1.4;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  border: 1px solid var(--scene-rule);
+  background: var(--scene-sheet);
+  color: var(--scene-ink);
+  box-shadow: 0 1px 0 rgba(28, 33, 31, .03), 0 28px 60px -42px rgba(28, 33, 31, .38);
+  isolation: isolate;
+}
+body.dark .page-figure,
+html.dark .page-figure {
+  --scene-sheet: #1f2721;
+  --scene-plate: #283129;
+  --scene-part: #313c33;
+  --scene-ink: #e3e9df;
+  --scene-ghost: #4c584e;
+  --scene-accent: #c9d6bf;
+  --scene-wash: #37483a;
+  --scene-signal: #d3a676;
+  --scene-shadow: #000000;
+  --scene-shadow-strength: 0.3;
+  --scene-rule: #354037;
+  --scene-muted: #aab3a7;
+  --scene-grid: rgba(227, 233, 223, .06);
+  --scene-key-active: rgba(55, 72, 58, .6);
+  box-shadow: 0 28px 60px -42px rgba(0, 0, 0, .8);
+}
+.page-figure .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Title strip, like the title block of a drawing sheet. */
+.page-figure-caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+  flex-wrap: wrap;
+  padding: 12px 16px 11px;
+  border-bottom: 1px solid var(--scene-rule);
+  color: var(--scene-muted);
+  font: 600 .6rem/1.4 var(--scene-mono);
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+.page-figure-title { color: var(--scene-ink); }
+.page-figure-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+.page-figure-status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--scene-ghost);
+}
+.page-figure-status-live { display: none; }
+.page-figure[data-scene-mode="webgl"] .page-figure-status-live { display: inline; }
+.page-figure[data-scene-mode="webgl"] .page-figure-status-static { display: none; }
+.page-figure[data-scene-mode="webgl"] .page-figure-status::before {
+  background: var(--scene-signal);
+  animation: page-figure-live 2.6s ease-in-out infinite;
+}
+@keyframes page-figure-live {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--scene-signal) 45%, transparent); }
+  50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--scene-signal) 0%, transparent); }
+}
+
+/* Drawing: a dotted drafting sheet with registration marks. */
+.page-figure-drawing {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  aspect-ratio: var(--figure-ratio);
+  overflow: hidden;
+  background-image: radial-gradient(circle at 1px 1px, var(--scene-grid) 1px, transparent 0);
+  background-size: 22px 22px;
+  background-position: 11px 11px;
+}
+.page-figure-drawing::before,
+.page-figure-drawing::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+.page-figure-drawing::before {
+  top: 12px;
+  left: 12px;
+  border-top: 1px solid var(--scene-ink);
+  border-left: 1px solid var(--scene-ink);
+}
+.page-figure-drawing::after {
+  right: 12px;
+  bottom: 12px;
+  border-right: 1px solid var(--scene-ink);
+  border-bottom: 1px solid var(--scene-ink);
+}
+.page-figure-poster {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity .5s ease, visibility 0s;
+}
+.page-figure-poster-dark { display: none; }
+body.dark .page-figure-poster-light,
+html.dark .page-figure-poster-light { display: none; }
+body.dark .page-figure-poster-dark,
+html.dark .page-figure-poster-dark { display: block; }
+.page-figure-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+.page-figure[data-scene-mode="webgl"] .page-figure-canvas { opacity: 1; }
+.page-figure[data-scene-mode="webgl"] .page-figure-poster {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .5s ease, visibility 0s .5s;
+}
+
+/* Hover label that names the part under the pointer. */
+.page-figure-tag {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  padding: 5px 8px 4px;
+  border: 1px solid var(--scene-ink);
+  background: var(--scene-sheet);
+  color: var(--scene-ink);
+  font: 600 .6rem/1.3 var(--scene-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, calc(-100% - 10px));
+  transition: opacity .18s ease;
+}
+.page-figure-tag.is-visible { opacity: 1; }
+
+/* Key: one control per station; pressing it isolates that part of the live model. */
+.page-figure-keys {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--scene-rule);
+  list-style: none;
+}
+.page-figure-keys li {
+  flex: 1 1 0;
+  min-width: 7.5rem;
+  margin: 0;
+  padding: 0;
+  border-right: 1px solid var(--scene-rule);
+}
+.page-figure-keys li:last-child { border-right: 0; }
+.page-figure-keys li::before { content: none; }
+.page-figure-key {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 11px 14px 12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--scene-ink);
+  font: 650 .8rem/1.3 "DM Sans", system-ui, sans-serif;
+  letter-spacing: -.01em;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color .2s ease, box-shadow .2s ease;
+}
+.page-figure-key > span {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--scene-muted);
+  font: 600 .56rem/1.4 var(--scene-mono);
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+.page-figure-key:hover,
+.page-figure-key.is-hovered { background: color-mix(in srgb, var(--scene-key-active) 55%, transparent); }
+.page-figure-key[aria-pressed="true"] {
+  background: var(--scene-key-active);
+  box-shadow: inset 0 -2px 0 var(--scene-signal);
+}
+.page-figure-key:focus-visible {
+  outline: 2px solid var(--scene-accent);
+  outline-offset: -2px;
+}
+/* Footer link from the plate to the 3D web service. */
+.page-figure-cta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding: 10px 16px 11px;
+  border-top: 1px solid var(--scene-rule);
+  border-bottom: 0;
+  color: var(--scene-muted);
+  font: 600 .6rem/1.5 var(--scene-mono);
+  letter-spacing: .09em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color .2s ease, color .2s ease;
+}
+.page-figure-cta span { color: var(--scene-ink); white-space: nowrap; }
+.page-figure-cta:hover { background: var(--scene-key-active); color: var(--scene-ink); }
+.page-figure-cta:focus-visible { outline: 2px solid var(--scene-accent); outline-offset: -2px; }
+
+/* Without the live model the key is a legend. */
+.page-figure:not([data-scene-mode="webgl"]) .page-figure-key { cursor: default; }
+.page-figure:not([data-scene-mode="webgl"]) .page-figure-key:hover { background: transparent; box-shadow: none; }
+
+/* ---------- Placements ---------- */
+
+/* Audience pages (projects, services, articles, contact): copy beside the plate. */
+.audience-hero-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+.audience-hero-split .audience-hero-copy { max-width: 640px; }
+.audience-hero-split h1 { font-size: clamp(2.6rem, 4.5vw, 4.2rem); }
+
+/* Recruiter profile: the plate sits above the four tool groups it draws. */
+.page-figure--skills { --figure-ratio: 2.45; margin: 34px 0 8px; }
+[data-scene-link].is-scene-linked { transition: background-color .2s ease; }
+.audience-skill-group[data-scene-link] { cursor: default; }
+.audience-skill-group.is-scene-linked { background: linear-gradient(90deg, color-mix(in srgb, var(--accent, #344b3d) 8%, transparent), transparent 70%); }
+
+/* Case studies and articles: a wide plate under the introduction. */
+.page-figure--wide { --figure-ratio: 2.25; margin: 34px 0 10px; }
+
+/* 3D service page: the plate stands above the principle note. */
+.hero:has(> .hero-aside-stack) { align-items: center; }
+.hero-aside-stack { display: grid; gap: 22px; min-width: 0; }
+.page-figure--aside { --figure-ratio: 1.02; }
+.page-figure--aside .page-figure-keys li { flex: 1 1 50%; border-bottom: 1px solid var(--scene-rule); }
+.page-figure--aside .page-figure-keys li:nth-child(2n) { border-right: 0; }
+.page-figure--aside .page-figure-keys li:nth-last-child(-n + 2) { border-bottom: 0; }
+
+/* Status pages (404, thank you). */
+.page-figure--status { --figure-ratio: 1.45; width: 100%; }
+
+@media (max-width: 1080px) {
+  .audience-hero-split { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); }
+}
+@media (max-width: 900px) {
+  .audience-hero-split { grid-template-columns: 1fr; }
+  .audience-hero-split .audience-hero-copy { max-width: none; }
+  .audience-hero-split .page-figure { width: min(100%, 640px); }
+  .page-figure--wide { --figure-ratio: 1.75; }
+  .page-figure--skills { --figure-ratio: 1.9; }
+}
+@media (max-width: 560px) {
+  .page-figure { --figure-ratio: 1.1; }
+  .page-figure--wide { --figure-ratio: 1.4; }
+  .page-figure--skills { --figure-ratio: 1.5; }
+  .page-figure-caption { padding: 10px 12px; }
+  /* The key becomes one swipeable row; tapping a station pans the live model to it. */
+  .page-figure-keys {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .page-figure-keys::-webkit-scrollbar { display: none; }
+  .page-figure-keys li { flex: 0 0 auto; min-width: 42%; scroll-snap-align: start; }
+  .page-figure-keys li:last-child { border-right: 0; }
+  .page-figure--aside .page-figure-keys li { min-width: 42%; border-bottom: 0; }
+  .page-figure--aside .page-figure-keys li:nth-child(2n) { border-right: 1px solid var(--scene-rule); }
+  .page-figure-key { padding: 10px 12px; white-space: nowrap; }
+  .page-figure-drawing::before { top: 8px; left: 8px; }
+  .page-figure-drawing::after { right: 8px; bottom: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-figure-poster,
+  .page-figure-canvas,
+  .page-figure-key,
+  .page-figure-tag { transition: none; }
+  .page-figure[data-scene-mode="webgl"] .page-figure-status::before { animation: none; }
+}
+@media print {
+  .page-figure { box-shadow: none; break-inside: avoid; }
+  .page-figure-canvas { display: none; }
+  .page-figure[data-scene-mode="webgl"] .page-figure-poster { opacity: 1; visibility: visible; }
+  .page-figure-keys { display: none; }
+}
+
+/* ---------- Depth on cards (assets/js/depth-tilt.js) ---------- */
+[data-tilt] {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --tilt-glare-x: 50%;
+  --tilt-glare-y: 0%;
+  position: relative;
+  transition: transform .55s cubic-bezier(.2, .7, .2, 1), box-shadow .55s ease;
+}
+[data-tilt].is-tilting {
+  transform: perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateZ(0);
+  transition: transform .12s linear, box-shadow .3s ease;
+  box-shadow: 0 26px 46px -34px rgba(28, 33, 31, .5);
+}
+[data-tilt]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(420px circle at var(--tilt-glare-x) var(--tilt-glare-y), rgba(255, 255, 255, .22), transparent 42%);
+  opacity: 0;
+  transition: opacity .4s ease;
+}
+[data-tilt].is-tilting::after { opacity: 1; }
+body.dark [data-tilt]::after { background: radial-gradient(420px circle at var(--tilt-glare-x) var(--tilt-glare-y), rgba(255, 255, 255, .06), transparent 42%); }
+@media (prefers-reduced-motion: reduce), (hover: none) {
+  [data-tilt], [data-tilt].is-tilting { transform: none; transition: none; }
+  [data-tilt]::after { display: none; }
+}

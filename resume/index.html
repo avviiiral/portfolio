@@ -21,14 +21,14 @@
 <meta property="og:title" content="Aviral Goyal | Developer Profile &amp; Resume">
 <meta property="og:description" content="Full-stack development, applied AI/ML, computer vision and data analytics. Based in India and open to full-time roles and remote collaboration.">
 <meta property="og:url" content="https://aviral-goyal.netlify.app/resume/">
-<meta property="og:image" content="https://aviral-goyal.netlify.app/og-image.jpg">
+<meta property="og:image" content="https://aviral-goyal.netlify.app/assets/social/skills.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Aviral Goyal — full-stack, AI/ML and data analytics developer">
+<meta property="og:image:alt" content="Aviral Goyal recruiter profile card with a drawing of four tool groups">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Aviral Goyal | Developer Profile &amp; Resume">
 <meta name="twitter:description" content="Explore project work and technical skills across Python, Django, Angular, AI/ML, computer vision and Power BI.">
-<meta name="twitter:image" content="https://aviral-goyal.netlify.app/og-image.jpg">
+<meta name="twitter:image" content="https://aviral-goyal.netlify.app/assets/social/skills.jpg">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,6 +36,7 @@
 <link rel="stylesheet" href="/portfolio-refresh.css">
 <link rel="stylesheet" href="/editorial.css">
 <link rel="stylesheet" href="/audience-pages.css?v=20261119-5">
+<link rel="stylesheet" href="/assets/css/page-scene.css">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -115,11 +116,22 @@ try { if (localStorage.getItem('theme') === 'dark') document.body.classList.add(
       <div class="section-tag">Technical toolkit</div>
       <h2 id="skills-heading">Tools and areas of focus</h2>
       <p class="section-intro">A practical overview of the technologies used across the published projects and development work.</p>
+      <figure class="page-figure page-figure--skills" id="toolkit-plate" data-page-scene="skills" data-scene-mode="static">
+        <figcaption class="page-figure-caption">
+          <span class="page-figure-title">Plate 08 — Toolkit, by area</span>
+          <span class="page-figure-status" aria-hidden="true"><span class="page-figure-status-static">Axonometric · schematic</span><span class="page-figure-status-live">Live model · schematic</span></span>
+          <span class="visually-hidden">Drawing of the four tool groups listed below, side by side: a database beside a code block for programming and data, a browser with a server for full-stack development, a camera with an AI chip for AI and computer vision, and report bars beside a container for analytics and delivery. Shapes are illustrative and do not rate proficiency.</span>
+        </figcaption>
+        <div class="page-figure-drawing" data-scene-viewport>
+          <img class="page-figure-poster page-figure-poster-light" src="/assets/posters/skills.svg" alt="" width="817" height="339" decoding="async">
+          <img class="page-figure-poster page-figure-poster-dark" src="/assets/posters/skills-dark.svg" alt="" width="817" height="339" loading="lazy" decoding="async">
+        </div>
+      </figure>
       <div class="audience-skill-groups">
-        <div class="audience-skill-group"><h3>Programming and data</h3><p>Python, SQL, JavaScript, TypeScript, Pandas, NumPy and Excel.</p></div>
-        <div class="audience-skill-group"><h3>Full-stack development</h3><p>Django, Django REST Framework, Angular, REST APIs, PostgreSQL and SQLite.</p></div>
-        <div class="audience-skill-group"><h3>AI and computer vision</h3><p>Machine learning, TensorFlow/Keras, scikit-learn, YOLOv8 and OpenCV.</p></div>
-        <div class="audience-skill-group"><h3>Analytics and delivery</h3><p>Power BI, DAX, Matplotlib, Docker, Git and Linux.</p></div>
+        <div class="audience-skill-group" data-scene-link="programming" data-scene-for="toolkit-plate"><h3>Programming and data</h3><p>Python, SQL, JavaScript, TypeScript, Pandas, NumPy and Excel.</p></div>
+        <div class="audience-skill-group" data-scene-link="fullstack" data-scene-for="toolkit-plate"><h3>Full-stack development</h3><p>Django, Django REST Framework, Angular, REST APIs, PostgreSQL and SQLite.</p></div>
+        <div class="audience-skill-group" data-scene-link="ai" data-scene-for="toolkit-plate"><h3>AI and computer vision</h3><p>Machine learning, TensorFlow/Keras, scikit-learn, YOLOv8 and OpenCV.</p></div>
+        <div class="audience-skill-group" data-scene-link="analytics" data-scene-for="toolkit-plate"><h3>Analytics and delivery</h3><p>Power BI, DAX, Matplotlib, Docker, Git and Linux.</p></div>
       </div>
     </div>
   </section>
@@ -147,19 +159,19 @@ try { if (localStorage.getItem('theme') === 'dark') document.body.classList.add(
       <h2 id="work-heading">Project case studies</h2>
       <p class="section-intro">Explore the problem, implementation approach and engineering considerations behind each project.</p>
       <div class="audience-projects">
-        <a class="audience-project" href="/projects/bgliin-ai">
+        <a class="audience-project" data-tilt href="/projects/bgliin-ai">
           <span>Industrial computer vision</span>
           <h3>BGLIIN.AI</h3>
           <p>Camera ingestion, YOLOv8/OpenCV inference, Django services and an Angular monitoring interface.</p>
           <strong>Read the case study →</strong>
         </a>
-        <a class="audience-project" href="/projects/personal-wealth-monitoring">
+        <a class="audience-project" data-tilt href="/projects/personal-wealth-monitoring">
           <span>Full-stack financial data</span>
           <h3>Personal Wealth Monitoring System</h3>
           <p>Holdings, transactions, mutual funds, SIPs, price/NAV data and portfolio reporting workflows.</p>
           <strong>Read the case study →</strong>
         </a>
-        <a class="audience-project" href="/projects/ai-data-analyst-agent">
+        <a class="audience-project" data-tilt href="/projects/ai-data-analyst-agent">
           <span>AI-assisted data analysis</span>
           <h3>AI Data Analyst Agent</h3>
           <p>Interactive dataset inspection, reproducible calculations and optional AI-assisted explanations.</p>
@@ -206,5 +218,6 @@ themeToggle.addEventListener("click", () => {
 });
 syncThemeToggle();
 </script>
+<script type="module" src="/assets/js/page-scene.js"></script>
 </body>
 </html>

@@ -135,6 +135,7 @@
 <link rel="stylesheet" href="/editorial.css">
 <link rel="stylesheet" href="/home-index.css">
 <link rel="stylesheet" href="/assets/css/engineering-scene.css">
+<link rel="stylesheet" href="/assets/css/page-scene.css">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
 <body>
@@ -280,13 +281,13 @@ try { if (localStorage.getItem('theme') === 'dark') document.body.classList.add(
       <p>Two clear ways to explore my work, depending on what you need.</p>
     </div>
     <div class="home-pathways-grid">
-      <article class="home-pathway-card">
+      <article class="home-pathway-card" data-tilt>
         <span class="home-kicker">For businesses and founders</span>
         <h3>Looking to build or improve something?</h3>
         <p>Explore web application development, Python and Django, Power BI dashboards, AI automation and the way I scope projects.</p>
         <a href="/services/" class="text-link">Explore freelance services →</a>
       </article>
-      <article class="home-pathway-card">
+      <article class="home-pathway-card" data-tilt>
         <span class="home-kicker">For recruiters and hiring teams</span>
         <h3>Review my professional profile.</h3>
         <p>See my technical focus, project experience, career interests, professional links and downloadable resume.</p>
@@ -306,7 +307,7 @@ try { if (localStorage.getItem('theme') === 'dark') document.body.classList.add(
       <a class="text-link" href="/projects/">Browse all projects →</a>
     </div>
     <div class="home-work-grid">
-      <article class="home-work-card">
+      <article class="home-work-card" data-tilt>
         <a href="/projects/bgliin-ai" class="home-work-image-link" aria-label="Read the BGLIIN.AI project case study">
           <img src="/assets/project-bgliin-ai.svg" alt="Architecture illustration of industrial cameras, computer vision and a monitoring dashboard" width="1200" height="630" loading="lazy" decoding="async">
         </a>
@@ -317,7 +318,7 @@ try { if (localStorage.getItem('theme') === 'dark') document.body.classList.add(
           <a class="text-link" href="/projects/bgliin-ai">Read the case study →</a>
         </div>
       </article>
-      <article class="home-work-card">
+      <article class="home-work-card" data-tilt>
         <a href="/projects/personal-wealth-monitoring" class="home-work-image-link" aria-label="Read the Personal Wealth Monitoring System case study">
           <img src="/assets/project-wealth-monitoring.svg" alt="Architecture illustration of investment transactions, market data and portfolio reporting" width="1200" height="630" loading="lazy" decoding="async">
         </a>
@@ -328,7 +329,7 @@ try { if (localStorage.getItem('theme') === 'dark') document.body.classList.add(
           <a class="text-link" href="/projects/personal-wealth-monitoring">Read the case study →</a>
         </div>
       </article>
-      <article class="home-work-card">
+      <article class="home-work-card" data-tilt>
         <a href="/projects/ai-data-analyst-agent" class="home-work-image-link" aria-label="Read the AI Data Analyst Agent case study">
           <img src="/assets/project-ai-data-analyst.svg" alt="Architecture illustration of data profiling, Python analysis and an AI-assisted review interface" width="1200" height="630" loading="lazy" decoding="async">
         </a>
@@ -436,5 +437,6 @@ document.querySelectorAll('a[href="/contact/"], a[href="/services/"], a[href="/r
 });
 </script>
 <script type="module" src="/assets/js/three-d-scene.js"></script>
+<script type="module" src="/assets/js/depth-tilt.js"></script>
 </body>
 </html>

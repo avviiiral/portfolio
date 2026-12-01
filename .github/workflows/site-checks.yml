@@ -22,10 +22,12 @@ jobs:
           node-version: "22"
       - name: Check progressive 3D module syntax
         run: |
-          for file in assets/js/three-d-scene.js assets/js/scene/*.js scripts/render_scene_poster.mjs; do
+          for file in assets/js/*.js assets/js/scene/*.js scripts/*.mjs; do
             node --check "$file"
           done
       - name: Lint 3D modules for undefined identifiers and unused bindings
-        run: npx --yes eslint@10.16.0 assets/js scripts/render_scene_poster.mjs
+        run: npx --yes eslint@10.16.0 assets/js scripts/render_scene_poster.mjs scripts/render_page_posters.mjs
       - name: Check the static drawings match the scene model
         run: node scripts/render_scene_poster.mjs --check
+      - name: Check the page plate drawings match their models and every key names a station
+        run: node scripts/render_page_posters.mjs --check
