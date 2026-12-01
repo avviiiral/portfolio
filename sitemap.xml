@@ -2,11 +2,11 @@
 <!-- Canonical, indexable URLs only. lastmod is set only for materially updated pages. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://aviral-goyal.netlify.app/</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://aviral-goyal.netlify.app/projects/</loc></url>
-  <url><loc>https://aviral-goyal.netlify.app/services/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://aviral-goyal.netlify.app/resume/</loc></url>
-  <url><loc>https://aviral-goyal.netlify.app/articles/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://aviral-goyal.netlify.app/contact/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://aviral-goyal.netlify.app/projects/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://aviral-goyal.netlify.app/services/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://aviral-goyal.netlify.app/resume/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://aviral-goyal.netlify.app/articles/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://aviral-goyal.netlify.app/contact/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://aviral-goyal.netlify.app/projects/bgliin-ai</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://aviral-goyal.netlify.app/projects/personal-wealth-monitoring</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://aviral-goyal.netlify.app/projects/ai-data-analyst-agent</loc><lastmod>2026-11-30</lastmod></url>

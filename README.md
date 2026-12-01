@@ -21,6 +21,7 @@ There is no build step: plain HTML, CSS and a little vanilla JavaScript, deploye
 | `assets/css/engineering-scene.css`, `assets/3d-experience-poster*.svg` | Figure layout and drawing palette (`--scene-*` tokens), plus the light and dark static drawings generated from the model by `scripts/render_scene_poster.mjs` |
 | `assets/js/page-scene.js`, `assets/js/scene/page-models.js`, `assets/js/scene/page-renderer.js` | Page plates: the live 3D model on every other page (see below). Capability checks and lifecycle (`page-scene.js`), one model per page built from that page's content (`page-models.js`) and the Three.js renderer (`page-renderer.js`) |
 | `assets/css/page-scene.css`, `assets/posters/*.svg` | Plate layout, key and palette (`--scene-*` tokens, matching the homepage figure), card depth styles, and the light and dark static drawings generated from the models by `scripts/render_page_posters.mjs` |
+| `assets/js/theme-toggle.js`, `assets/js/projects-page.js`, `assets/js/contact-page.js` | Behaviour moved out of the audience pages' HTML: the light/dark toggle (profile, projects, services, articles, contact, privacy), the projects page's preview dialog and filters, and the contact page's copy buttons |
 | `assets/js/depth-tilt.js` | Subtle pointer-led depth on cards marked `data-tilt` (mouse only; off with reduced motion) |
 | `assets/js/enquiry-context.js` | Contact form context: `/contact/?topic=<id>` pre-selects the project type and subject and records the topic in the hidden `enquiry-context` field |
 | `assets/js/enquiry-bar.js`, `assets/css/enquiry-bar.css` | Sticky "Discuss a similar project" bar on the case-study pages: shown after the plate, hidden again when the closing call to action is on screen, dismissible for the rest of the visit, and absent without JavaScript |
@@ -36,7 +37,7 @@ There is no build step: plain HTML, CSS and a little vanilla JavaScript, deploye
 | `og-image.jpg` | 1200×630 social-share image for the homepage, 404 and thank-you pages (other pages use their own card in `assets/social/`) |
 | `Aviral_Goyal_Resume.pdf` | Downloadable resume |
 | `docs/` | Analytics set-up notes and a private-lead-tracker template |
-| `scripts/check_site.py` | Offline checks (broken links, sitemap, meta tags, markup, homepage FAQ/HowTo schema matching the visible text, one `Last updated` date, heading ids, privacy links) |
+| `scripts/check_site.py` | Offline checks (broken links, sitemap, meta tags, markup; on the homepage and audience pages: FAQ/HowTo schema matching the visible text, author and dates in structured data, breadcrumbs, heading ids, speakable selectors, and one `Last updated` date shared by the page, its schema and the sitemap) |
 
 ## Preview locally
 

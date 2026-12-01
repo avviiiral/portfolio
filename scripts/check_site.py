@@ -163,10 +163,8 @@ def visible_text(fragment: str) -> str:
     return " ".join(html.unescape(re.sub(r"<[^>]+>", "", fragment)).split())
 
 
-def check_home_answers(source: str) -> list:
-    """The homepage's answer-ready content: the FAQ and how-to steps that structured data repeats,
-    one dated "last updated" signal, and an id on every heading for deep links."""
-    problems = []
+def ld_nodes(source: str) -> dict:
+    """JSON-LD nodes of a page, keyed by @type (first node of each type wins)."""
     graph = []
     for raw in re.findall(r'<script type="application/ld\+json">(.*?)</script>', source, re.S):
         try:
@@ -179,20 +177,66 @@ def check_home_answers(source: str) -> list:
         types = node.get("@type") if isinstance(node, dict) else None
         for name in types if isinstance(types, list) else [types]:
             nodes.setdefault(name, node)
+    return nodes
 
-    # FAQPage answers must say exactly what the visible FAQ says (schema that drifts from the page is misleading).
+
+def check_faq(rel: str, source: str, nodes: dict) -> list:
+    """FAQPage answers must say exactly what the visible FAQ says: schema that drifts from the page
+    is misleading. Answers stay about 40-60 words, the length answer engines and voice assistants quote."""
+    problems = []
     visible_faq = [(visible_text(q), visible_text(a)) for q, a in re.findall(
-        r'<div class="home-faq-item">\s*<h3 id="[^"]+">(.*?)</h3>\s*<p class="home-faq-answer">(.*?)</p>', source, re.S)]
+        r'<div class="(?:home|page)-faq-item">\s*<h3 id="[^"]+">(.*?)</h3>\s*<p class="(?:home|page)-faq-answer">(.*?)</p>', source, re.S)]
     faq = nodes.get("FAQPage")
     schema_faq = [(item.get("name", ""), item.get("acceptedAnswer", {}).get("text", "")) for item in (faq or {}).get("mainEntity", [])]
     if not visible_faq:
-        problems.append("index.html: missing the visible FAQ (#faq .home-faq-item)")
+        problems.append(f"{rel}: missing the visible FAQ (#faq .home-faq-item / .page-faq-item)")
     elif schema_faq != visible_faq:
-        problems.append("index.html: FAQPage structured data does not match the visible FAQ questions and answers")
+        problems.append(f"{rel}: FAQPage structured data does not match the visible FAQ questions and answers")
     for question, answer in visible_faq:
         words = len(answer.split())
         if not 35 <= words <= 70:
-            problems.append(f"index.html: FAQ answer to '{question}' has {words} words; keep answers about 40-60 words for answer engines")
+            problems.append(f"{rel}: FAQ answer to '{question}' has {words} words; keep answers about 40-60 words for answer engines")
+    return problems
+
+
+def check_answer_page(rel: str, source: str) -> list:
+    """Pages written for answer engines (the homepage and the audience pages): an FAQ that matches its
+    schema, an author and dates in the page's structured data, speakable selectors that exist, a
+    breadcrumb on inner pages, an id on every heading and links to About and Privacy."""
+    problems = []
+    nodes = ld_nodes(source)
+    problems += check_faq(rel, source, nodes)
+    page = next((node for name, node in nodes.items() if name in ("WebPage", "ProfilePage", "CollectionPage", "ContactPage")), {})
+    if not page:
+        problems.append(f"{rel}: no WebPage-type node in the structured data")
+    if rel != "index.html":
+        if not (page.get("author") or {}).get("name"):
+            problems.append(f"{rel}: page structured data needs an author with a name")
+        if "BreadcrumbList" not in nodes or 'class="page-breadcrumb"' not in source:
+            problems.append(f"{rel}: needs a visible breadcrumb and BreadcrumbList structured data")
+        if 'href="/#about"' not in source:
+            problems.append(f"{rel}: footer is missing the About link")
+    if not page.get("datePublished") or not page.get("dateModified"):
+        problems.append(f"{rel}: page structured data needs datePublished and dateModified")
+    for selector in (page.get("speakable") or {}).get("cssSelector", []):
+        found = f'id="{selector[1:]}"' in source if selector.startswith("#") else re.search(rf'class="[^"]*\b{re.escape(selector[1:])}\b', source)
+        if not found:
+            problems.append(f"{rel}: speakable selector {selector} matches nothing on the page")
+    if not page.get("speakable"):
+        problems.append(f"{rel}: page structured data is missing its speakable sections")
+    for tag, attrs in re.findall(r"<(h[1-6])\b([^>]*)>", source):
+        if 'id="' not in attrs:
+            problems.append(f"{rel}: <{tag}> without an id (every heading needs one for deep links)")
+    if 'href="/privacy/"' not in source:
+        problems.append(f"{rel}: missing the link to the privacy notice")
+    return problems
+
+
+def check_home_answers(source: str) -> list:
+    """The homepage's how-to steps, which structured data repeats, and one "last updated" signal.
+    The FAQ, headings and speakable sections are covered by check_answer_page."""
+    problems = check_answer_page("index.html", source)
+    nodes = ld_nodes(source)
 
     # HowTo steps must match the visible ordered list.
     visible_steps = [(visible_text(name), visible_text(text)) for name, text in re.findall(
@@ -203,20 +247,9 @@ def check_home_answers(source: str) -> list:
         problems.append("index.html: HowTo structured data does not match the visible 'How to start a project' steps")
 
     # One "last updated" date: the visible <time>, WebPage.dateModified and the sitemap's homepage lastmod.
-    page = nodes.get("WebPage") or {}
-    footer_dates = re.findall(r'class="home-footer-updated">Last updated <time datetime="([\d-]+)">', source)
-    sitemap = ROOT / "sitemap.xml"
-    lastmod = re.search(r"<loc>https://aviral-goyal\.netlify\.app/</loc><lastmod>([\d-]+)</lastmod>", sitemap.read_text(encoding="utf-8")) if sitemap.is_file() else None
-    dates = {page.get("dateModified"), footer_dates[0] if footer_dates else None, lastmod.group(1) if lastmod else None}
-    if len(dates) != 1 or None in dates:
-        problems.append(f"index.html: WebPage dateModified, the footer 'Last updated' <time> and the sitemap lastmod must match (found {sorted(map(str, dates))})")
-    if not page.get("speakable"):
-        problems.append("index.html: WebPage structured data is missing its speakable sections")
-
-    for tag, attrs in re.findall(r"<(h[1-6])\b([^>]*)>", source):
-        if 'id="' not in attrs:
-            problems.append(f"index.html: <{tag}> without an id (every heading needs one for deep links)")
-    for href in ('href="#about"', 'href="#faq"', 'href="/privacy/"', 'src="/assets/js/home.js"'):
+    if not re.search(r'class="home-footer-updated">Last updated <time datetime="[\d-]+">', source):
+        problems.append("index.html: the footer needs a visible 'Last updated' <time>")
+    for href in ('href="#about"', 'href="#faq"', 'src="/assets/js/home.js"'):
         if href not in source:
             problems.append(f"index.html: missing {href}")
     return problems
@@ -378,7 +411,7 @@ def main() -> int:
         errors.append("projects/index.html: all three gallery screenshots must use the fixed-ratio media wrapper")
 
     resume_source = (ROOT / "resume" / "index.html").read_text(encoding="utf-8") if (ROOT / "resume" / "index.html").is_file() else ""
-    if 'href="/audience-pages.css?v=20261119-5"' not in resume_source:
+    if not re.search(r'href="/audience-pages\.css\?v=\d{8}[^"]*"', resume_source):
         errors.append("resume/index.html: portrait stylesheet cache-busting version is missing")
 
     portrait_css_path = ROOT / "audience-pages.css"
@@ -441,8 +474,8 @@ def main() -> int:
         description = pg.metas.get("description", "").strip()
         if not description and not noindex:
             errors.append(f"{rel}: missing meta description")
-        elif description and not noindex and not (70 <= len(description) <= 180):
-            errors.append(f"{rel}: meta description length {len(description)} is outside 70–180 characters")
+        elif description and not noindex and not (70 <= len(description) <= 160):
+            errors.append(f"{rel}: meta description length {len(description)} is outside 70–160 characters")
         if not noindex:
             for social_key in ("og:title", "og:description", "og:url", "og:image", "twitter:card", "twitter:title", "twitter:description", "twitter:image"):
                 if not pg.metas.get(social_key):
@@ -554,6 +587,29 @@ def main() -> int:
                 actual_redirects.add((parts[0], parts[1], parts[2]))
         for source, target, code in sorted(required_redirects - actual_redirects):
             errors.append(f"_redirects: missing permanent redirect {source} -> {target} ({code})")
+
+    # Audience pages SAGE audits as answer sources: FAQ = schema, author, dates, breadcrumb, heading ids.
+    for rel in ("resume/index.html", "projects/index.html", "services/index.html", "articles/index.html", "contact/index.html"):
+        page = ROOT / rel
+        if page.is_file():
+            errors += check_answer_page(rel, page.read_text(encoding="utf-8"))
+        else:
+            errors.append(f"{rel}: page not found")
+
+    # One "last updated" signal per page: the visible <time>, the structured data's dateModified and
+    # the sitemap's lastmod must agree, so answer engines are never told two different dates.
+    sitemap_dates = dict(re.findall(r"<loc>([^<]+)</loc><lastmod>([\d-]+)</lastmod>", (ROOT / "sitemap.xml").read_text(encoding="utf-8"))) if (ROOT / "sitemap.xml").is_file() else {}
+    for page_path in pages:
+        page_source = page_path.read_text(encoding="utf-8")
+        shown = set(re.findall(r'Last updated <time datetime="([\d-]+)">', page_source))
+        if not shown:
+            continue
+        rel = page_path.relative_to(ROOT).as_posix()
+        modified = set(re.findall(r'"dateModified":\s*"([\d-]+)"', page_source))
+        lastmod = sitemap_dates.get(url_for(page_path))
+        dates = shown | modified | ({lastmod} if lastmod else set())
+        if len(dates) != 1 or not modified or not lastmod:
+            errors.append(f"{rel}: visible 'Last updated', dateModified and sitemap lastmod must all be set and equal (found {sorted(dates)})")
 
     # Privacy notice: dated, reachable from every site footer and from the form that collects data.
     privacy_page = ROOT / "privacy" / "index.html"

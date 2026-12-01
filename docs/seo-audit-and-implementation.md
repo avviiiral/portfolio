@@ -231,3 +231,29 @@ A SAGE scan of the homepage scored 64/100 (grade C). Its main finding was that a
 ### Review before merging
 - The privacy notice states practices on the owner's behalf (enquiries used only to reply, no mailing list, deletion on request). Confirm they are accurate and that the GA4 tag in the GTM container matches the description.
 - Re-run SAGE and Lighthouse on the Netlify deploy preview. Scores depend on the tool's heuristics and will not move rankings by themselves.
+
+
+## Implementation update — 1 December 2026 (SAGE reports on deploy preview 19)
+
+SAGE re-scanned five inner pages on the deploy preview: profile 65, articles 58, contact 64, projects 67 and services 63. The same gaps repeated on each page, so the fixes are shared. A local Readability run (which reproduces SAGE's 62-word count for the old articles page) now extracts 626 / 327 / 347 / 1,054 / 918 words from the profile, articles, contact, projects and services pages (before: 56 / 62 / 99 / 780 / 261).
+
+### Changes on all five pages
+- **FAQ**: five or six page-specific questions with 42–55 word answers, always visible, with FAQPage structured data generated from the same text. No question repeats the homepage FAQ; the services page links to the homepage FAQ for location, existing applications and pricing instead of duplicating them. Each FAQ opens with a definition-style answer ("BGLIIN.AI is a…", "Aviral Goyal is a…").
+- **Structured data**: each page's JSON-LD is now an `@graph` with the page node (author with a name, publisher, datePublished from the page's first commit, dateModified, speakable `#page-summary` and `.page-faq-answer`, breadcrumb), a BreadcrumbList and the FAQPage.
+- **Visible signals**: a breadcrumb above each hero, "Last updated" with a `<time>` in the footer, an About link in the footer, and an id on every heading.
+- **Links**: the "AG." logo link now has readable text, and "Read the case study"/"Read the article" links say which one they open.
+- **Weight**: the inline behaviour scripts moved to `assets/js/theme-toggle.js`, `projects-page.js` and `contact-page.js`; the contact and projects pages lost their inline `style` attributes. `audience-pages.css` is linked with `?v=20261201` so returning visitors fetch the new rules.
+
+### Page-specific changes
+- **Profile**: clearer title ("Full-Stack, AI/ML & Power BI Developer Resume"); the toolkit plate's drawing now loads lazily (it is below the fold).
+- **Projects**: meta description cut to 149 characters, H1 now names software, AI and data, and the enlarged-preview image has width and height so its box is reserved.
+- **Contact**: H1 names who and why ("Contact Aviral Goyal about a project or role."), title names projects and full-time roles, every form field has a WebMCP `toolparamdescription`, and the tool description is one short sentence. The availability badges and the "Email me directly" link now pass WCAG AA contrast (they did not before).
+- **Articles**: the nav marked the enquiry button as the current page; it now marks Articles.
+- Three detail-page meta descriptions over 160 characters were shortened, and `check_site.py` now enforces 70–160.
+
+### Not changed, and why
+- **"Modern image formats"**: every flagged image is an SVG drawing (the plates and the case-study diagrams). SVG is vector and smaller than a WebP or AVIF of the same drawing; the only photo already serves WebP.
+- **"URL differs from canonical after redirect"**: on a deploy preview the canonical correctly points at the production host. The production homepage scan reported "Current URL matches canonical".
+- **Hero images without `loading="lazy"`**: the light drawing of each hero plate is above the fold and is the likely largest paint, so it stays eager. Only the profile page's below-the-fold toolkit drawing was changed.
+- **Reading ease**: new copy uses short, plain sentences (estimated reading ease rose on every page), but names such as Django, PostgreSQL and TensorFlow keep technical pages below a voice-assistant score.
+- **Keyword density ("data" at 3.4% on the profile)**: the new text dilutes it naturally; no words were added only to change the ratio.
