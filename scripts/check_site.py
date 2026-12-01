@@ -205,6 +205,44 @@ def main() -> int:
             if marker not in detail_source:
                 errors.append(f"{rel}: missing shared theme behavior marker {marker}")
 
+    # Case studies carry one sticky enquiry bar that repeats the page's closing call to action
+    # (same contact topic), plus its stylesheet and progressive-enhancement module.
+    enquiry_script = ROOT / "assets" / "js" / "enquiry-context.js"
+    known_topics = set(re.findall(r'^\s*"?([\w-]+)"?: \{ type:', enquiry_script.read_text(encoding="utf-8"), re.M)) if enquiry_script.is_file() else set()
+    for rel in ("projects/bgliin-ai.html", "projects/personal-wealth-monitoring.html", "projects/ai-data-analyst-agent.html"):
+        page = ROOT / rel
+        if not page.is_file():
+            continue
+        source = page.read_text(encoding="utf-8")
+        bars = re.findall(r'<aside class="enquiry-bar"[^>]*>(.*?)</aside>', source, re.S)
+        if len(bars) != 1:
+            errors.append(f"{rel}: expected one sticky enquiry bar, found {len(bars)}")
+            continue
+        if not re.search(r'<aside class="enquiry-bar" data-enquiry-bar aria-label="[^"]+" hidden>', source):
+            errors.append(f"{rel}: enquiry bar must be labelled and start hidden (revealed by enquiry-bar.js)")
+        bar_topics = re.findall(r'href="/contact/\?topic=([\w-]+)"', bars[0])
+        actions = re.search(r'<div class="actions">(.*?)</div>', source, re.S)
+        closing_topics = re.findall(r'href="/contact/\?topic=([\w-]+)"', actions.group(1)) if actions else []
+        if len(bar_topics) != 1 or bar_topics != closing_topics[:1]:
+            errors.append(f"{rel}: enquiry bar topic {bar_topics} should match the closing call to action {closing_topics[:1]}")
+        elif known_topics and bar_topics[0] not in known_topics:
+            errors.append(f"{rel}: enquiry bar topic {bar_topics[0]} is not listed in enquiry-context.js")
+        for required in ('href="/assets/css/enquiry-bar.css"', 'src="/assets/js/enquiry-bar.js"', "data-enquiry-bar-close"):
+            if required not in source:
+                errors.append(f"{rel}: enquiry bar is missing {required}")
+    for rel, guards in (
+        ("assets/js/enquiry-bar.js", ("IntersectionObserver", "sessionStorage", 'position === "fixed"')),
+        ("assets/css/enquiry-bar.css", (".enquiry-bar[hidden]", "@media (prefers-reduced-motion: reduce)", "@media (max-width: 680px)", "@media print")),
+    ):
+        asset = ROOT / rel
+        if not asset.is_file():
+            errors.append(f"{rel}: enquiry bar file not found")
+            continue
+        asset_source = asset.read_text(encoding="utf-8")
+        for required in guards:
+            if required not in asset_source:
+                errors.append(f"{rel}: missing fallback/responsive rule {required}")
+
     case_css_path = ROOT / "case-study.css"
     if not case_css_path.is_file():
         errors.append("case-study.css not found")

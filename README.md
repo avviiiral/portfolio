@@ -23,6 +23,7 @@ There is no build step: plain HTML, CSS and a little vanilla JavaScript, deploye
 | `assets/css/page-scene.css`, `assets/posters/*.svg` | Plate layout, key and palette (`--scene-*` tokens, matching the homepage figure), card depth styles, and the light and dark static drawings generated from the models by `scripts/render_page_posters.mjs` |
 | `assets/js/depth-tilt.js` | Subtle pointer-led depth on cards marked `data-tilt` (mouse only; off with reduced motion) |
 | `assets/js/enquiry-context.js` | Contact form context: `/contact/?topic=<id>` pre-selects the project type and subject and records the topic in the hidden `enquiry-context` field |
+| `assets/js/enquiry-bar.js`, `assets/css/enquiry-bar.css` | Sticky "Discuss a similar project" bar on the case-study pages: shown after the plate, hidden again when the closing call to action is on screen, dismissible for the rest of the visit, and absent without JavaScript |
 | `assets/social/*.jpg`, `scripts/render_social_cards.py` | Per-page 1200×630 social preview cards (title plus the page's plate), used by `og:image`/`twitter:image`. Re-render after changing a page title or plate; needs Playwright, see the script header |
 | `thank-you.html` | Redirect target after a Netlify Forms submission (`noindex`) |
 | `404.html` | Custom "page not found" page (served automatically by Netlify) |
