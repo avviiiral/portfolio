@@ -718,6 +718,38 @@ MODELS.delivered = {
   traces: [trace("base", [[-1.25, PAD + SURFACE, 0.0], [-1.25, SURFACE, 0.02], [-1.25, SURFACE, 0.68], [1.3, SURFACE, 0.68], [1.3, PAD + SURFACE, 0.66]], { pulses: 3, speed: 0.6 })]
 };
 
+/* Privacy notice: the three ways the site handles data, one station each. */
+MODELS.privacy = {
+  title: "Three data paths on one plate: an enquiry form sending a message into an inbox, page-view bars for aggregate analytics, and a browser with a theme switch for a preference kept on the visitor's device",
+  view: SQUARE_VIEW,
+  groups: [
+    { id: "base", explode: [0, 0, 0], interactive: false },
+    { id: "enquiry", explode: [-0.1, 0.36, -0.1] },
+    { id: "analytics", explode: [0.1, 0.36, -0.1] },
+    { id: "preferences", explode: [0, 0.5, 0.1] }
+  ],
+  parts: [
+    base(4.4, 3.5),
+    pad("enquiry", [-1.08, -0.72], [1.8, 1.4]),
+    ...screen("enquiry", [-1.42, PAD, -0.98], [0.86, 0.58], "rows"),
+    ...tray("enquiry", [-0.5, PAD, -0.62], [0.56, 0.5], 0.12),
+    ...envelope("enquiry", [-1.36, PAD, -0.3], { anim: { type: "slide", to: [0.86, 0, -0.3], speed: 0.22, phase: 0.2 } }),
+    pad("analytics", [1.08, -0.72], [1.8, 1.4]),
+    ...screen("analytics", [1.08, PAD, -1.0], [1.0, 0.62], "bars"),
+    ...bars("analytics", [1.08, PAD, -0.3], [0.16, 0.26, 0.2, 0.34, 0.28], 0.1, 0.06, 3),
+    post("base", [0, 0, 0.1], 0.1, 0.05, { tone: "wash" }),
+    post("base", [0, 0.05, 0.1], 0.04, 0.03, { tone: "signal", edges: false, anim: { type: "blink", speed: 0.6, phase: 0 } }),
+    pad("preferences", [0, 0.86], [1.9, 1.3]),
+    ...screen("preferences", [0.34, PAD, 0.7], [0.96, 0.54], "browser"),
+    box("preferences", [-0.52, PAD, 1.0], [0.56, 0.06, 0.24], { tone: "wash" }),
+    box("preferences", [-0.66, PAD + 0.06, 1.0], [0.22, 0.07, 0.2], {
+      tone: "signal", edges: false, anim: { type: "slide", to: [0.28, 0, 0], speed: 0.3, phase: 0, fade: false, pingpong: true }
+    })
+  ],
+  // Enquiries and analytics leave the browser; the theme preference has no trace because it stays on the device.
+  traces: [...[-1, 1].map((side) => trace("base", [[side * 1.08, SURFACE, -0.01], [side * 1.08, SURFACE, 0.1], [side * 0.12, SURFACE, 0.1]], { pulses: 2, speed: 0.45 }))]
+};
+
 export const PAGE_MODELS = Object.freeze(MODELS);
 
 /* ---------- Geometry helpers shared by the renderer and the poster generator ---------- */

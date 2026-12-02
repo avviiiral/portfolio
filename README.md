@@ -10,7 +10,7 @@ There is no build step: plain HTML, CSS and a little vanilla JavaScript, deploye
 
 | Path | Purpose |
 |---|---|
-| `index.html` | Homepage with audience paths for clients and hiring teams |
+| `index.html`, `assets/js/home.js` | Homepage: audience paths for clients and hiring teams, an About section, "How to start a project" steps with a ways-to-work table, and an FAQ whose Person, WebPage (speakable), HowTo and FAQPage structured data repeats the visible text. `home.js` holds the theme toggle, mobile menu, analytics events and an optional WebMCP `navigateToSection` tool |
 | `services/index.html` | Freelance services, engagement approach and project enquiry path |
 | `resume/index.html` | Professional profile, technical skills, selected projects and PDF resume |
 | `projects/*.html` | Case-study pages linked from the project cards |
@@ -21,10 +21,12 @@ There is no build step: plain HTML, CSS and a little vanilla JavaScript, deploye
 | `assets/css/engineering-scene.css`, `assets/3d-experience-poster*.svg` | Figure layout and drawing palette (`--scene-*` tokens), plus the light and dark static drawings generated from the model by `scripts/render_scene_poster.mjs` |
 | `assets/js/page-scene.js`, `assets/js/scene/page-models.js`, `assets/js/scene/page-renderer.js` | Page plates: the live 3D model on every other page (see below). Capability checks and lifecycle (`page-scene.js`), one model per page built from that page's content (`page-models.js`) and the Three.js renderer (`page-renderer.js`) |
 | `assets/css/page-scene.css`, `assets/posters/*.svg` | Plate layout, key and palette (`--scene-*` tokens, matching the homepage figure), card depth styles, and the light and dark static drawings generated from the models by `scripts/render_page_posters.mjs` |
+| `assets/js/theme-toggle.js`, `assets/js/projects-page.js`, `assets/js/contact-page.js` | Behaviour moved out of the audience pages' HTML: the light/dark toggle (profile, projects, services, articles, contact, privacy), the projects page's preview dialog and filters, and the contact page's copy buttons |
 | `assets/js/depth-tilt.js` | Subtle pointer-led depth on cards marked `data-tilt` (mouse only; off with reduced motion) |
 | `assets/js/enquiry-context.js` | Contact form context: `/contact/?topic=<id>` pre-selects the project type and subject and records the topic in the hidden `enquiry-context` field |
 | `assets/js/enquiry-bar.js`, `assets/css/enquiry-bar.css` | Sticky "Discuss a similar project" bar on the case-study pages: shown after the plate, hidden again when the closing call to action is on screen, dismissible for the rest of the visit, and absent without JavaScript |
 | `assets/social/*.jpg`, `scripts/render_social_cards.py` | Per-page 1200×630 social preview cards (title plus the page's plate), used by `og:image`/`twitter:image`. Re-render after changing a page title or plate; needs Playwright, see the script header |
+| `privacy/index.html` | Privacy notice: enquiries (Netlify Forms), Google Analytics through Tag Manager, browser storage and third-party providers. Update it, and its `Last updated` date, whenever the site starts handling data differently |
 | `thank-you.html` | Redirect target after a Netlify Forms submission (`noindex`) |
 | `404.html` | Custom "page not found" page (served automatically by Netlify) |
 | `_headers` | Netlify security headers, including the Content-Security-Policy |
@@ -35,7 +37,7 @@ There is no build step: plain HTML, CSS and a little vanilla JavaScript, deploye
 | `og-image.jpg` | 1200×630 social-share image for the homepage, 404 and thank-you pages (other pages use their own card in `assets/social/`) |
 | `Aviral_Goyal_Resume.pdf` | Downloadable resume |
 | `docs/` | Analytics set-up notes and a private-lead-tracker template |
-| `scripts/check_site.py` | Offline checks (broken links, sitemap, meta tags, markup) |
+| `scripts/check_site.py` | Offline checks (broken links, sitemap, meta tags, markup; on the homepage and audience pages: FAQ/HowTo schema matching the visible text, author and dates in structured data, breadcrumbs, heading ids, speakable selectors, and one `Last updated` date shared by the page, its schema and the sitemap) |
 
 ## Preview locally
 
@@ -72,7 +74,7 @@ The homepage uses a restrained editorial layout: warm neutral surfaces, strong t
 
 ## Page plates (3D on every page)
 
-Every page except the homepage carries one "plate": an axonometric model drawn from that page's own content, in the same white-card, hairline and copper-signal language as the homepage figure. Case studies and articles show their real pipeline stages (for example cameras → frame capture → detection → service layer → dashboard), the profile shows the four tool groups, and the services, projects, articles, contact, 404 and thank-you pages each have their own scene. Shapes are schematic and never encode a metric.
+Every page except the homepage carries one "plate": an axonometric model drawn from that page's own content, in the same white-card, hairline and copper-signal language as the homepage figure. Case studies and articles show their real pipeline stages (for example cameras → frame capture → detection → service layer → dashboard), the profile shows the four tool groups, and the services, projects, articles, contact, privacy, 404 and thank-you pages each have their own scene. Shapes are schematic and never encode a metric.
 
 - **HTML first.** Each plate is a `<figure data-page-scene="…">` with a caption, a described static drawing per theme and, where the page has stages, a key. It is complete without JavaScript.
 - **Live model.** `page-scene.js` loads the pinned Three.js build only after the page has loaded and gone idle, when the plate nears the viewport, and only without reduced motion, Save-Data, a low-memory device or a WebGL performance caveat. Pulses travel the route, parts move, stations assemble on first view and separate as the page scrolls. The key, or hovering a station, isolates it; on narrow screens the model is shown closer and pans with the scroll or to the chosen station.

@@ -61,6 +61,9 @@ CARDS = {
     "contact": ("contact/index.html", "Contact · India · Remote worldwide", "Start a conversation.",
                 "Freelance projects, full-time roles and collaborations across web, data and AI.",
                 "Plate 12 — From India, to anywhere"),
+    "privacy": ("privacy/index.html", "Privacy notice", "What this site collects, and why.",
+                "Enquiries, analytics and a theme preference kept in your browser. Nothing is sold and no ads run.",
+                "Plate 13 — Where data goes"),
 }
 
 FONT_LINK = "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap"
