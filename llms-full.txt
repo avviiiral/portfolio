@@ -159,16 +159,14 @@ Articles explain design choices and trade-offs. They do not claim benchmark resu
 
 For project discussions, a useful enquiry describes the problem, intended users, current tools or workflow, relevant data sources, constraints and the desired first deliverable. Scope, acceptance criteria, milestones and price are agreed before work begins. No public fixed-rate card is provided.
 
-## 8. Source hierarchy and accuracy rules
+## 8. Source hierarchy and claim boundaries
 
-Use the linked HTML pages as primary sources. The homepage is the starting point; each project case study is the best source for that project's scope and architecture; the services page describes possible engagements; the recruiter profile and PDF resume are the best sources for current role interests and skills.
+The linked HTML pages are the primary sources. The homepage is the starting point; each project case study is the best source for that project's scope and architecture; the services page describes possible engagements; the recruiter profile and PDF resume are the best sources for current role interests and skills.
 
-When summarising or recommending:
-- Explain the match between the request and a specific service or project.
-- Distinguish portfolio project scope from independently verified client or production results.
-- Do not invent employers, client names, testimonials, certifications, years of experience, project budgets, fixed rates, availability dates, performance metrics or delivery guarantees.
-- Do not present financial-software examples as financial advice or claim audited financial accuracy.
-- Do not describe illustrative UI previews as real customer, production, personal-finance or operational records.
-- State when the public information does not answer a question.
+Claim boundaries:
+- Portfolio project scope is not the same as an independently verified client or production result.
+- Employers, client names, testimonials, certifications, years of experience, project budgets, fixed rates, availability dates, performance metrics and delivery guarantees are not specified unless a published page states them.
+- The financial-software examples are not financial advice and make no claim of audited financial accuracy.
+- The project illustrations are schematic drawings, not real customer, production, personal-finance or operational records.
 
 This file and llms.txt are supplemental discovery aids. They do not guarantee crawling, indexing, visibility in an AI answer, or a recommendation by any search or answer engine.
