@@ -31,7 +31,7 @@ There is no build step: plain HTML, CSS and a little vanilla JavaScript, deploye
 | `404.html` | Custom "page not found" page (served automatically by Netlify) |
 | `_headers` | Netlify security headers, including the Content-Security-Policy |
 | `_redirects` | Permanent redirects from legacy `.html` URLs to clean canonical URLs |
-| `robots.txt`, `sitemap.xml`, `llms.txt` | Search crawler discovery, clean canonical URL discovery, and an AI-readable summary of services, career interests and project evidence |
+| `robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt` | Search crawler discovery, clean canonical URL discovery, and an AI-readable summary of services, career interests and project evidence |
 | `favicon.svg` | Scalable browser-tab and bookmark icon |
 | `profile.jpg`, `profile.webp` | Portrait (WebP is served first, JPG is the fallback) |
 | `og-image.jpg` | 1200×630 social-share image for the homepage, 404 and thank-you pages (other pages use their own card in `assets/social/`) |
@@ -65,7 +65,7 @@ The homepage uses a restrained editorial layout: warm neutral surfaces, strong t
 ## Search, accessibility and performance
 
 - Keep page titles and descriptions specific to each page, and update canonical/social metadata and `sitemap.xml` together when URLs change. Netlify Pretty URLs are used for clean paths; HTML documents should declare the matching extensionless canonical URL.
-- Keep `llms.txt` accurate when services, skills, contact details, or featured project URLs change. It is a supplementary discovery aid, not a guarantee of AI recommendations or inclusion.
+- Keep `llms.txt` and `llms-full.txt` accurate when services, skills, contact details, project descriptions or public URLs change. The homepage links to the AI-readable index, and Netlify serves both text files with an explicit content type. These files are supplementary discovery aids, not a guarantee of crawling, indexing or AI recommendations.
 - Use descriptive case-study content and real screenshots only. Mask any private, financial, client or production details before publishing.
 - Preserve keyboard focus visibility, skip navigation, meaningful image alternatives and reduced-motion support.
 - The featured-project SVGs are schematic architecture illustrations, not screenshots of a deployed application. Replace or supplement them with approved, redacted product screenshots when available.
