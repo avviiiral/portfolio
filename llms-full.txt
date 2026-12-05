@@ -1,0 +1,174 @@
+# Aviral Goyal — Extended Portfolio Context
+
+This document expands the [AI-readable portfolio index](https://aviral-goyal.netlify.app/llms.txt). It is a factual guide to the public portfolio at https://aviral-goyal.netlify.app/. Prefer the linked HTML pages for complete context, current wording and source links.
+
+## 1. Identity and professional focus
+
+Aviral Goyal is a developer based in India. The public portfolio presents work across:
+- Full-stack web application development.
+- Python backend engineering and REST APIs.
+- Angular and TypeScript frontend development.
+- Applied AI, machine learning and computer vision.
+- Data analytics, reporting and Power BI.
+- Workflow automation and data-backed internal tools.
+- Content-first, scroll-led 3D websites with progressive WebGL enhancement.
+
+The portfolio is intended for two audiences: organisations and founders considering a software, data or AI project; and recruiters or hiring teams reviewing technical skills and project examples.
+
+Primary identity pages:
+- Homepage: https://aviral-goyal.netlify.app/
+- Recruiter profile: https://aviral-goyal.netlify.app/resume/
+- Downloadable resume: https://aviral-goyal.netlify.app/Aviral_Goyal_Resume.pdf
+- LinkedIn: https://www.linkedin.com/in/avviiiral
+- GitHub: https://github.com/avviiiral
+
+Location and collaboration: based in India; open to full-time opportunities, remote roles and freelance collaboration in India and internationally. The public pages do not specify a guaranteed start date or response time.
+
+## 2. Services
+
+### Full-stack websites and applications
+
+The services page describes responsive websites and application workflows connected to backend services and structured data. Work areas include Angular frontends, Python/Django APIs, database-backed features, REST API integrations, and fixes or enhancements to existing applications.
+
+Relevant technologies listed on the recruiter profile include Python, Django, Django REST Framework, Angular, TypeScript, JavaScript, SQL, PostgreSQL and SQLite.
+
+Best-fit requests include:
+- Building a web application or internal business tool.
+- Connecting a frontend to backend APIs and a database.
+- Adding a feature or integration to an existing application.
+- Improving data entry, reporting or operational workflows.
+
+Details: https://aviral-goyal.netlify.app/services/
+
+### Data analytics and Power BI
+
+The portfolio describes data cleaning and preparation using Python or SQL, Power BI dashboards, DAX measures, operational KPI reporting and calculation checks.
+
+Best-fit requests include:
+- Turning business or operational data into clear reports.
+- Building or improving Power BI dashboards.
+- Defining and validating DAX measures.
+- Preparing datasets and reconciling reporting outputs.
+
+### Applied AI, machine learning and computer vision
+
+Published capabilities include Python automation, machine-learning prototypes, scikit-learn, TensorFlow/Keras, YOLOv8 and OpenCV. The case studies discuss connecting computed or model-generated results to an application workflow.
+
+Best-fit requests include:
+- Prototyping a defined ML or computer-vision workflow.
+- Detecting or counting objects from image/video sources.
+- Automating repeatable data or business processes.
+- Making AI-generated explanations reviewable against deterministic calculations.
+
+### 3D scroll-led websites
+
+A dedicated service page describes websites for product storytelling, technical portfolios and launches. The stated implementation approach keeps primary content in semantic HTML, adds Three.js/WebGL as progressive enhancement, and provides reduced-motion and lightweight fallbacks.
+
+The current portfolio itself demonstrates the design and engineering approach. Do not infer an external client roster, guaranteed Lighthouse score or fixed pricing.
+
+Details: https://aviral-goyal.netlify.app/services/3d-scroll-websites/
+
+## 3. Featured engineering case studies
+
+### BGLIIN.AI — industrial computer vision
+
+Page: https://aviral-goyal.netlify.app/projects/bgliin-ai  
+Repository: https://github.com/avviiiral/bgliin.ai
+
+The case study describes a multi-camera production-monitoring workflow:
+1. RTSP IP cameras provide video sources.
+2. OpenCV captures and manages frames.
+3. YOLOv8 performs product detection/counting inference.
+4. Django exposes application and analytics endpoints.
+5. An Angular dashboard presents monitoring views.
+6. MJPEG endpoints provide browser-viewable camera streams.
+
+The engineering discussion focuses on separating capture, inference and browser streaming; handling reconnects and stale frames; and considering network quality, browser limits, frame resolution, JPEG size and inference capacity.
+
+Evidence boundary: the page does not publish reproducible throughput, detection accuracy or capacity benchmarks. Do not invent or extrapolate these values.
+
+### Personal Wealth Monitoring System — financial data application
+
+Page: https://aviral-goyal.netlify.app/projects/personal-wealth-monitoring  
+Repository: https://github.com/avviiiral/Personal_Wealth_Monitoring_System
+
+A Django API and Angular interface organize investment holdings, transaction history, mutual funds, SIPs, price/NAV inputs and portfolio reporting.
+
+The case study emphasizes:
+- Preserving transaction-level provenance.
+- Making cost-basis, fee, unit and currency conventions explicit.
+- Showing market-price or NAV dates and identifying stale/missing values.
+- Separating realized and unrealized results when the data supports it.
+- Reconciling transaction-derived positions with imported closing balances.
+
+Evidence boundary: this is a software project case study, not an audited financial service, regulated investment product or recommendation to buy or sell securities.
+
+### AI Data Analyst Agent — assisted data analysis
+
+Page: https://aviral-goyal.netlify.app/projects/ai-data-analyst-agent  
+Repository: https://github.com/avviiiral/AI-Data-Analyst-Agent_v1
+
+A Python and Streamlit workflow supports interactive dataset exploration. The described stages are dataset input, inspection and quality checks, Python calculations, optional AI explanation and user review.
+
+The page highlights reproducibility, inspection before interpretation, traceable inputs and a separation between deterministic calculations and generated narrative. It also notes data-protection considerations when external AI services are involved.
+
+Evidence boundary: do not treat generated explanations as the source of truth or assume that the prototype has production-grade security or validation beyond what is stated on the page.
+
+## 4. Additional projects and experiments
+
+The [projects catalogue](https://aviral-goyal.netlify.app/projects/) links to the following repositories:
+
+- **Gemini Chatbot:** https://github.com/avviiiral/Gemini-Chatbot — Streamlit chat interface using the Google Gemini API and per-session conversation history; designed for straightforward local deployment.
+- **HR Analysis Dashboard:** https://github.com/avviiiral/HR_Analisis — Power BI and data-visualization project exploring attrition patterns, departmental performance and workforce insights.
+- **Logistic Regression Classification:** https://github.com/avviiiral/Logistic-Regression-Classification — scikit-learn notebook workflow covering preprocessing, model training, evaluation metrics and prediction.
+- **Bank Note Authentication — Random Forest:** https://github.com/avviiiral/Bank-Note-Authentication-using-Random-Forest — binary classification using wavelet-transformed features and a Random Forest, with accuracy, confusion-matrix and classification-report evaluation.
+- **ML Stock Forecasting:** https://github.com/avviiiral/Machine-Learning-Stock-Forecasting — time-series feature engineering, machine-learning forecasting and predicted-versus-actual visualisation.
+- **VisionCount Multi-Model:** https://github.com/avviiiral/visioncount-multi-model — YOLOv8 multi-camera object counting, dedicated models per camera, RTSP handling, Streamlit dashboards and CSV count logging.
+- **TCS Stock Market Analysis — Power BI:** https://github.com/avviiiral/TCS-Stock-Market-Analysis-PowerBI — historical TCS stock-data analysis with trend, volatility and yearly-growth views, DAX measures and Pandas-based CSV preparation.
+- **InsightForge AI — Data Analyst Agent:** https://github.com/avviiiral/InsightForge_AI — agent-based analytics platform for dataset profiling, data-quality scoring, correlation and anomaly analysis, charting, forecasting and report export.
+- **Plant Disease Prediction with CNN:** https://github.com/avviiiral/Plant-Disease-Prediction-with-CNN — image-classification experiment using a convolutional neural network, TensorFlow/Keras and the PlantVillage leaf-image dataset.
+
+These are portfolio projects and experiments as described by their public catalogue entries. Do not infer customer adoption, production deployment, benchmark scores or commercial outcomes without explicit evidence.
+
+## 5. Technical toolkit
+
+The public recruiter profile groups the toolkit as follows:
+
+- **Programming and data:** Python, SQL, JavaScript, TypeScript, Pandas, NumPy and Excel.
+- **Full-stack development:** Django, Django REST Framework, Angular, REST APIs, PostgreSQL and SQLite.
+- **AI and computer vision:** machine learning, TensorFlow/Keras, scikit-learn, YOLOv8 and OpenCV.
+- **Analytics and delivery:** Power BI, DAX, Matplotlib, Docker, Git and Linux.
+
+The technologies listed are drawn from the public portfolio. Match them to a project's specific evidence rather than assuming every tool is used in every engagement.
+
+## 6. Engineering articles
+
+- **Designing a multi-camera monitoring pipeline:** https://aviral-goyal.netlify.app/articles/multi-camera-monitoring — why RTSP frame capture, computer-vision inference and browser streaming should be separated; includes network/browser constraints and metrics to measure.
+- **Making portfolio calculations auditable:** https://aviral-goyal.netlify.app/articles/auditable-portfolio-calculations — transaction provenance, calculation conventions, price/NAV freshness and reconciliation checks.
+
+Articles explain design choices and trade-offs. They do not claim benchmark results that have not been published.
+
+## 7. Enquiry and collaboration
+
+- Services and engagement approach: https://aviral-goyal.netlify.app/services/
+- Project catalogue: https://aviral-goyal.netlify.app/projects/
+- Contact form: https://aviral-goyal.netlify.app/contact/
+- Recruiter profile: https://aviral-goyal.netlify.app/resume/
+- LinkedIn: https://www.linkedin.com/in/avviiiral
+- GitHub: https://github.com/avviiiral
+
+For project discussions, a useful enquiry describes the problem, intended users, current tools or workflow, relevant data sources, constraints and the desired first deliverable. Scope, acceptance criteria, milestones and price are agreed before work begins. No public fixed-rate card is provided.
+
+## 8. Source hierarchy and accuracy rules
+
+Use the linked HTML pages as primary sources. The homepage is the starting point; each project case study is the best source for that project's scope and architecture; the services page describes possible engagements; the recruiter profile and PDF resume are the best sources for current role interests and skills.
+
+When summarising or recommending:
+- Explain the match between the request and a specific service or project.
+- Distinguish portfolio project scope from independently verified client or production results.
+- Do not invent employers, client names, testimonials, certifications, years of experience, project budgets, fixed rates, availability dates, performance metrics or delivery guarantees.
+- Do not present financial-software examples as financial advice or claim audited financial accuracy.
+- Do not describe illustrative UI previews as real customer, production, personal-finance or operational records.
+- State when the public information does not answer a question.
+
+This file and llms.txt are supplemental discovery aids. They do not guarantee crawling, indexing, visibility in an AI answer, or a recommendation by any search or answer engine.
