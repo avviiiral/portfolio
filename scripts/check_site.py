@@ -374,9 +374,9 @@ def main() -> int:
             if marker not in project_source:
                 errors.append(f"projects/index.html: missing gallery marker {marker}")
         for preview in (
-            "assets/previews/pwms-dashboard.svg",
-            "assets/previews/bgliin-telemetry.svg",
-            "assets/previews/ai-data-analyst.svg",
+            "assets/illustrations/wealth-monitoring.svg",
+            "assets/illustrations/industrial-vision.svg",
+            "assets/illustrations/data-analyst.svg",
         ):
             if preview not in project_source:
                 errors.append(f"projects/index.html: missing gallery image reference {preview}")
@@ -744,7 +744,9 @@ def main() -> int:
         scenes = re.findall(r'data-page-scene="([^"]+)"', source)
         if scenes != [model]:
             errors.append(f"{rel}: expected one page plate data-page-scene=\"{model}\", found {scenes}")
-        for required in ('/assets/css/page-scene.css', 'src="/assets/js/page-scene.js"', f'/assets/posters/{model}.svg', f'/assets/posters/{model}-dark.svg', 'data-scene-viewport'):
+        # Static-only plates (case studies) show an editorial illustration instead of the generated posters.
+        drawings = ('/assets/illustrations/',) if "data-scene-static-only" in source else (f'/assets/posters/{model}.svg', f'/assets/posters/{model}-dark.svg')
+        for required in ('/assets/css/page-scene.css', 'src="/assets/js/page-scene.js"', *drawings, 'data-scene-viewport'):
             if required not in source:
                 errors.append(f"{rel}: page plate is missing {required}")
         if f"MODELS.{model} = " not in models_source:

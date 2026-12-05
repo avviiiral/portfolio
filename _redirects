@@ -12,3 +12,11 @@
 /projects/ai-data-analyst-agent.html /projects/ai-data-analyst-agent   301
 /articles/multi-camera-monitoring.html /articles/multi-camera-monitoring 301
 /articles/auditable-portfolio-calculations.html /articles/auditable-portfolio-calculations 301
+
+# publish = "." also serves repository-only files; answer 404 so they are not crawled or indexed.
+/README.md              /404.html   404!
+/docs/*                 /404.html   404!
+/scripts/*              /404.html   404!
+/project-gallery.scss   /404.html   404!
+/eslint.config.mjs      /404.html   404!
+/lighthouserc.json      /404.html   404!

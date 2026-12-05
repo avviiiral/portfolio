@@ -50,6 +50,7 @@ if (figures.length) {
 
   /** Reason to keep the static drawing, or an empty string when the live model may run. */
   function staticReason(plate) {
+    if (plate.figure.hasAttribute("data-scene-static-only")) return "static-only";
     if (reducedMotion.matches) return "reduced-motion";
     if (connection?.saveData) return "save-data";
     if (lowMemory) return "low-memory";

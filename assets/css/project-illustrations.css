@@ -1,0 +1,52 @@
+/*
+ * Shared artwork system for flagship project illustrations.
+ * SVG files own the drawing geometry and restrained motion; this file
+ * keeps presentation consistent across cards, gallery previews and case studies.
+ */
+.project-illustration {
+  display: block;
+  width: 100%;
+  color: #252c26;
+  background: #f4f1e8;
+  object-position: center;
+}
+.project-img-wrap {
+  height: auto !important;
+  aspect-ratio: 16 / 9;
+  background: #f4f1e8 !important;
+}
+.project-img-wrap > .project-illustration {
+  width: 100%;
+  height: 100% !important;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+.project-gallery-open .project-browser-bar { display: none; }
+.project-gallery-media { background: #f4f1e8 !important; }
+.project-gallery-media > .project-illustration {
+  width: 100%;
+  height: auto !important;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+.project-gallery-image { transition: none; }
+.project-gallery-open:hover .project-gallery-image { transform: none; }
+.project-illustration-plate .page-figure-drawing {
+  aspect-ratio: 16 / 9;
+  flex: 0 0 auto;
+  min-height: 0;
+  background: #f4f1e8;
+}
+.project-illustration-plate .page-figure-poster.project-illustration {
+  background: #f4f1e8;
+  object-fit: contain;
+}
+.project-illustration-plate .page-figure-key { cursor: default; }
+.project-illustration-plate .page-figure-key:hover { background: transparent; box-shadow: none; }
+@media (max-width: 640px) {
+  .project-img-wrap { aspect-ratio: 16 / 9; }
+  .project-gallery-media > .project-illustration { object-fit: contain; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-gallery-image { transition: none; }
+}

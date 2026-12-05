@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Industrial computer vision — camera capture to production count</title>
+<desc id="desc">Two cameras observe a conveyor. Selected products receive detection boxes, while captured frames move through OpenCV and YOLOv8 into a production count.</desc>
+<defs>
+ <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1 1L10 6 1 11" fill="none" stroke="#71856f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+ <pattern id="belt" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 0V24" stroke="#c8c9bd" stroke-width="2"/></pattern>
+ <style>
+ text{font-family:"DM Sans",Arial,sans-serif;fill:#252c26}.eyebrow{font-size:18px;font-weight:700;letter-spacing:3px;fill:#657166}.label{font-size:21px;font-weight:650}.small{font-size:17px;fill:#657166}.micro{font-size:15px;fill:#788176;letter-spacing:1px}.on-accent{fill:#fff}.rule{stroke:#c9c9bd;stroke-width:2;fill:none}.fine{stroke:#aeb7aa;stroke-width:2;fill:none}.accent{stroke:#71856f;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}.flow{stroke-dasharray:9 13;animation:flow 5s linear infinite}.scan{opacity:.55;animation:sweep 5.8s ease-in-out infinite alternate}.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 3.6s ease-in-out infinite}@keyframes flow{to{stroke-dashoffset:-88}}@keyframes sweep{0%{transform:translateX(0);opacity:.12}25%{opacity:.55}100%{transform:translateX(530px);opacity:.12}}@keyframes pulse{0%,100%{opacity:.45;transform:scale(.85)}50%{opacity:1;transform:scale(1.12)}}@media(prefers-reduced-motion:reduce){.flow,.scan,.pulse{animation:none}}
+ </style>
+</defs>
+<rect width="1600" height="900" fill="#f4f1e8"/><path d="M72 116H1528" class="rule"/>
+<text x="82" y="82" class="eyebrow">01 / INDUSTRIAL COMPUTER VISION</text><text x="1515" y="82" text-anchor="end" class="micro">RTSP · OPENCV · YOLOv8</text>
+<!-- camera gantry -->
+<path d="M160 176V338M160 176H850M850 176V338" class="fine"/>
+<g transform="translate(275 202)"><rect width="104" height="54" rx="9" fill="#f4f1e8" stroke="#303a32" stroke-width="3"/><circle cx="78" cy="27" r="16" fill="#dce3d7" stroke="#303a32" stroke-width="3"/><circle cx="78" cy="27" r="6" fill="#71856f"/><path d="M12 16H42M12 27H42M48 54L10 177M91 54L154 177" class="fine" stroke-dasharray="6 9"/><text x="0" y="-18" class="label">CAM 01</text><text x="0" y="83" class="small">RTSP stream</text></g>
+<g transform="translate(604 202)"><rect width="104" height="54" rx="9" fill="#f4f1e8" stroke="#303a32" stroke-width="3"/><circle cx="78" cy="27" r="16" fill="#dce3d7" stroke="#303a32" stroke-width="3"/><circle cx="78" cy="27" r="6" fill="#71856f"/><path d="M12 16H42M12 27H42M48 54L-16 177M91 54L45 177" class="fine" stroke-dasharray="6 9"/><text x="0" y="-18" class="label">CAM 02</text><text x="0" y="83" class="small">RTSP stream</text></g>
+<!-- conveyor -->
+<text x="170" y="393" class="eyebrow">PRODUCTION LINE / FIELD OF VIEW</text>
+<rect x="160" y="425" width="850" height="188" rx="15" fill="#e8e7dd" stroke="#343d35" stroke-width="3"/><rect x="178" y="444" width="814" height="150" rx="8" fill="url(#belt)" stroke="#b9bdb0" stroke-width="2"/><path d="M170 516H1000" stroke="#8d998c" stroke-width="3" stroke-dasharray="4 14"/>
+<g fill="#d8c4aa" stroke="#444b42" stroke-width="3"><rect x="305" y="475" width="92" height="74" rx="8"/><rect x="516" y="475" width="92" height="74" rx="8"/><rect x="742" y="475" width="92" height="74" rx="8"/></g>
+<g stroke="#8f806c" stroke-width="2" fill="none"><path d="M328 492H374M328 507H374M539 492H585M539 507H585M765 492H811M765 507H811"/></g>
+<rect x="499" y="458" width="126" height="108" rx="5" fill="none" stroke="#71856f" stroke-width="4" stroke-dasharray="10 7"/><path d="M499 448V467M489 458H508M625 448V467M615 458H634M499 557V576M489 566H508M625 557V576M615 566H634" class="accent"/>
+<rect x="493" y="575" width="139" height="30" rx="4" fill="#71856f"/><text x="562" y="596" text-anchor="middle" font-size="15" font-weight="700" class="on-accent">DETECTION / 02</text>
+<rect x="185" y="445" width="6" height="145" rx="3" fill="#71856f" class="scan"/>
+<path d="M210 650H950" class="rule"/><text x="210" y="684" class="small">Conveyor transport</text><text x="950" y="684" text-anchor="end" class="small">Tracked objects</text>
+<!-- capture and inference -->
+<path d="M1015 520H1070V325H1110" class="accent flow" marker-end="url(#arrow)"/>
+<rect x="1112" y="255" width="178" height="142" rx="12" fill="#ebe8de" stroke="#aeb7aa" stroke-width="2"/><text x="1134" y="288" class="eyebrow">01 / CAPTURE</text>
+<g transform="translate(1134 312)"><rect x="0" y="0" width="44" height="48" rx="5" fill="#f8f6ef" stroke="#69766a" stroke-width="2"/><rect x="12" y="8" width="44" height="48" rx="5" fill="#f8f6ef" stroke="#69766a" stroke-width="2"/><rect x="24" y="16" width="44" height="48" rx="5" fill="#dfe6da" stroke="#69766a" stroke-width="2"/></g>
+<text x="1220" y="342" class="label">Frames</text><text x="1220" y="370" class="small">OpenCV buffer</text>
+<path d="M1300 326H1340" class="accent flow" marker-end="url(#arrow)"/>
+<rect x="1344" y="255" width="178" height="142" rx="12" fill="#e2e8dd" stroke="#9eae9c" stroke-width="2"/><text x="1366" y="288" class="eyebrow">02 / INFERENCE</text><path d="M1370 327H1496M1370 349H1480M1370 371H1458" class="fine"/><circle cx="1381" cy="327" r="5" fill="#71856f"/><circle cx="1381" cy="349" r="5" fill="#71856f"/><circle cx="1381" cy="371" r="5" fill="#71856f"/><text x="1432" y="425" text-anchor="middle" class="label">YOLOv8</text>
+<path d="M1432 400V498" class="accent flow" marker-end="url(#arrow)"/>
+<rect x="1290" y="500" width="232" height="150" rx="12" fill="#f8f6ef" stroke="#71856f" stroke-width="2"/><text x="1314" y="535" class="eyebrow">03 / AGGREGATION</text><text x="1314" y="575" class="label">Production count</text><path d="M1315 600H1495" class="rule"/><circle cx="1322" cy="625" r="6" fill="#71856f" class="pulse"/><text x="1342" y="631" class="small">Event-derived output</text>
+<path d="M82 746H1518" class="rule"/>
+<g><text x="88" y="789" class="eyebrow">01 / CAPTURE</text><text x="88" y="824" class="label">Camera frames</text><path d="M360 770H432" class="accent" marker-end="url(#arrow)"/><text x="470" y="789" class="eyebrow">02 / PROCESS</text><text x="470" y="824" class="label">OpenCV image pipeline</text><path d="M810 770H882" class="accent" marker-end="url(#arrow)"/><text x="920" y="789" class="eyebrow">03 / DETECT</text><text x="920" y="824" class="label">YOLOv8 inference</text><path d="M1190 770H1250" class="accent" marker-end="url(#arrow)"/><text x="1280" y="789" class="eyebrow">04 / COUNT</text><text x="1280" y="824" class="label">Production events</text></g>
+<text x="1515" y="870" text-anchor="end" class="micro">SCHEMATIC / NOT TO SCALE</text></svg>

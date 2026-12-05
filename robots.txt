@@ -1,3 +1,6 @@
+# AI-readable portfolio overview and extended project context:
+# https://aviral-goyal.netlify.app/llms.txt
+# https://aviral-goyal.netlify.app/llms-full.txt
 # Public HTML pages and assets are crawlable by search and answer engines.
 User-agent: *
 Allow: /
