@@ -37,6 +37,7 @@
 <link rel="stylesheet" href="/editorial.css">
 <link rel="stylesheet" href="/audience-pages.css?v=20261201">
 <link rel="stylesheet" href="/project-gallery.css?v=20261119-4">
+<link rel="stylesheet" href="/assets/css/project-illustrations.css">
 <link rel="stylesheet" href="/assets/css/page-scene.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -95,26 +96,26 @@
   <section class="project-gallery-section" id="project-ui-previews" aria-labelledby="project-gallery-title">
     <div class="container">
       <header class="project-gallery-heading">
-        <span class="project-gallery-eyebrow">Interface concepts · Synthetic sample data</span>
+        <span class="project-gallery-eyebrow">Editorial engineering illustrations · System workflows</span>
         <h2 id="project-gallery-title">A closer look at the systems.</h2>
-        <p>UI previews for three engineering projects. Open any image for a larger view; the screens use fictional records and illustrative metrics, not live application data.</p>
+        <p>Technical illustrations of the engineering paths behind three projects. Open any illustration for a larger view of the capture, validation and analytical workflows.</p>
       </header>
 
       <div class="project-gallery-grid">
         <figure class="project-gallery-card">
           <button class="project-gallery-open" type="button"
-            data-image="/assets/previews/pwms-dashboard.svg"
-            data-alt="Dark Portfolio and Ledger Monitor dashboard with sample investment KPIs, asset allocation, twelve-month growth and verified ledger entries"
-            data-caption="Personal Wealth Monitoring System — a concept interface for consolidating holdings, dated price/NAV inputs and transaction events. A Django REST layer validates ledger records and reconciliation rules before the Angular dashboard presents portfolio values and reports."
+            data-image="/assets/illustrations/wealth-monitoring.svg"
+            data-alt="Editorial diagram of transaction records and dated market or NAV inputs passing validation and deterministic valuation logic before portfolio analytics."
+            data-caption="Personal Wealth Monitoring System — transaction records and dated price/NAV inputs move through validation and deterministic valuation logic before portfolio analytics are presented."
             aria-label="Open enlarged preview: Personal Wealth Monitoring System">
             <span class="project-browser-bar" aria-hidden="true">
               <span class="project-browser-dot"></span><span class="project-browser-dot"></span><span class="project-browser-dot"></span>
               <span class="project-browser-address">portfolio.local / previews / pwms</span>
             </span>
             <span class="project-gallery-media">
-            <img class="project-gallery-image" src="/assets/previews/pwms-dashboard.svg" alt="Personal Wealth Monitoring System synthetic dashboard showing invested value, current value, reconciliation, allocation, portfolio growth and a verified sample ledger" width="1600" height="900" loading="lazy" decoding="async">
+            <img class="project-gallery-image project-illustration" src="/assets/illustrations/wealth-monitoring.svg" alt="Editorial diagram of investments, transaction validation, NAV calculations and portfolio analytics." width="1600" height="900" loading="lazy" decoding="async">
             </span>
-            <span class="project-gallery-zoom-hint">Click to enlarge · 16:9 preview</span>
+            <span class="project-gallery-zoom-hint">Open illustration · 16:9</span>
           </button>
           <figcaption class="project-gallery-caption">
             <p class="project-gallery-kicker">Financial data product</p>
@@ -125,18 +126,18 @@
 
         <figure class="project-gallery-card">
           <button class="project-gallery-open" type="button"
-            data-image="/assets/previews/bgliin-telemetry.svg"
-            data-alt="Dark Production Line Telemetry dashboard with four schematic camera feeds, green detection boxes, hourly throughput and system health"
-            data-caption="BGLIIN.AI — a concept interface for multi-camera production monitoring. RTSP capture, YOLOv8/OpenCV inference and count aggregation are kept as separate workloads; the dashboard surfaces camera state, throughput and recovery events."
+            data-image="/assets/illustrations/industrial-vision.svg"
+            data-alt="Editorial diagram of multiple cameras observing a conveyor, with OpenCV frame capture, YOLOv8 object detection and event-based production counting."
+            data-caption="BGLIIN.AI — multiple camera streams observe a conveyor; captured frames pass through OpenCV and YOLOv8 before detections become production-count events."
             aria-label="Open enlarged preview: BGLIIN.AI Production Monitor">
             <span class="project-browser-bar" aria-hidden="true">
               <span class="project-browser-dot"></span><span class="project-browser-dot"></span><span class="project-browser-dot"></span>
               <span class="project-browser-address">production.local / telemetry / live</span>
             </span>
             <span class="project-gallery-media">
-            <img class="project-gallery-image" src="/assets/previews/bgliin-telemetry.svg" alt="BGLIIN.AI synthetic production monitor with CAM-01 through CAM-04, conveyor wireframes, 28 FPS badges, count labels, throughput chart and frame recovery alert" width="1600" height="900" loading="lazy" decoding="async">
+            <img class="project-gallery-image project-illustration" src="/assets/illustrations/industrial-vision.svg" alt="Editorial technical illustration of multi-camera production monitoring, object detection and event-based product counting." width="1600" height="900" loading="lazy" decoding="async">
             </span>
-            <span class="project-gallery-zoom-hint">Click to enlarge · 16:9 preview</span>
+            <span class="project-gallery-zoom-hint">Open illustration · 16:9</span>
           </button>
           <figcaption class="project-gallery-caption">
             <p class="project-gallery-kicker">Industrial computer vision</p>
@@ -147,18 +148,18 @@
 
         <figure class="project-gallery-card">
           <button class="project-gallery-open" type="button"
-            data-image="/assets/previews/ai-data-analyst.svg"
-            data-alt="Light AI Data Analyst Agent workspace with dataset inspection, deterministic scatter analysis, summary statistics and AI explanation"
-            data-caption="AI Data Analyst Agent — a concept interface that distinguishes deterministic Python calculations from the natural-language explanation layer. Dataset profiling and computed statistics remain independently inspectable, while AI summaries are labelled as verified against those calculations."
+            data-image="/assets/illustrations/data-analyst.svg"
+            data-alt="Editorial diagram of dataset profiling and deterministic Python calculations feeding a distinct optional AI explanation layer and human review."
+            data-caption="AI Data Analyst Agent — structured records are profiled, calculations are produced deterministically in Python, and an optional AI layer explains computed results for review."
             aria-label="Open enlarged preview: AI Data Analyst Agent">
             <span class="project-browser-bar" aria-hidden="true">
               <span class="project-browser-dot"></span><span class="project-browser-dot"></span><span class="project-browser-dot"></span>
               <span class="project-browser-address">analytics.local / workspace / sample</span>
             </span>
             <span class="project-gallery-media">
-            <img class="project-gallery-image" src="/assets/previews/ai-data-analyst.svg" alt="AI Data Analyst Agent synthetic workspace with sales_sample_2026.csv, quality score, column profiling, trend chart, mean, median and correlation" width="1600" height="900" loading="lazy" decoding="async">
+            <img class="project-gallery-image project-illustration" src="/assets/illustrations/data-analyst.svg" alt="Editorial diagram of data profiling, reproducible Python calculations and AI-assisted explanation." width="1600" height="900" loading="lazy" decoding="async">
             </span>
-            <span class="project-gallery-zoom-hint">Click to enlarge · 16:9 preview</span>
+            <span class="project-gallery-zoom-hint">Open illustration · 16:9</span>
           </button>
           <figcaption class="project-gallery-caption">
             <p class="project-gallery-kicker">AI-assisted analytics</p>
@@ -170,7 +171,7 @@
 
       <p class="project-gallery-note">
         <span class="project-gallery-note-mark" aria-hidden="true">i</span>
-        <span><strong>Sample-data notice:</strong> every amount, date, asset identifier, camera count, chart point and dataset value in these previews is fictional. These are UI concepts for portfolio demonstration only; no personal, client, financial-account or production data is displayed.</span>
+        <span><strong>Sample-data notice:</strong> these diagrams are conceptual representations of system architecture and data flow. They do not show live application, financial-account or production data.</span>
       </p>
     </div>
   </section>
@@ -194,7 +195,7 @@
     <div class="projects-grid" data-group="featured">
       <div class="project-card" data-tilt data-category="fullstack ai">
         <div class="project-img-wrap">
-          <img class="project-preview" src="/assets/project-bgliin-ai.svg" alt="System flow from IP cameras through OpenCV capture, YOLOv8 inference and Django to an Angular dashboard" width="1200" height="630" loading="lazy" decoding="async">
+          <img class="project-preview project-illustration" src="/assets/illustrations/industrial-vision.svg" alt="Editorial technical illustration of multi-camera production monitoring, object detection and event-based product counting." width="1600" height="900" loading="lazy" decoding="async">
         </div>
         <div class="project-body">
           <div class="project-title">BGLIIN.AI — Production Monitoring System</div>
@@ -216,7 +217,7 @@
       </div>
       <div class="project-card" data-tilt data-category="fullstack data">
         <div class="project-img-wrap">
-          <img class="project-preview" src="/assets/project-wealth-monitoring.svg" alt="Portfolio workflow connecting transaction data and market prices to validation, a Django API and Angular reports" width="1200" height="630" loading="lazy" decoding="async">
+          <img class="project-preview project-illustration" src="/assets/illustrations/wealth-monitoring.svg" alt="Editorial diagram of investments, transaction validation, NAV calculations and portfolio analytics." width="1600" height="900" loading="lazy" decoding="async">
         </div>
         <div class="project-body">
           <div class="project-title">Personal Wealth Monitoring System</div>
@@ -233,7 +234,7 @@
       </div>
       <div class="project-card" data-tilt data-category="ai data">
         <div class="project-img-wrap">
-          <img class="project-preview" src="/assets/project-ai-data-analyst.svg" alt="Data analysis workflow from dataset profiling and Python calculations through optional AI explanation to Streamlit review" width="1200" height="630" loading="lazy" decoding="async">
+          <img class="project-preview project-illustration" src="/assets/illustrations/data-analyst.svg" alt="Editorial diagram of data profiling, reproducible Python calculations and AI-assisted explanation." width="1600" height="900" loading="lazy" decoding="async">
         </div>
         <div class="project-body">
           <div class="project-title">AI Data Analyst Agent</div>
