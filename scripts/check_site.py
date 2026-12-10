@@ -99,6 +99,14 @@ class Page(HTMLParser):
         if not isinstance(doc, (dict, list)) or (isinstance(doc, dict) and "@context" not in doc):
             self.problems.append("JSON-LD block is missing @context")
 
+def read_file(path: Path) -> str:
+    """Text of a repository file; stops the check with a clear message if it cannot be read."""
+    try:
+        return path.read_text(encoding="utf-8")
+    except OSError as exc:
+        sys.exit(f"check_site: cannot read {path.relative_to(ROOT)}: {exc}")
+
+
 def html_files():
     """Return site pages, excluding service-owned verification token documents."""
     pages = []
@@ -163,8 +171,8 @@ def visible_text(fragment: str) -> str:
     return " ".join(html.unescape(re.sub(r"<[^>]+>", "", fragment)).split())
 
 
-def ld_nodes(source: str) -> dict:
-    """JSON-LD nodes of a page, keyed by @type (first node of each type wins)."""
+def ld_nodes_all(source: str) -> list:
+    """Every top-level JSON-LD node of a page, in order."""
     graph = []
     for raw in re.findall(r'<script type="application/ld\+json">(.*?)</script>', source, re.S):
         try:
@@ -172,12 +180,22 @@ def ld_nodes(source: str) -> dict:
         except ValueError:
             continue  # reported by the general JSON-LD check
         graph += doc.get("@graph", [doc]) if isinstance(doc, dict) else doc
+    return [node for node in graph if isinstance(node, dict)]
+
+
+def ld_nodes(source: str) -> dict:
+    """JSON-LD nodes of a page, keyed by @type (first node of each type wins)."""
+    graph = ld_nodes_all(source)
     nodes = {}
     for node in graph:
         types = node.get("@type") if isinstance(node, dict) else None
         for name in types if isinstance(types, list) else [types]:
             nodes.setdefault(name, node)
     return nodes
+
+
+# A question heading (h2/h3, never spanning into another heading) followed directly by its answer-lead paragraph.
+ANSWER_LEAD = r'<h([23])\b[^>]*>((?:(?!</?h[1-6]\b).)*?)</h\1>\s*<p class="[^"]*\banswer-lead\b[^"]*">(.*?)</p>'
 
 
 def check_faq(rel: str, source: str, nodes: dict) -> list:
@@ -194,7 +212,7 @@ def check_faq(rel: str, source: str, nodes: dict) -> list:
         problems.append(f"{rel}: FAQPage structured data does not match the visible FAQ questions and answers")
     for question, answer in visible_faq:
         words = len(answer.split())
-        if not 35 <= words <= 70:
+        if not 40 <= words <= 60:
             problems.append(f"{rel}: FAQ answer to '{question}' has {words} words; keep answers about 40-60 words for answer engines")
     return problems
 
@@ -233,18 +251,9 @@ def check_answer_page(rel: str, source: str) -> list:
 
 
 def check_home_answers(source: str) -> list:
-    """The homepage's how-to steps, which structured data repeats, and one "last updated" signal.
-    The FAQ, headings and speakable sections are covered by check_answer_page."""
+    """The homepage's one "last updated" signal. The FAQ, headings and speakable sections are
+    covered by check_answer_page. (HowTo markup was removed: Google retired HowTo rich results.)"""
     problems = check_answer_page("index.html", source)
-    nodes = ld_nodes(source)
-
-    # HowTo steps must match the visible ordered list.
-    visible_steps = [(visible_text(name), visible_text(text)) for name, text in re.findall(
-        r'<li id="step-[^"]+">\s*<h3 id="[^"]+">(.*?)</h3>\s*<p>(.*?)</p>\s*</li>', source, re.S)]
-    howto = nodes.get("HowTo")
-    schema_steps = [(step.get("name", ""), step.get("text", "")) for step in (howto or {}).get("step", [])]
-    if not visible_steps or schema_steps != visible_steps:
-        problems.append("index.html: HowTo structured data does not match the visible 'How to start a project' steps")
 
     # One "last updated" date: the visible <time>, WebPage.dateModified and the sitemap's homepage lastmod.
     if not re.search(r'class="home-footer-updated">Last updated <time datetime="[\d-]+">', source):
@@ -262,12 +271,13 @@ def main() -> int:
     # Keep the homepage a compact navigation hub and ensure the Netlify contact form has one canonical location.
     homepage = ROOT / "index.html"
     if homepage.is_file():
-        home_source = homepage.read_text(encoding="utf-8")
+        home_source = read_file(homepage)
         home_sections = re.findall(r'<section\b[^>]*\bid="([^"]+)"', home_source)
         expected_home_sections = {"hero", "about", "home-pathways", "featured-work", "how-to-start", "home-writing", "faq", "home-contact"}
         if set(home_sections) != expected_home_sections:
             errors.append(f"index.html: expected compact homepage sections {sorted(expected_home_sections)}, found {sorted(set(home_sections))}")
-        if not re.search(r'<h1\b[^>]*>\s*Aviral Goyal\s*</h1>', home_source):
+        # The H1 opens with the name; a role line may follow inside it.
+        if not re.search(r'<h1\b[^>]*>\s*Aviral Goyal\b', home_source):
             errors.append("index.html: primary heading should identify Aviral Goyal")
         if re.search(r'<form\b', home_source, re.I):
             errors.append("index.html: move the long enquiry form to /contact/ to keep the homepage concise")
@@ -275,7 +285,7 @@ def main() -> int:
     contact_page = ROOT / "contact" / "index.html"
     contact_forms = []
     for page_path in pages:
-        page_source = page_path.read_text(encoding="utf-8")
+        page_source = read_file(page_path)
         if re.search(r'<form\b[^>]*\bname=["\']contact["\']', page_source, re.I):
             contact_forms.append(page_path.relative_to(ROOT).as_posix())
     if contact_forms != ["contact/index.html"]:
@@ -294,7 +304,7 @@ def main() -> int:
         if not detail_path.is_file():
             errors.append(f"{rel}: missing detail page")
             continue
-        detail_source = detail_path.read_text(encoding="utf-8")
+        detail_source = read_file(detail_path)
         for marker in (
             'localStorage.getItem("theme") === "dark"',
             'id="modeToggle"',
@@ -307,12 +317,12 @@ def main() -> int:
     # Case studies carry one sticky enquiry bar that repeats the page's closing call to action
     # (same contact topic), plus its stylesheet and progressive-enhancement module.
     enquiry_script = ROOT / "assets" / "js" / "enquiry-context.js"
-    known_topics = set(re.findall(r'^\s*"?([\w-]+)"?: \{ type:', enquiry_script.read_text(encoding="utf-8"), re.M)) if enquiry_script.is_file() else set()
+    known_topics = set(re.findall(r'^\s*"?([\w-]+)"?: \{ type:', read_file(enquiry_script), re.M)) if enquiry_script.is_file() else set()
     for rel in ("projects/bgliin-ai.html", "projects/personal-wealth-monitoring.html", "projects/ai-data-analyst-agent.html"):
         page = ROOT / rel
         if not page.is_file():
             continue
-        source = page.read_text(encoding="utf-8")
+        source = read_file(page)
         bars = re.findall(r'<aside class="enquiry-bar"[^>]*>(.*?)</aside>', source, re.S)
         if len(bars) != 1:
             errors.append(f"{rel}: expected one sticky enquiry bar, found {len(bars)}")
@@ -337,7 +347,7 @@ def main() -> int:
         if not asset.is_file():
             errors.append(f"{rel}: enquiry bar file not found")
             continue
-        asset_source = asset.read_text(encoding="utf-8")
+        asset_source = read_file(asset)
         for required in guards:
             if required not in asset_source:
                 errors.append(f"{rel}: missing fallback/responsive rule {required}")
@@ -346,7 +356,7 @@ def main() -> int:
     if not case_css_path.is_file():
         errors.append("case-study.css not found")
     else:
-        case_css = case_css_path.read_text(encoding="utf-8")
+        case_css = read_file(case_css_path)
         for marker in ("body.dark", "--case-bg:#121714", ".mode-toggle"):
             if marker not in case_css:
                 errors.append(f"case-study.css: missing shared theme rule {marker}")
@@ -354,9 +364,9 @@ def main() -> int:
     # SVG architecture diagrams must fit the responsive card frame instead of being cropped.
     home_css_path = ROOT / "home-index.css"
     projects_css_path = ROOT / "editorial.css"
-    if not home_css_path.is_file() or "object-fit: contain;" not in home_css_path.read_text(encoding="utf-8") or "position: absolute;" not in home_css_path.read_text(encoding="utf-8"):
+    if not home_css_path.is_file() or "object-fit: contain;" not in read_file(home_css_path) or "position: absolute;" not in read_file(home_css_path):
         errors.append("home-index.css: featured project diagrams must use a positioned contain-fit image")
-    if not projects_css_path.is_file() or "object-fit:contain;" not in projects_css_path.read_text(encoding="utf-8") or "position:absolute;" not in projects_css_path.read_text(encoding="utf-8"):
+    if not projects_css_path.is_file() or "object-fit:contain;" not in read_file(projects_css_path) or "position:absolute;" not in read_file(projects_css_path):
         errors.append("editorial.css: catalogue project diagrams must use a positioned contain-fit image")
 
     # Synthetic project gallery must use the three local, self-contained preview assets.
@@ -364,7 +374,7 @@ def main() -> int:
     if not project_page.is_file():
         errors.append("projects/index.html not found")
     else:
-        project_source = project_page.read_text(encoding="utf-8")
+        project_source = read_file(project_page)
         for marker in (
             'id="project-ui-previews"',
             'id="project-preview-dialog"',
@@ -386,7 +396,7 @@ def main() -> int:
     # Layout regressions reported from the PR preview: image ratios, catalogue contrast and recruiter portrait sizing.
     gallery_css_path = ROOT / "project-gallery.css"
     if gallery_css_path.is_file():
-        gallery_css = gallery_css_path.read_text(encoding="utf-8")
+        gallery_css = read_file(gallery_css_path)
         for marker in (
             ".project-gallery-media {",
             "aspect-ratio: 16 / 9;",
@@ -404,19 +414,19 @@ def main() -> int:
     else:
         errors.append("project-gallery.css: gallery stylesheet not found")
 
-    project_source = (ROOT / "projects" / "index.html").read_text(encoding="utf-8") if (ROOT / "projects" / "index.html").is_file() else ""
+    project_source = read_file(ROOT / "projects" / "index.html") if (ROOT / "projects" / "index.html").is_file() else ""
     if 'href="/project-gallery.css?v=20261119-4"' not in project_source:
         errors.append("projects/index.html: gallery stylesheet cache-busting version is missing")
     if project_source.count('class="project-gallery-media"') != 3:
         errors.append("projects/index.html: all three gallery screenshots must use the fixed-ratio media wrapper")
 
-    resume_source = (ROOT / "resume" / "index.html").read_text(encoding="utf-8") if (ROOT / "resume" / "index.html").is_file() else ""
+    resume_source = read_file(ROOT / "resume" / "index.html") if (ROOT / "resume" / "index.html").is_file() else ""
     if not re.search(r'href="/audience-pages\.css\?v=\d{8}[^"]*"', resume_source):
         errors.append("resume/index.html: portrait stylesheet cache-busting version is missing")
 
     portrait_css_path = ROOT / "audience-pages.css"
     if portrait_css_path.is_file():
-        portrait_css = portrait_css_path.read_text(encoding="utf-8")
+        portrait_css = read_file(portrait_css_path)
         for marker in (
             ".audience-profile img",
             "grid-template-columns: minmax(0, 1fr);",
@@ -437,7 +447,7 @@ def main() -> int:
         if not utility.is_file():
             errors.append(f"{rel}: utility page not found")
             continue
-        utility_source = utility.read_text(encoding="utf-8")
+        utility_source = read_file(utility)
         for marker in (
             'localStorage.getItem("theme") === "dark"',
             'id="modeToggle"',
@@ -452,7 +462,7 @@ def main() -> int:
             errors.append(f"{path}: gallery stylesheet not found")
 
     for p, parser in pages.items():
-        source = p.read_text(encoding="utf-8")
+        source = read_file(p)
         parser.feed(source)
         parser.close()
         rel = p.relative_to(ROOT).as_posix()
@@ -541,7 +551,7 @@ def main() -> int:
     if not robots.is_file():
         errors.append("robots.txt not found")
     else:
-        directives = {line.strip() for line in robots.read_text(encoding="utf-8").splitlines()}
+        directives = {line.strip() for line in read_file(robots).splitlines()}
         expected_sitemap = f"Sitemap: {SITE}/sitemap.xml"
         if expected_sitemap not in directives:
             errors.append(f"robots.txt: missing {expected_sitemap}")
@@ -551,14 +561,14 @@ def main() -> int:
     llms = ROOT / "llms.txt"
     if not llms.is_file():
         errors.append("llms.txt not found")
-    elif "https://aviral-goyal.netlify.app/services/3d-scroll-websites/" not in llms.read_text(encoding="utf-8"):
+    elif "https://aviral-goyal.netlify.app/services/3d-scroll-websites/" not in read_file(llms):
         errors.append("llms.txt: missing canonical 3D service URL")
 
     idx = ROOT / "index.html"
     favicon = ROOT / "favicon.svg"
     if not favicon.is_file():
         errors.append("favicon.svg not found")
-    elif idx.is_file() and 'rel="icon" type="image/svg+xml" href="/favicon.svg"' not in idx.read_text(encoding="utf-8"):
+    elif idx.is_file() and 'rel="icon" type="image/svg+xml" href="/favicon.svg"' not in read_file(idx):
         errors.append('index.html: missing SVG favicon link')
 
     # Legacy .html URLs should permanently redirect to their clean canonical paths.
@@ -571,7 +581,11 @@ def main() -> int:
         ("/articles/index.html", "/articles/", "301"),
         ("/contact/index.html", "/contact/", "301"),
         ("/privacy/index.html", "/privacy/", "301"),
+        ("/sitemap/index.html", "/sitemap/", "301"),
+        ("/ai-info/index.html", "/ai-info/", "301"),
         ("/projects/bgliin-ai.html", "/projects/bgliin-ai", "301"),
+        ("/projects/visioncount-multi-model.html", "/projects/visioncount-multi-model", "301"),
+        ("/projects/tcs-power-bi-stock-analysis.html", "/projects/tcs-power-bi-stock-analysis", "301"),
         ("/projects/personal-wealth-monitoring.html", "/projects/personal-wealth-monitoring", "301"),
         ("/projects/ai-data-analyst-agent.html", "/projects/ai-data-analyst-agent", "301"),
         ("/articles/multi-camera-monitoring.html", "/articles/multi-camera-monitoring", "301"),
@@ -581,7 +595,7 @@ def main() -> int:
         errors.append("_redirects not found")
     else:
         actual_redirects = set()
-        for line in redirects_file.read_text(encoding="utf-8").splitlines():
+        for line in read_file(redirects_file).splitlines():
             parts = line.split()
             if len(parts) >= 3 and parts[0] and not parts[0].startswith("#"):
                 actual_redirects.add((parts[0], parts[1], parts[2]))
@@ -592,15 +606,15 @@ def main() -> int:
     for rel in ("resume/index.html", "projects/index.html", "services/index.html", "articles/index.html", "contact/index.html"):
         page = ROOT / rel
         if page.is_file():
-            errors += check_answer_page(rel, page.read_text(encoding="utf-8"))
+            errors += check_answer_page(rel, read_file(page))
         else:
             errors.append(f"{rel}: page not found")
 
     # One "last updated" signal per page: the visible <time>, the structured data's dateModified and
     # the sitemap's lastmod must agree, so answer engines are never told two different dates.
-    sitemap_dates = dict(re.findall(r"<loc>([^<]+)</loc><lastmod>([\d-]+)</lastmod>", (ROOT / "sitemap.xml").read_text(encoding="utf-8"))) if (ROOT / "sitemap.xml").is_file() else {}
+    sitemap_dates = dict(re.findall(r"<loc>([^<]+)</loc><lastmod>([\d-]+)</lastmod>", read_file(ROOT / "sitemap.xml"))) if (ROOT / "sitemap.xml").is_file() else {}
     for page_path in pages:
-        page_source = page_path.read_text(encoding="utf-8")
+        page_source = read_file(page_path)
         shown = set(re.findall(r'Last updated <time datetime="([\d-]+)">', page_source))
         if not shown:
             continue
@@ -611,21 +625,35 @@ def main() -> int:
         if len(dates) != 1 or not modified or not lastmod:
             errors.append(f"{rel}: visible 'Last updated', dateModified and sitemap lastmod must all be set and equal (found {sorted(dates)})")
 
+    # Answer-first sections: the paragraph under a question heading answers it in 40-60 words, the
+    # length answer engines quote, and the heading before it is phrased as the question.
+    for page_path in pages:
+        page_source = read_file(page_path)
+        rel = page_path.relative_to(ROOT).as_posix()
+        for _, heading, answer in re.findall(ANSWER_LEAD, page_source, re.S):
+            words = len(visible_text(answer).split())
+            if not 40 <= words <= 60:
+                errors.append(f"{rel}: answer under '{visible_text(heading)}' has {words} words; keep it to 40-60")
+            if not visible_text(heading).endswith("?"):
+                errors.append(f"{rel}: heading '{visible_text(heading)}' before an answer-lead should be a question")
+        if page_source.count("answer-lead") != len(re.findall(ANSWER_LEAD, page_source, re.S)) + page_source.count('".answer-lead"'):
+            errors.append(f"{rel}: every answer-lead paragraph must follow its question heading directly")
+
     # Privacy notice: dated, reachable from every site footer and from the form that collects data.
     privacy_page = ROOT / "privacy" / "index.html"
     if not privacy_page.is_file():
         errors.append("privacy/index.html: privacy notice not found")
     else:
-        privacy_source = privacy_page.read_text(encoding="utf-8")
+        privacy_source = read_file(privacy_page)
         modified = re.search(r'"dateModified": "([\d-]+)"', privacy_source)
         if not modified or f'Last updated <time datetime="{modified.group(1)}">' not in privacy_source:
             errors.append("privacy/index.html: the visible 'Last updated' <time> must match WebPage dateModified")
     for rel in ("index.html", "contact/index.html", "projects/index.html", "services/index.html",
                 "services/3d-scroll-websites/index.html", "resume/index.html", "articles/index.html"):
         page = ROOT / rel
-        if page.is_file() and 'href="/privacy/"' not in page.read_text(encoding="utf-8"):
+        if page.is_file() and 'href="/privacy/"' not in read_file(page):
             errors.append(f"{rel}: footer is missing the link to the privacy notice")
-    contact_source = contact_page.read_text(encoding="utf-8") if contact_page.is_file() else ""
+    contact_source = read_file(contact_page) if contact_page.is_file() else ""
     if 'class="form-privacy-note"' in contact_source and not re.search(r'class="form-privacy-note">[^<]*(?:<(?!/p>)[^<]*)*href="/privacy/"', contact_source):
         errors.append("contact/index.html: the form's privacy note should link to the privacy notice")
 
@@ -639,14 +667,14 @@ def main() -> int:
     # local assets referenced from index.html
     idx = ROOT / "index.html"
     if idx.is_file():
-        for ref in re.findall(r'(?:src|srcset|href)="([^"#?]+\.(?:jpg|jpeg|png|webp|pdf|svg))"', idx.read_text(encoding="utf-8")):
+        for ref in re.findall(r'(?:src|srcset|href)="([^"#?]+\.(?:jpg|jpeg|png|webp|pdf|svg))"', read_file(idx)):
             if ref.startswith(("http://", "https://")):
                 continue
             if not (ROOT / ref.lstrip("/")).is_file():
                 errors.append(f"index.html: referenced file missing: {ref}")
 
 
-    homepage_source = (ROOT / "index.html").read_text(encoding="utf-8") if (ROOT / "index.html").is_file() else ""
+    homepage_source = read_file(ROOT / "index.html") if (ROOT / "index.html").is_file() else ""
     for required in ('data-scene-section', 'data-three-scene', 'assets/js/three-d-scene.js', '/assets/3d-experience-poster.svg'):
         if required not in homepage_source:
             errors.append(f"index.html: missing homepage 3D progressive-enhancement marker {required}")
@@ -656,7 +684,7 @@ def main() -> int:
     if not three_d_page.is_file():
         errors.append("3D service page not found")
     else:
-        three_d_source = three_d_page.read_text(encoding="utf-8")
+        three_d_source = read_file(three_d_page)
         for required in (
             'data-three-scene',
             'data-scene-section',
@@ -669,7 +697,7 @@ def main() -> int:
     if not three_d_css.is_file():
         errors.append("3D service stylesheet not found")
     else:
-        style_source = three_d_css.read_text(encoding="utf-8")
+        style_source = read_file(three_d_css)
         for required in ("@media(max-width:620px)", "@media(prefers-reduced-motion:reduce)"):
             if required not in style_source:
                 errors.append(f"3D service stylesheet: missing responsive/accessibility rule {required}")
@@ -680,7 +708,7 @@ def main() -> int:
     if not scene_css.is_file():
         errors.append("assets/css/engineering-scene.css not found")
     else:
-        scene_style = scene_css.read_text(encoding="utf-8")
+        scene_style = read_file(scene_css)
         for required in ("scene-poster", "@media (max-width: 979px)", "@media (prefers-reduced-motion: reduce)", "--scene-ink"):
             if required not in scene_style:
                 errors.append(f"engineering-scene.css: missing fallback/responsive rule {required}")
@@ -703,7 +731,7 @@ def main() -> int:
     if not three_d_script.is_file():
         errors.append("3D scene module not found")
     else:
-        scene_source = three_d_script.read_text(encoding="utf-8")
+        scene_source = read_file(three_d_script)
         for required in (
             "prefers-reduced-motion",
             "IntersectionObserver",
@@ -721,6 +749,8 @@ def main() -> int:
         "projects/bgliin-ai.html": "bgliin",
         "projects/personal-wealth-monitoring.html": "pwms",
         "projects/ai-data-analyst-agent.html": "analyst",
+        "projects/visioncount-multi-model.html": "visioncount",
+        "projects/tcs-power-bi-stock-analysis.html": "tcs",
         "services/index.html": "services",
         "services/3d-scroll-websites/index.html": "web3d",
         "resume/index.html": "skills",
@@ -733,14 +763,14 @@ def main() -> int:
         "thank-you.html": "delivered",
     }
     models_path = ROOT / "assets" / "js" / "scene" / "page-models.js"
-    models_source = models_path.read_text(encoding="utf-8") if models_path.is_file() else ""
+    models_source = read_file(models_path) if models_path.is_file() else ""
     if not models_source:
         errors.append("assets/js/scene/page-models.js: page plate models not found")
     for rel, model in page_plates.items():
         page = ROOT / rel
         if not page.is_file():
             continue
-        source = page.read_text(encoding="utf-8")
+        source = read_file(page)
         scenes = re.findall(r'data-page-scene="([^"]+)"', source)
         if scenes != [model]:
             errors.append(f"{rel}: expected one page plate data-page-scene=\"{model}\", found {scenes}")
@@ -761,19 +791,19 @@ def main() -> int:
             errors.append(f"{rel}: page plate file not found")
     plate_script = ROOT / "assets" / "js" / "page-scene.js"
     if plate_script.is_file():
-        plate_source = plate_script.read_text(encoding="utf-8")
+        plate_source = read_file(plate_script)
         for required in ("prefers-reduced-motion", "IntersectionObserver", "visibilitychange", "saveData", "deviceMemory", "failIfMajorPerformanceCaveat", "cdn.jsdelivr.net/npm/three@0.180.0"):
             if required not in plate_source:
                 errors.append(f"page plate module: missing fallback/performance guard {required}")
     plate_css = ROOT / "assets" / "css" / "page-scene.css"
     if plate_css.is_file():
-        plate_style = plate_css.read_text(encoding="utf-8")
+        plate_style = read_file(plate_css)
         for required in ("--scene-ink", "page-figure-poster", "@media (prefers-reduced-motion: reduce)", "@media (max-width: 560px)", "@media print"):
             if required not in plate_style:
                 errors.append(f"page-scene.css: missing fallback/responsive rule {required}")
 
     netlify_config = ROOT / "netlify.toml"
-    if not netlify_config.is_file() or 'publish = "."' not in netlify_config.read_text(encoding="utf-8"):
+    if not netlify_config.is_file() or 'publish = "."' not in read_file(netlify_config):
         errors.append('netlify.toml: static site must publish the repository root')
 
     lighthouse_config = ROOT / "lighthouserc.json"
@@ -781,9 +811,32 @@ def main() -> int:
         errors.append("lighthouserc.json not found")
     else:
         try:
-            json.loads(lighthouse_config.read_text(encoding="utf-8"))
+            json.loads(read_file(lighthouse_config))
         except ValueError as exc:
             errors.append(f"lighthouserc.json: invalid JSON: {exc}")
+
+    # entitymap.json is the one place the person's profiles and name variants are written down:
+    # every Person node that lists them must agree with it, and every page it maps must exist.
+    try:
+        entity_map = json.loads((ROOT / "entitymap.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        errors.append(f"entitymap.json: cannot read: {exc}")
+        entity_map = None
+    if entity_map:
+        person = entity_map["person"]
+        for p in pages:
+            for node in ld_nodes_all(read_file(p)):
+                if node.get("@type") != "Person" or node.get("@id") != person["@id"] or "sameAs" not in node:
+                    continue
+                rel = p.relative_to(ROOT).as_posix()
+                if node["sameAs"] != person["sameAs"]:
+                    errors.append(f"{rel}: Person sameAs differs from entitymap.json")
+                if node.get("alternateName") != person["alternateName"]:
+                    errors.append(f"{rel}: Person alternateName differs from entitymap.json")
+        mapped = {u.split("#")[0] for t in entity_map["topics"] for u in [t["hub"], *t["pages"]]}
+        mapped |= {project["url"] for project in entity_map["projects"]}
+        for url in sorted(mapped - (listed if sm.is_file() else set())):
+            errors.append(f"entitymap.json: {url} is not an indexable page in sitemap.xml")
 
     if errors:
         print(f"{len(errors)} problem(s) found:")

@@ -12,16 +12,18 @@
 <!-- End Google tag -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f5f3ee">
-<title>Multi-Camera Monitoring Architecture | Aviral Goyal</title>
-<meta name="description" content="How to separate RTSP capture, computer-vision inference and browser streaming, with notes on reliability, network limits and the metrics worth measuring.">
+<title>How to Design a Multi-Camera YOLOv8 Monitoring Pipeline</title>
+<meta name="description" content="Field notes on splitting RTSP capture, YOLOv8 inference and MJPEG streaming, plus frame queues, line-crossing counts and the metrics worth logging first.">
 <meta name="robots" content="index,follow">
 <meta name="author" content="Aviral Goyal">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://aviral-goyal.netlify.app/articles/multi-camera-monitoring">
-<meta property="og:type" content="article"><meta property="og:title" content="Designing a Multi-Camera Monitoring Pipeline"><meta property="og:description" content="Separate capture, video delivery and model inference to reason clearly about reliability and capacity."><meta property="og:url" content="https://aviral-goyal.netlify.app/articles/multi-camera-monitoring">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-10-13">
+<meta property="article:modified_time" content="2026-12-10"><meta property="og:title" content="How to Design a Multi-Camera YOLOv8 Monitoring Pipeline | Aviral Goyal"><meta property="og:description" content="Field notes on splitting RTSP capture, YOLOv8 inference and MJPEG streaming, plus frame queues, line-crossing counts and the metrics worth logging first."><meta property="og:url" content="https://aviral-goyal.netlify.app/articles/multi-camera-monitoring">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Multi-Camera Monitoring Architecture | Aviral Goyal">
-<meta name="twitter:description" content="Engineering notes on separating RTSP capture, computer-vision inference and browser streaming; includes reliability, network constraints and performance metrics to measure.">
+<meta name="twitter:title" content="How to Design a Multi-Camera YOLOv8 Monitoring Pipeline | Aviral Goyal">
+<meta name="twitter:description" content="Field notes on splitting RTSP capture, YOLOv8 inference and MJPEG streaming, plus frame queues, line-crossing counts and the metrics worth logging first.">
 <meta property="og:site_name" content="Aviral Goyal">
 <meta property="og:image" content="https://aviral-goyal.netlify.app/assets/social/multicam.jpg">
 <meta property="og:image:alt" content="Multi-camera monitoring pipeline article card with a drawing of its four workloads">
@@ -169,7 +171,60 @@ h3 {
 </style>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"TechArticle","headline":"Designing a multi-camera monitoring pipeline","name":"Designing a multi-camera monitoring pipeline","description":"Engineering notes on separating RTSP capture, computer-vision inference and browser streaming; includes reliability, network constraints and performance metrics to measure.","url":"https://aviral-goyal.netlify.app/articles/multi-camera-monitoring","mainEntityOfPage":"https://aviral-goyal.netlify.app/articles/multi-camera-monitoring","image":"https://aviral-goyal.netlify.app/assets/social/multicam.jpg","author":{"@type":"Person","@id":"https://aviral-goyal.netlify.app/#person","name":"Aviral Goyal","url":"https://aviral-goyal.netlify.app/"},"publisher":{"@id":"https://aviral-goyal.netlify.app/#person"},"inLanguage":"en"}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://aviral-goyal.netlify.app/articles/multi-camera-monitoring#article",
+   "headline": "How to design a multi-camera YOLOv8 monitoring pipeline",
+   "description": "Field notes on splitting RTSP capture, YOLOv8 inference and MJPEG streaming, plus frame queues, line-crossing counts and the metrics worth logging first.",
+   "url": "https://aviral-goyal.netlify.app/articles/multi-camera-monitoring",
+   "mainEntityOfPage": "https://aviral-goyal.netlify.app/articles/multi-camera-monitoring",
+   "image": "https://aviral-goyal.netlify.app/assets/social/multicam.jpg",
+   "inLanguage": "en-IN",
+   "datePublished": "2026-10-13",
+   "dateModified": "2026-12-10",
+   "author": {
+    "@type": "Person",
+    "@id": "https://aviral-goyal.netlify.app/#person",
+    "name": "Aviral Goyal",
+    "url": "https://aviral-goyal.netlify.app/"
+   },
+   "publisher": {
+    "@id": "https://aviral-goyal.netlify.app/#person"
+   },
+   "isPartOf": {
+    "@id": "https://aviral-goyal.netlify.app/#website"
+   },
+   "articleSection": "Engineering notes"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://aviral-goyal.netlify.app/articles/multi-camera-monitoring#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://aviral-goyal.netlify.app/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Articles",
+     "item": "https://aviral-goyal.netlify.app/articles/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Multi-camera YOLOv8 pipeline",
+     "item": "https://aviral-goyal.netlify.app/articles/multi-camera-monitoring"
+    }
+   ]
+  }
+ ]
+}
 </script>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -189,10 +244,11 @@ try {
 <a class="skip-link" href="#main-content">Skip to content</a>
 <button class="mode-toggle" id="modeToggle" type="button" title="Toggle theme" aria-label="Switch to dark theme" aria-pressed="false">DARK</button>
 <main id="main-content">
-<a class="back" href="/">← Portfolio</a>
+<div class="crumbs" role="navigation" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/articles/">Articles</a></li><li><span aria-current="page">Multi-camera YOLOv8 pipeline</span></li></ol></div>
 <div class="eyebrow">Computer vision / Engineering notes</div>
-<h1>Designing a multi-camera monitoring pipeline</h1>
-<p class="lead">When an application must show multiple live camera feeds and run computer-vision inference, treating everything as one loop makes debugging and capacity planning harder. Separate responsibilities first, then measure the system under its actual network conditions.</p>
+<h1 id="multi-camera-yolov8-pipeline">How to design a multi-camera YOLOv8 monitoring pipeline</h1>
+<p class="lead">Showing several live camera feeds and running detection on them in one loop makes debugging and capacity planning hard. These notes come from building two counting systems, BGLIIN.AI and VisionCount: separate the workloads first, decide what a count means, then measure under real network conditions.</p>
+<p class="byline">By <a href="/#about">Aviral Goyal</a> · Published <time datetime="2026-10-13">13 October 2026</time> · Last updated <time datetime="2026-12-10">10 December 2026</time></p>
 <figure class="page-figure page-figure--wide" data-page-scene="multicam" data-scene-mode="static">
   <figcaption class="page-figure-caption">
     <span class="page-figure-title">Plate 10 — Three workloads, kept apart</span>
@@ -211,18 +267,61 @@ try {
   </ul>
   <a class="page-figure-cta" href="/services/3d-scroll-websites/" data-plate-cta>Designed and built for this site <span>Get a 3D experience for your product →</span></a>
 </figure>
+<aside class="takeaway key-findings" aria-label="Key findings">
+<p><strong>Key findings from building it</strong></p>
+<ul>
+<li>Keep capture, inference and streaming in separate threads or processes, so a slow viewer, a reconnecting camera or a busy GPU cannot stall the other two.</li>
+<li>Decide what a count means before building charts: a line-crossing count measures throughput, while per-frame detections measure how busy a scene is.</li>
+<li>A bounded drop-oldest queue turns a slow model into dropped frames you can count, instead of a delay that keeps growing.</li>
+</ul>
+</aside>
 <div class="callout"><strong>Example flow</strong><div class="flow" aria-label="Camera to browser and inference pipeline"><span>RTSP camera<br><small>Video source</small></span><span>Frame capture<br><small>Reconnect / latest frame</small></span><span>Inference worker<br><small>Model workload</small></span><span>API + dashboard<br><small>Results / stream</small></span></div></div>
-<h2>Separate three workloads</h2>
+
+<h2 id="separate-workloads">Why separate capture, inference and streaming?</h2>
+<p class="answer-lead">Because each has a different budget and a different way to fail. Capture must recover from dropped streams, inference is limited by GPU memory and model size, and streaming depends on browsers and bandwidth. Running them in separate threads or processes lets a slow viewer, a reconnecting camera or a busy GPU fail without stalling the other two.</p>
 <p><strong>Capture</strong> keeps a usable frame available and recovers from camera or network interruptions. It should expose stale-frame and reconnect conditions instead of hiding them.</p>
-<p><strong>Inference</strong> has a different budget. Model size, image resolution, batching and accelerator availability influence throughput and latency. The displayed frame rate is not the same as the rate at which unique frames are analysed.</p>
-<p><strong>Browser streaming</strong> delivers a view of the feed; it should not become the only place frames are acquired or force model processing to run at a viewer's pace.</p>
-<h2>Plan for network and browser constraints</h2>
-<p>RTSP quality depends on camera configuration, network path, packet loss and reconnect behavior. Remote access paths such as VPN relays can affect latency. Browsers also impose connection and resource limits, so test the target browser, protocol and number of simultaneous feeds rather than assuming a single-feed demo scales unchanged.</p>
-<h2>Measure what matters</h2>
-<ul><li>Capture uptime, reconnect count and time since the last good frame.</li><li>Inference throughput, queue depth and end-to-end detection latency.</li><li>Stream startup time, browser rendering stability and bandwidth.</li><li>CPU/GPU utilization and memory at the intended camera count.</li></ul>
+<p><strong>Inference</strong> has a different budget. Model size, image resolution, batching and accelerator availability decide throughput and latency. The displayed frame rate is not the rate at which unique frames are analysed.</p>
+<p><strong>Streaming</strong> delivers a view of the feed. It should not be the only place frames are acquired, and it should never make the model run at a viewer’s pace.</p>
+
+<h2 id="frame-queues">How should frames move between threads?</h2>
+<p class="answer-lead">Keep two things per camera: the latest frame behind a lock, for the live view, and a short bounded queue for the model. When the queue is full, drop the oldest frame. Detection then always works on recent video, memory stays flat, and a slow model shows up as dropped frames you can count rather than growing delay.</p>
+<p>In <a href="/projects/bgliin-ai">BGLIIN.AI</a> each queue holds five frames and a separate inference process batches up to eight frames across cameras for a single model on the GPU. <a href="/projects/visioncount-multi-model">VisionCount</a> keeps capture and inference in the same thread per camera with a two-frame buffer: simpler to read, but a slow model now slows that camera’s capture too.</p>
+
+<h2 id="count-objects">How do you count objects, not detections?</h2>
+<p class="answer-lead">A detection count says how many objects are in one frame; a production count says how many objects passed. For throughput, draw a counting line, follow objects across frames and count a crossing once, with a short cooldown. Summing per-frame detections measures presence over time instead, which suits occupancy trends but overcounts anything that stays in view.</p>
+<p>BGLIIN.AI counts line crossings with a direction, a movement threshold and a cooldown. VisionCount logs the number of detections in the current frame once a minute, which describes how busy a scene is rather than how many unique items moved through it. Choose deliberately and label the chart with what the number means.</p>
+
+<h3 id="side-by-side">BGLIIN.AI and VisionCount side by side</h3>
+<div class="compare-table-wrap">
+<table class="compare-table">
+<caption>Two counting systems with opposite trade-offs, from each project’s configuration and code.</caption>
+<thead><tr><th scope="col">Choice</th><th scope="col"><a href="/projects/bgliin-ai">BGLIIN.AI</a></th><th scope="col"><a href="/projects/visioncount-multi-model">VisionCount</a></th></tr></thead>
+<tbody>
+<tr><th scope="row">Models</th><td>One custom YOLOv8 model shared by ten cameras</td><td>A separate YOLOv8 model for each of up to ten cameras</td></tr>
+<tr><th scope="row">Where inference runs</th><td>A separate process, batching up to eight frames on the GPU</td><td>Inside each camera’s capture thread</td></tr>
+<tr><th scope="row">Buffer per camera</th><td>Five frames, oldest dropped</td><td>Two frames, oldest dropped</td></tr>
+<tr><th scope="row">Frame size</th><td>512×288</td><td>640×360</td></tr>
+<tr><th scope="row">What a count means</th><td>Parts that crossed a line, once each</td><td>Objects in frame, sampled once a minute</td></tr>
+<tr><th scope="row">Where counts go</th><td>Hourly rows compared with targets, shown in Django and Angular</td><td>A CSV row per camera per minute, charted in Streamlit</td></tr>
+<tr><th scope="row">Fits best</th><td>Identical stations and one GPU</td><td>Cameras that see different scenes</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="network-limits">Which network and browser limits matter?</h2>
+<p>RTSP quality depends on camera settings, the network path, packet loss and reconnect behaviour. Remote access through VPN relays adds latency. Reading RTSP over TCP with open and read timeouts turns a frozen stream into a reconnect you can log. Browsers also limit simultaneous connections, so test the target browser, protocol and number of feeds instead of assuming a single-feed demo scales.</p>
+
+<h2 id="metrics">Which metrics should you log first?</h2>
+<ul><li>Capture uptime, reconnect count and time since the last good frame.</li><li>Inference throughput, queue depth, dropped frames and end-to-end detection latency.</li><li>Stream start-up time, browser rendering stability and bandwidth.</li><li>CPU and GPU utilisation and memory at the intended camera count.</li></ul>
 <div class="callout"><strong>Reporting rule:</strong> publish FPS, detection accuracy or capacity numbers only after recording camera count, frame size, model version, hardware, network conditions and the measurement method.</div>
-<h2>Related project</h2><p>See the <a href="/projects/bgliin-ai">BGLIIN.AI case study</a> for the system components and implementation considerations.</p>
-<footer><a href="/projects/">Back to projects</a> · <a href="/contact/?topic=multicam">Discuss a similar system</a></footer>
+
+<h2 id="related">Related projects</h2>
+<ul>
+<li><a href="/projects/bgliin-ai">BGLIIN.AI: ten-camera production counting with one batched YOLOv8 model</a></li>
+<li><a href="/projects/visioncount-multi-model">VisionCount: a separate YOLOv8 model for each RTSP camera</a></li>
+<li><a href="/services/#ai-computer-vision">Computer vision services and typical budgets</a></li>
+</ul>
+<footer><a href="/articles/">All articles</a> · <a href="/contact/?topic=multicam">Discuss a similar system</a> · <a href="/resume/">Recruiter profile</a> · <a href="/privacy/">Privacy</a> · <a href="/sitemap/">Site map</a></footer>
 </main>
 <a class="to-top" href="#main-content" aria-label="Back to top"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></a>
 <script>

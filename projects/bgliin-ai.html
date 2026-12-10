@@ -12,15 +12,17 @@
 <!-- End Google tag -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f5f3ee">
-<title>BGLIIN.AI | Industrial Computer Vision &amp; Production Monitoring</title>
-<meta name="description" content="Explore BGLIIN.AI, an industrial production-monitoring case study using RTSP camera capture, YOLOv8, OpenCV, Django APIs and an Angular dashboard.">
+<title>BGLIIN.AI: YOLOv8 Production Counting on a Factory Line</title>
+<meta name="description" content="How BGLIIN.AI counts products on a factory line: RTSP capture, batched YOLOv8 inference, line-crossing counts, shift-aware hourly logs, Django and Angular.">
 <meta name="robots" content="index,follow">
 <meta name="author" content="Aviral Goyal">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://aviral-goyal.netlify.app/projects/bgliin-ai">
 <meta property="og:type" content="article">
-<meta property="og:title" content="BGLIIN.AI | Industrial Computer Vision Case Study">
-<meta property="og:description" content="Camera ingestion, YOLOv8 inference, Django services and a monitoring dashboard in an industrial vision workflow.">
+<meta property="article:published_time" content="2026-10-13">
+<meta property="article:modified_time" content="2026-12-10">
+<meta property="og:title" content="BGLIIN.AI | Multi-Camera YOLOv8 Production Counting">
+<meta property="og:description" content="How BGLIIN.AI counts products on a factory line: RTSP capture, batched YOLOv8 inference, line-crossing counts, shift-aware hourly logs, Django and Angular.">
 <meta property="og:url" content="https://aviral-goyal.netlify.app/projects/bgliin-ai">
 <meta property="og:site_name" content="Aviral Goyal">
 <meta property="og:image" content="https://aviral-goyal.netlify.app/assets/social/bgliin.jpg">
@@ -28,8 +30,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="BGLIIN.AI | Industrial Computer Vision &amp; Production Monitoring">
-<meta name="twitter:description" content="Explore BGLIIN.AI, an industrial production-monitoring case study using RTSP camera capture, YOLOv8, OpenCV, Django APIs and an Angular dashboard.">
+<meta name="twitter:title" content="BGLIIN.AI | Multi-Camera YOLOv8 Production Counting">
+<meta name="twitter:description" content="How BGLIIN.AI counts products on a factory line: RTSP capture, batched YOLOv8 inference, line-crossing counts, shift-aware hourly logs, Django and Angular.">
 <meta name="twitter:image" content="https://aviral-goyal.netlify.app/assets/social/bgliin.jpg">
 <style>:root {
   color-scheme:dark;
@@ -346,7 +348,73 @@ pre {
   <link rel="stylesheet" href="/portfolio-refresh.css">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","headline":"BGLIIN.AI","name":"BGLIIN.AI","description":"Explore BGLIIN.AI, an industrial production-monitoring case study using RTSP camera capture, YOLOv8, OpenCV, Django APIs and an Angular dashboard.","url":"https://aviral-goyal.netlify.app/projects/bgliin-ai","mainEntityOfPage":"https://aviral-goyal.netlify.app/projects/bgliin-ai","inLanguage":"en","author":{"@type":"Person","name":"Aviral Goyal","url":"https://aviral-goyal.netlify.app/"},"publisher":{"@type":"Person","name":"Aviral Goyal","url":"https://aviral-goyal.netlify.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://aviral-goyal.netlify.app/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://aviral-goyal.netlify.app/projects/"},{"@type":"ListItem","position":3,"name":"BGLIIN.AI","item":"https://aviral-goyal.netlify.app/projects/bgliin-ai"}]}]}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://aviral-goyal.netlify.app/projects/bgliin-ai#article",
+   "headline": "BGLIIN.AI: multi-camera production counting with YOLOv8",
+   "description": "How BGLIIN.AI counts products on a factory line: RTSP capture, batched YOLOv8 inference, line-crossing counts, shift-aware hourly logs, Django and Angular.",
+   "url": "https://aviral-goyal.netlify.app/projects/bgliin-ai",
+   "mainEntityOfPage": "https://aviral-goyal.netlify.app/projects/bgliin-ai",
+   "image": "https://aviral-goyal.netlify.app/assets/social/bgliin.jpg",
+   "inLanguage": "en-IN",
+   "datePublished": "2026-10-13",
+   "dateModified": "2026-12-10",
+   "author": {
+    "@type": "Person",
+    "@id": "https://aviral-goyal.netlify.app/#person",
+    "name": "Aviral Goyal",
+    "url": "https://aviral-goyal.netlify.app/"
+   },
+   "publisher": {
+    "@id": "https://aviral-goyal.netlify.app/#person"
+   },
+   "isPartOf": {
+    "@id": "https://aviral-goyal.netlify.app/#website"
+   },
+   "articleSection": "Case study",
+   "about": {
+    "@type": "SoftwareSourceCode",
+    "name": "BGLIIN.AI",
+    "codeRepository": "https://github.com/avviiiral/bgliin.ai",
+    "programmingLanguage": [
+     "Python",
+     "TypeScript"
+    ],
+    "runtimePlatform": "Django, Angular, PyTorch (CUDA), Ultralytics YOLOv8, OpenCV",
+    "author": {
+     "@id": "https://aviral-goyal.netlify.app/#person"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://aviral-goyal.netlify.app/projects/bgliin-ai#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://aviral-goyal.netlify.app/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Projects",
+     "item": "https://aviral-goyal.netlify.app/projects/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "BGLIIN.AI",
+     "item": "https://aviral-goyal.netlify.app/projects/bgliin-ai"
+    }
+   ]
+  }
+ ]
+}
 </script>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -368,11 +436,12 @@ try {
 <a class="skip-link" href="#main-content">Skip to content</a>
 <button class="mode-toggle" id="modeToggle" type="button" title="Toggle theme" aria-label="Switch to dark theme" aria-pressed="false">DARK</button>
 <main id="main-content">
-<a class="back" href="/">← Back to portfolio</a>
+<div class="crumbs" role="navigation" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/projects/">Projects</a></li><li><span aria-current="page">BGLIIN.AI</span></li></ol></div>
 <div class="eyebrow">Selected work / Computer vision</div>
-<h1>BGLIIN.AI</h1>
-<p class="lead">An industrial production-monitoring system designed to turn camera feeds into more useful, visible production information through computer vision and a web dashboard.</p>
-<div class="chips"><span>Python</span><span>YOLOv8</span><span>OpenCV</span><span>Django</span><span>Angular</span><span>GPU inference</span></div>
+<h1 id="bgliin-ai-production-counting">BGLIIN.AI: multi-camera production counting with YOLOv8</h1>
+<p class="lead">A production-monitoring system for a ten-station assembly line. IP cameras watch each station, one YOLOv8 model counts parts as they cross a line, and a Django and Angular dashboard shows hourly output against each station’s target.</p>
+<p class="byline">By <a href="/#about">Aviral Goyal</a> · Published <time datetime="2026-10-13">13 October 2026</time> · Last updated <time datetime="2026-12-10">10 December 2026</time></p>
+<div class="chips"><span>Python</span><span>YOLOv8</span><span>PyTorch (CUDA)</span><span>OpenCV</span><span>Django REST Framework</span><span>Angular</span></div>
 <figure class="page-figure page-figure--wide project-illustration-plate" data-page-scene="bgliin" data-scene-mode="static" data-scene-static-only>
   <figcaption class="page-figure-caption">
     <span class="page-figure-title">Plate 03 — Capture to dashboard</span>
@@ -392,29 +461,58 @@ try {
   </ul>
   <a class="page-figure-cta" href="/services/3d-scroll-websites/" data-plate-cta>Designed and built for this site <span>Get a 3D experience for your product →</span></a>
 </figure>
-<div class="grid">
-<section class="panel"><h2>The problem</h2><p>Production teams need a clearer way to observe multiple camera feeds and derive product-counting signals without relying only on manual observation.</p></section>
-<section class="panel"><h2>The approach</h2><p>Separate camera capture, inference, and browser streaming responsibilities so that monitoring views and computer-vision processing can operate with fewer unnecessary dependencies on one another.</p></section>
-</div>
-<h2>System design</h2>
+<aside class="takeaway key-findings" aria-label="Key findings">
+<p><strong>Key findings from building it</strong></p>
+<ul>
+<li>The logger raises an hourly reset signal that the inference process never reads, so each hourly row holds a running total rather than that hour’s count.</li>
+<li>Frames are resized to 512×288 while counting lines are set in 1920×1080 coordinates and scaled to match, so lines drawn on full-size video still land in the right place.</li>
+<li>A part counts only after moving more than 12 pixels across the line, then a 20-frame cooldown starts; two parts crossing inside one cooldown count once.</li>
+</ul>
+</aside>
+<h2 id="problem">What problem does BGLIIN.AI solve?</h2>
+<p class="answer-lead">A multi-station assembly line needs a live view of how many parts each station produces per hour, without manual tallies. BGLIIN.AI watches every station through an IP camera, counts parts with a YOLOv8 model as they cross a counting line, and compares output with an hourly target worked out from that station’s cycle time.</p>
+
+<h2 id="pipeline">How does the pipeline work?</h2>
+<p class="answer-lead">Each camera has its own capture thread that keeps the latest frame and feeds a short queue. A separate inference process takes frames from every queue, runs them through a single YOLOv8 model in batches on the GPU and updates a counter per camera. Django serves counts, hourly history and live MJPEG video to an Angular dashboard.</p>
 <div class="architecture-scroll">
 <div class="architecture-case" aria-label="System flow">
-<div>IP cameras <small>RTSP</small></div><span aria-hidden="true">→</span><div>Frame capture <small>OpenCV</small></div><span aria-hidden="true">→</span><div>Detection <small>YOLOv8</small></div><span aria-hidden="true">→</span><div>Service layer <small>Django</small></div><span aria-hidden="true">→</span><div>Dashboard <small>Angular</small></div>
+<div>IP cameras <small>RTSP over TCP</small></div><span aria-hidden="true">→</span><div>Capture threads <small>OpenCV · latest frame</small></div><span aria-hidden="true">→</span><div>Batched detection <small>YOLOv8 · CUDA</small></div><span aria-hidden="true">→</span><div>Line-crossing counters <small>Hourly CSV</small></div><span aria-hidden="true">→</span><div>Django API <small>Angular dashboard</small></div>
 </div>
 </div>
 <ul>
-<li><strong>Video ingestion:</strong> OpenCV captures RTSP camera streams and manages the latest available frames.</li>
-<li><strong>Inference:</strong> a YOLOv8 model processes frames for product detection/counting workflows.</li>
-<li><strong>Application layer:</strong> Django exposes camera and analytics endpoints while an Angular interface presents the monitoring views.</li>
-<li><strong>Streaming:</strong> MJPEG endpoints deliver browser-viewable camera feeds; capture and inference are treated as distinct workloads.</li>
-<li><strong>Operational records:</strong> production counts can be recorded for hourly review and analysis.</li>
+<li><strong>Capture:</strong> OpenCV reads each RTSP stream over TCP through FFmpeg with 5-second open and read timeouts, resizes every frame to 512×288 (counting lines are set in 1920×1080 coordinates and scaled to match) and reconnects when a stream drops.</li>
+<li><strong>Back-pressure:</strong> each camera’s queue holds at most five frames. When it is full the oldest frame is dropped, so inference always works on recent video instead of a growing backlog.</li>
+<li><strong>Inference:</strong> a separate process loads one set of custom-trained YOLOv8 weights and runs batches of up to eight frames on CUDA when a GPU is present; each detection is reduced to its centre point.</li>
+<li><strong>Live view:</strong> the capture thread also stores the newest frame behind a per-camera lock, and a Django endpoint streams it as MJPEG, so watching the dashboard never slows detection.</li>
+<li><strong>Records:</strong> a logger process writes each camera’s count into the current hour’s row of a production file, which the API compares with hourly targets. Outside the configured shift, logging and inference pause and queued frames are discarded.</li>
+<li><strong>Application:</strong> Django REST Framework with session authentication and user management; the Angular dashboard has station, calendar, day and monthly history views.</li>
 </ul>
-<h2>Engineering considerations</h2>
-<div class="panel"><p>Multi-camera systems are sensitive to network quality, camera reconnect behavior, browser connection limits, frame resolution, JPEG size, and inference batch size. The architecture therefore needs explicit handling for capture locks, stale frames, reconnection, and the difference between dashboard display rate and model-processing rate.</p></div>
-<h2>What this demonstrates</h2>
-<ul><li>Connecting computer vision inference to a usable full-stack application.</li><li>Working with RTSP video sources, OpenCV, model inference, and browser streaming.</li><li>Thinking about operational reliability and resource constraints, not just model predictions.</li></ul>
-<p><em>No throughput or accuracy figures are published here because they should be supported by a reproducible benchmark from the target deployment.</em></p>
+
+<h2 id="counting">How does it count parts without double counting?</h2>
+<p class="answer-lead">Every camera has a counting line, a direction and a multiplier. The counter follows the detection nearest the line across its last ten frames and counts a crossing only when early samples sit on one side, the newest sits on the other and the part has moved more than 12 pixels. A 20-frame cooldown then blocks repeat counts.</p>
+<div class="panel"><h3 id="counting-limits">Where this rule stops working</h3><p>Following only the detection nearest the line keeps the logic simple and ignores parts resting elsewhere in the frame. The cost: two parts crossing inside one cooldown window count once. A line that moves parts close together needs object tracking with per-object IDs instead. The multiplier covers stations that move parts in fixed sets.</p></div>
+
+<h2 id="trade-offs">Why one batched model instead of one model per camera?</h2>
+<p class="answer-lead">All ten stations handle parts one model can recognise, so a single set of weights loaded once on the GPU uses memory far better than ten copies, and batching frames from several cameras keeps the GPU busy. The trade-off is one shared confidence threshold. <a href="/projects/visioncount-multi-model">VisionCount</a> takes the opposite approach, for cameras that need different models.</p>
+
+<h2 id="next">What would I change next?</h2>
+<ul>
+<li>Connect the hourly reset signal, which the logger already raises, to the counters in the inference process, so each hourly row holds that hour’s count rather than a running total.</li>
+<li>Move hourly counts from the CSV file into the database, so the API reads one source of truth.</li>
+<li>Add per-object tracking for stations where parts travel close together.</li>
+<li>Log capture uptime, reconnect count, queue depth and inference latency, as described in <a href="/articles/multi-camera-monitoring">how to design a multi-camera YOLOv8 monitoring pipeline</a>.</li>
+<li>Run an on-site benchmark before publishing throughput or accuracy figures.</li>
+</ul>
+<p><em>No throughput or accuracy figures are published here; they need a reproducible benchmark from the target deployment. The parameters above (frame size, batch size, thresholds) come from the project’s configuration.</em></p>
+
+<h2 id="related">Related reading</h2>
+<ul>
+<li><a href="/projects/visioncount-multi-model">VisionCount: a separate YOLOv8 model for each camera</a></li>
+<li><a href="/articles/multi-camera-monitoring">Designing a multi-camera YOLOv8 monitoring pipeline</a></li>
+<li><a href="/services/#ai-computer-vision">Computer vision and automation services, with typical budgets</a></li>
+</ul>
 <div class="actions"><a class="btn primary" href="/contact/?topic=bgliin">Discuss a similar project</a><a class="btn" href="https://github.com/avviiiral/bgliin.ai" target="_blank" rel="noopener noreferrer">GitHub repository</a><a class="btn" href="/projects/">More projects</a></div>
+<footer><a href="/projects/">All projects</a> · <a href="/resume/">Recruiter profile</a> · <a href="/privacy/">Privacy</a> · <a href="/sitemap/">Site map</a></footer>
 </main>
 <aside class="enquiry-bar" data-enquiry-bar aria-label="Project enquiry" hidden>
   <div class="enquiry-bar-text"><span class="enquiry-bar-kicker">BGLIIN.AI · Computer vision</span><span class="enquiry-bar-title">Planning a project like this?</span></div>

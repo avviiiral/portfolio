@@ -1,17 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Canonical, indexable URLs only. lastmod is set only for materially updated pages. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://aviral-goyal.netlify.app/</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://aviral-goyal.netlify.app/projects/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://aviral-goyal.netlify.app/services/</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://aviral-goyal.netlify.app/resume/</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://aviral-goyal.netlify.app/articles/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://aviral-goyal.netlify.app/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://aviral-goyal.netlify.app/projects/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://aviral-goyal.netlify.app/services/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://aviral-goyal.netlify.app/resume/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://aviral-goyal.netlify.app/articles/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://aviral-goyal.netlify.app/contact/</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://aviral-goyal.netlify.app/projects/bgliin-ai</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://aviral-goyal.netlify.app/projects/personal-wealth-monitoring</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://aviral-goyal.netlify.app/projects/bgliin-ai</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://aviral-goyal.netlify.app/projects/personal-wealth-monitoring</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://aviral-goyal.netlify.app/projects/visioncount-multi-model</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://aviral-goyal.netlify.app/projects/tcs-power-bi-stock-analysis</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://aviral-goyal.netlify.app/projects/ai-data-analyst-agent</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://aviral-goyal.netlify.app/articles/multi-camera-monitoring</loc></url>
-  <url><loc>https://aviral-goyal.netlify.app/articles/auditable-portfolio-calculations</loc></url>
+  <url><loc>https://aviral-goyal.netlify.app/articles/multi-camera-monitoring</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://aviral-goyal.netlify.app/articles/auditable-portfolio-calculations</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://aviral-goyal.netlify.app/services/3d-scroll-websites/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://aviral-goyal.netlify.app/privacy/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://aviral-goyal.netlify.app/ai-info/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://aviral-goyal.netlify.app/sitemap/</loc><lastmod>2026-12-10</lastmod></url>
 </urlset>

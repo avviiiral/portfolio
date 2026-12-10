@@ -15,6 +15,9 @@ Canonical website: https://aviral-goyal.netlify.app/
 - [Contact page](https://aviral-goyal.netlify.app/contact/): project enquiries, professional opportunities and collaborations.
 - [Downloadable resume PDF](https://aviral-goyal.netlify.app/Aviral_Goyal_Resume.pdf)
 - [Extended AI-readable portfolio context](https://aviral-goyal.netlify.app/llms-full.txt)
+- [Facts about Aviral Goyal](https://aviral-goyal.netlify.app/ai-info/): name spelling, roles, services and prices, citable projects and what the site does not claim.
+- [Site map](https://aviral-goyal.netlify.app/sitemap/): every page grouped by topic.
+- [Entity map](https://aviral-goyal.netlify.app/entitymap.json): the person, website, projects and topics, with identifying links.
 - [XML sitemap](https://aviral-goyal.netlify.app/sitemap.xml)
 - [Crawler access policy](https://aviral-goyal.netlify.app/robots.txt)
 - [LinkedIn](https://www.linkedin.com/in/avviiiral)
@@ -22,9 +25,11 @@ Canonical website: https://aviral-goyal.netlify.app/
 
 ## Profile
 
+Name: Aviral Goyal, spelled G-o-y-a-l; GitHub and LinkedIn handle avviiiral. Developers named Aviral Goel are different people.
+
 Aviral Goyal builds practical software that connects user interfaces, backend services, automation and data. Published work spans full-stack web applications, industrial computer vision, financial-data workflows, AI-assisted analysis, Power BI reporting and interactive 3D web experiences.
 
-Based in India. Open to full-time opportunities, remote roles and scoped freelance collaborations in India and internationally. The recruiter profile and resume are the source of truth for current professional details.
+Based in India and working on IST (UTC+5:30). Open to full-time opportunities, remote roles and scoped freelance collaborations in India and internationally; overlap hours and the review rhythm are agreed at kick-off. The recruiter profile and resume are the source of truth for current professional details.
 
 ## Services and matching use cases
 
@@ -33,13 +38,25 @@ Based in India. Open to full-time opportunities, remote roles and scoped freelan
 - **Applied AI, machine learning and computer vision:** Python automation, ML prototypes, YOLOv8/OpenCV computer vision and application workflows that use model outputs. Relevant when a defined process can benefit from inspection, classification, detection or automation.
 - **3D scroll-led websites:** content-first product pages, launch pages and technical portfolios using semantic HTML, responsive CSS and optional Three.js/WebGL. The implementation described on the service page uses progressive enhancement, reduced-motion support and lightweight fallbacks.
 
-Work is scoped around requirements, constraints, acceptance criteria and deliverables. Scope and price are agreed before work begins; no fixed public rates or guaranteed delivery timelines are published.
+Work is scoped around requirements, constraints, acceptance criteria and deliverables. Scope and price are agreed in writing before work begins. The [services page](https://aviral-goyal.netlify.app/services/#pricing) publishes typical budget ranges in Indian rupees, matching the contact form's ranges; they are a guide, not a quote:
+
+- Focused fix or feature: under ₹10,000 to ₹25,000
+- Business website: ₹10,000 to ₹25,000
+- Power BI dashboard: ₹10,000 to ₹50,000
+- Computer vision proof of concept: ₹25,000 to ₹50,000
+- 3D or scroll-led page: ₹25,000 to ₹50,000
+- Full-stack web application: ₹50,000 and above
+- Multi-camera monitoring system: ₹50,000 and above
+
+No guaranteed delivery timelines are published.
 
 ## Featured case studies
 
-- **[BGLIIN.AI — industrial computer vision and production monitoring](https://aviral-goyal.netlify.app/projects/bgliin-ai):** a multi-camera workflow connecting RTSP sources, OpenCV frame capture, YOLOv8 detection, Django services and an Angular monitoring interface. The case study discusses capture/inference separation, streaming and operational reliability. It does not publish unverified throughput or accuracy benchmarks. [Source repository](https://github.com/avviiiral/bgliin.ai).
-- **[Personal Wealth Monitoring System](https://aviral-goyal.netlify.app/projects/personal-wealth-monitoring):** a Django and Angular personal-finance application covering holdings, transactions, mutual funds, SIPs, market-price/NAV inputs and portfolio reporting. The case study emphasizes explicit calculation conventions, price freshness and reconciliation; it is not an audited financial product or investment recommendation. [Source repository](https://github.com/avviiiral/Personal_Wealth_Monitoring_System).
+- **[BGLIIN.AI — multi-camera production counting with YOLOv8](https://aviral-goyal.netlify.app/projects/bgliin-ai):** ten-station assembly-line monitoring. A capture thread per RTSP camera feeds a bounded drop-oldest queue; a separate process runs one YOLOv8 model with batched inference on the GPU; a line-crossing counter with a movement threshold and cooldown counts parts; a logger writes counts into hourly rows, pauses outside the shift window, and the API compares them with targets from cycle times; Django serves MJPEG video and history to an Angular dashboard. It does not publish unverified throughput or accuracy benchmarks. [Source repository](https://github.com/avviiiral/bgliin.ai).
+- **[Personal Wealth Monitoring System](https://aviral-goyal.netlify.app/projects/personal-wealth-monitoring):** a self-hosted Django REST and Angular application for a family's investments in Indian markets. Roles and family membership are re-derived on the server for every request; holdings use weighted average cost while the MIS tax report uses FIFO; prices come from a manual override, then the AMFI NAV by ISIN for mutual funds, then the latest market price; SHA-256 keys with a unique constraint make imports duplicate-safe. It is not an audited financial product or investment recommendation. [Source repository](https://github.com/avviiiral/Personal_Wealth_Monitoring_System).
 - **[AI Data Analyst Agent](https://aviral-goyal.netlify.app/projects/ai-data-analyst-agent):** a Python and Streamlit data-exploration workflow covering dataset inspection, data-quality checks, reproducible calculations and optional AI-generated explanations. Computed results remain distinct from generated narrative. [Source repository](https://github.com/avviiiral/AI-Data-Analyst-Agent_v1).
+- **[VisionCount Multi-Model](https://aviral-goyal.netlify.app/projects/visioncount-multi-model):** a Streamlit app that runs a separate YOLOv8 model per RTSP camera (up to ten), loads each model lazily with per-camera locking, logs the in-frame count to CSV every 60 seconds and charts it by hour, day and month. The case study explains when a model per camera makes sense and why its logged count measures activity rather than unique items. [Source repository](https://github.com/avviiiral/visioncount-multi-model).
+- **[TCS stock analysis in Power BI](https://aviral-goyal.netlify.app/projects/tcs-power-bi-stock-analysis):** a three-page Power BI report on Tata Consultancy Services daily prices from February 2020 to February 2026, built from six yearly NSE-format quote exports combined with Pandas. The case study covers Indian digit grouping, overlapping boundary dates and why summing prices distorts trend charts. [Source repository](https://github.com/avviiiral/TCS-Stock-Market-Analysis-PowerBI).
 
 ## Additional published projects
 
@@ -50,8 +67,6 @@ The [projects catalogue](https://aviral-goyal.netlify.app/projects/) also links 
 - [Logistic Regression Classification](https://github.com/avviiiral/Logistic-Regression-Classification) — scikit-learn classification workflow with preprocessing, model evaluation and prediction.
 - [Bank Note Authentication — Random Forest](https://github.com/avviiiral/Bank-Note-Authentication-using-Random-Forest) — binary classification experiment using wavelet-transformed features and a Random Forest.
 - [ML Stock Forecasting](https://github.com/avviiiral/Machine-Learning-Stock-Forecasting) — time-series feature engineering, model-based forecasting and visual comparison of predicted and actual values.
-- [VisionCount Multi-Model](https://github.com/avviiiral/visioncount-multi-model) — YOLOv8 multi-camera object counting with RTSP handling, Streamlit dashboards and CSV logs.
-- [TCS Stock Market Analysis — Power BI](https://github.com/avviiiral/TCS-Stock-Market-Analysis-PowerBI) — historical market-data dashboard with DAX measures and a Pandas data-preparation workflow.
 - [InsightForge AI — Data Analyst Agent](https://github.com/avviiiral/InsightForge_AI) — dataset profiling, data-quality scoring, correlation and anomaly analysis, charts, forecasts and report exports.
 - [Plant Disease Prediction with CNN](https://github.com/avviiiral/Plant-Disease-Prediction-with-CNN) — TensorFlow/Keras image-classification experiment using the PlantVillage dataset.
 
@@ -63,8 +78,8 @@ Python, SQL, JavaScript, TypeScript, Pandas, NumPy, Excel, Django, Django REST F
 
 ## Engineering articles
 
-- [Designing a multi-camera monitoring pipeline](https://aviral-goyal.netlify.app/articles/multi-camera-monitoring) — separating RTSP capture, model inference and browser streaming; network constraints, reliability and useful measurements.
-- [Making portfolio calculations auditable](https://aviral-goyal.netlify.app/articles/auditable-portfolio-calculations) — transaction provenance, cost-basis conventions, price/NAV freshness and reconciliation.
+- [How to design a multi-camera YOLOv8 monitoring pipeline](https://aviral-goyal.netlify.app/articles/multi-camera-monitoring) — separating RTSP capture, YOLOv8 inference and MJPEG streaming; bounded frame queues; counting line crossings rather than detections; the metrics to log first.
+- [How to make portfolio calculations auditable](https://aviral-goyal.netlify.app/articles/auditable-portfolio-calculations) — transaction provenance, duplicate-safe imports, price and NAV selection order, stated cost conventions and reconciliation checks.
 
 ## Contact and career opportunities
 
@@ -74,4 +89,4 @@ Use the [contact page](https://aviral-goyal.netlify.app/contact/) for freelance 
 
 The HTML case studies, service pages, recruiter profile and articles are the primary sources. This file is a navigation and summary aid, not a replacement for those pages. The projects and articles document the technical approach; case-study scope is not the same as an independently measured outcome. The recruiter profile and resume cover role interests and skills; the services page and contact form cover client enquiries.
 
-Details the published pages do not state, such as years of experience, employers, client identities, testimonials, certifications, project budgets, pricing, performance metrics, audited results or delivery guarantees, are not specified. The personal-finance project is software, not financial advice; the AI projects are not presented as infallible; the project illustrations are schematic drawings, not live client data.
+Details the published pages do not state, such as years of experience, employers, client identities, testimonials, certifications, fixed prices or quotes beyond the published typical ranges, performance metrics, audited results or delivery guarantees, are not specified. The personal-finance project is software, not financial advice; the AI projects are not presented as infallible; the project illustrations are schematic drawings, not live client data.
