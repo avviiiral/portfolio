@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtm.js) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TT9Q7MHF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- End Google tag -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f3ee">
+<title>Family-Scoped Access Control in Django REST Framework</title>
+<meta name="description" content="How PWMS keeps each family&#x27;s financial data separate in Django REST Framework: roles apart from families, server-side scope, 404s and the tests behind them.">
+<meta name="robots" content="index,follow">
+<meta name="author" content="Aviral Goyal">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://aviral-goyal.netlify.app/articles/django-rest-framework-family-scoped-access">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-10">
+<meta property="article:modified_time" content="2026-12-10"><meta property="og:title" content="Family-Scoped Access Control in Django REST Framework | Aviral Goyal"><meta property="og:description" content="How PWMS keeps each family&#x27;s financial data separate in Django REST Framework: roles apart from families, server-side scope, 404s and the tests behind them."><meta property="og:url" content="https://aviral-goyal.netlify.app/articles/django-rest-framework-family-scoped-access">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Family-Scoped Access Control in Django REST Framework | Aviral Goyal">
+<meta name="twitter:description" content="How PWMS keeps each family&#x27;s financial data separate in Django REST Framework: roles apart from families, server-side scope, 404s and the tests behind them.">
+<meta property="og:site_name" content="Aviral Goyal">
+<meta property="og:image" content="https://aviral-goyal.netlify.app/assets/social/drf-access.jpg">
+<meta property="og:image:alt" content="Family-scoped access control article card with a drawing of the ledger-to-report path">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://aviral-goyal.netlify.app/assets/social/drf-access.jpg">
+<style>:root {
+  color-scheme:dark;
+  --bg:#080a0f;
+  --surface:#10151f;
+  --border:#252d3b;
+  --text:#f3f5f8;
+  --muted:#a7b0bf;
+  --cyan:#9edbd7
+}
+* {
+  box-sizing:border-box
+}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font:16px/1.8 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif
+}
+main {
+  max-width:860px;
+  margin:auto;
+  padding:clamp(28px,7vw,76px) 22px 90px
+}
+.back {
+  display:inline-block;
+  border:1px solid var(--border);
+  border-radius:999px;
+  padding:8px 14px;
+  color:var(--text);
+  text-decoration:none;
+  font-weight:650
+}
+.eyebrow {
+  font:600 .72rem/1.4 ui-monospace,monospace;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--cyan);
+  margin-top:3.5rem
+}
+h1 {
+  font-size:clamp(2.5rem,7vw,4.5rem);
+  line-height:1.04;
+  letter-spacing:-.055em;
+  margin:.8rem 0 1.2rem
+}
+h2 {
+  font-size:1.5rem;
+  letter-spacing:-.03em;
+  margin:2.6rem 0 .6rem
+}
+p,li {
+  color:var(--muted)
+}
+.lead {
+  font-size:1.18rem;
+  max-width:740px
+}
+a {
+  color:var(--cyan);
+  text-underline-offset:4px
+}
+.callout {
+  margin:1.6rem 0;
+  padding:1.2rem 1.3rem;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px
+}
+footer {
+  margin-top:4rem;
+  border-top:1px solid var(--border);
+  padding-top:1.4rem;
+  font-size:.85rem
+}
+@media(prefers-reduced-motion:reduce) {
+  * {
+    scroll-behavior:auto!important;
+    animation:none!important;
+    transition:none!important
+  }
+}
+
+/* Phase 1: readable article layout on narrow screens. */
+main {
+  width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+pre,
+table,
+figure {
+  max-width: 100%;
+}
+pre {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+img,
+svg,
+video {
+  max-width: 100%;
+  height: auto;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 640px) {
+  main {
+    padding: 28px 16px 52px;
+  }
+  h1 {
+    font-size: clamp(2rem, 9vw, 3.25rem);
+  }
+  h2 {
+    font-size: clamp(1.3rem, 5.5vw, 1.8rem);
+  }
+  pre {
+    font-size: .82rem;
+  }
+}
+
+</style>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://aviral-goyal.netlify.app/articles/django-rest-framework-family-scoped-access#article",
+   "headline": "Family-scoped access control in Django REST Framework",
+   "description": "How PWMS keeps each family's financial data separate in Django REST Framework: roles apart from families, server-side scope, 404s and the tests behind them.",
+   "url": "https://aviral-goyal.netlify.app/articles/django-rest-framework-family-scoped-access",
+   "mainEntityOfPage": "https://aviral-goyal.netlify.app/articles/django-rest-framework-family-scoped-access",
+   "image": "https://aviral-goyal.netlify.app/assets/social/drf-access.jpg",
+   "inLanguage": "en-IN",
+   "datePublished": "2026-12-10",
+   "dateModified": "2026-12-10",
+   "author": {
+    "@type": "Person",
+    "@id": "https://aviral-goyal.netlify.app/#person",
+    "name": "Aviral Goyal",
+    "url": "https://aviral-goyal.netlify.app/"
+   },
+   "publisher": {
+    "@id": "https://aviral-goyal.netlify.app/#person"
+   },
+   "isPartOf": {
+    "@id": "https://aviral-goyal.netlify.app/#website"
+   },
+   "articleSection": "Engineering notes"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://aviral-goyal.netlify.app/articles/django-rest-framework-family-scoped-access#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://aviral-goyal.netlify.app/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Articles",
+     "item": "https://aviral-goyal.netlify.app/articles/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Family-scoped access in Django REST Framework",
+     "item": "https://aviral-goyal.netlify.app/articles/django-rest-framework-family-scoped-access"
+    }
+   ]
+  }
+ ]
+}
+</script>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/case-study.css">
+</head>
+<body>
+<script>
+try {
+  if (localStorage.getItem("theme") === "dark") document.body.classList.add("dark");
+} catch (error) {}
+</script>
+<div class="reading-progress" aria-hidden="true"><span></span></div>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<button class="mode-toggle" id="modeToggle" type="button" title="Toggle theme" aria-label="Switch to dark theme" aria-pressed="false">DARK</button>
+<main id="main-content">
+<div class="crumbs" role="navigation" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/articles/">Articles</a></li><li><span aria-current="page">Family-scoped access in Django REST Framework</span></li></ol></div>
+<div class="eyebrow">Backend engineering / Django REST Framework</div>
+<h1 id="family-scoped-access-drf">Family-scoped access control in Django REST Framework</h1>
+<p class="lead">The Personal Wealth Monitoring System keeps several families’ investments in one Django application. Two questions decide every request: what may this person do, and whose data may they see. These notes show how the code keeps those questions apart, and the tests that hold the rules in place.</p>
+<p class="byline">By <a href="/#about">Aviral Goyal</a> · Published <time datetime="2026-12-10">10 December 2026</time> · Last updated <time datetime="2026-12-10">10 December 2026</time></p>
+
+<h2 id="roles-and-families">Why keep roles and families separate?</h2>
+<p class="answer-lead">Because they answer different questions. A role decides what a user may do: view, edit prices or create users. Family membership decides whose portfolio data they may see. Mixing the two causes quiet bugs, such as an admin who loses the power to manage viewers just because nobody has set up a shared family yet.</p>
+<p>PWMS has four roles: System Owner, Super User, Admin and Viewer. The permission module starts with the full matrix as a comment, so a reviewer can compare each rule with the code beneath it. Write access to financial data, for example, is one small permission class:</p>
+<pre tabindex="0"><code>class CanWriteFinancialData(BasePermission):
+    def has_permission(self, request, view) -&gt; bool:
+        if request.method in ("GET", "HEAD", "OPTIONS"):
+            return True
+        return is_admin_or_above(request.user)</code></pre>
+<p>Viewers can read everything in their family and change nothing. Which family that is never enters this check.</p>
+
+<h2 id="scope-source">Where does the family scope come from?</h2>
+<p class="answer-lead">From the database, on every request. The client never sends a family ID that the server trusts. A helper looks up the user’s currently selected family and filters the queryset to it. A user in several families sees one family at a time, and a user with no family sees nothing at all.</p>
+<pre tabindex="0"><code>def family_scope(queryset, user, owner_field="owner_id",
+                 family_field="family_id", include_legacy=False):
+    if is_system_owner(user):
+        return queryset.filter(**{family_field + "__isnull": False})
+    family = get_active_family_group(user)
+    if family is None:
+        return queryset.none()
+    scoped = Q(**{family_field: family.id})
+    if include_legacy:
+        scoped |= Q(**{family_field: None,
+                       owner_field + "__in": get_visible_owner_ids(user)})
+    return queryset.filter(scoped)</code></pre>
+<p>Writes follow the same rule. When an asset is created, the view validates the posted data, then saves it with the family looked up on the server: <code>serializer.save(owner=request.user, family=require_active_family(request.user))</code>. A family ID in the request body is ignored, and a user with no active family gets a 403 before anything is saved.</p>
+
+<h2 id="not-found">Why does another family’s record return 404?</h2>
+<p class="answer-lead">Because every lookup runs on the scoped queryset. A record from another family is simply not in the set the user can query, so the API answers “not found”, exactly as it would for an ID that does not exist. Answering 403 instead would confirm that the record exists, which is itself a small leak.</p>
+<pre tabindex="0"><code>asset = family_scope(Asset.objects, request.user).filter(id=asset_id).first()
+if asset is None:
+    return Response({"detail": "Asset not found."}, status=status.HTTP_404_NOT_FOUND)</code></pre>
+
+<h2 id="tests">Which tests hold the rules in place?</h2>
+<p class="answer-lead">Tests that behave like a curious user. They log in as a member of one family and request another family’s records, post a family ID that is not theirs, and try to create data without any family. Each test checks the HTTP status and the data that comes back, not only that the code ran.</p>
+<ul>
+<li><strong>Isolation both ways:</strong> a family-two user asking for a family-one asset gets 404, and the reverse.</li>
+<li><strong>No override from the request:</strong> an admin posts an asset with another family’s ID; the response is 201 and the asset belongs to the admin’s active family.</li>
+<li><strong>No family, no writes:</strong> a user who belongs to no family gets 403 when creating an asset.</li>
+<li><strong>Removal:</strong> a member removed from a family sees an empty list, while the data stays visible to the remaining members.</li>
+<li><strong>Deletion:</strong> deleting a user keeps the family’s assets and transactions and clears only the uploader.</li>
+</ul>
+<pre tabindex="0"><code>def test_family_id_in_request_cannot_override_active_family(self):
+    self.user1.profile.role = Role.ADMIN
+    self.user1.profile.save(update_fields=["role", "updated_at"])
+    self.client.force_authenticate(self.user1)
+    response = self.client.post("/api/portfolio/assets/", {
+        "name": "Family 1 Asset",
+        "category": AssetCategory.STOCK,
+        "family": self.family2.id,
+    }, format="json")
+    self.assertEqual(response.status_code, 201)
+    self.assertEqual(response.data["family"], self.family1.id)</code></pre>
+
+<h2 id="trade-offs">Trade-offs and limits</h2>
+<ul>
+<li>The System Owner sees every family by design, so that role has to stay rare.</li>
+<li>There is no combined view across families. A user in two families switches between them, which is less convenient but much easier to reason about.</li>
+<li>Rows created before families existed are excluded unless a caller opts in with <code>include_legacy</code>, so old data never appears in the wrong family by accident.</li>
+<li>Each view calls <code>family_scope</code> itself. That keeps every query visible where it is written, but a new endpoint can forget the call.</li>
+</ul>
+
+<h2 id="next">What I would change next</h2>
+<ul>
+<li>A test that walks every financial endpoint as a user from a second family and expects 404 or an empty list, so a forgotten scope fails in CI rather than in production.</li>
+<li>A shared base queryset or view mixin that applies the scope by default, so a view has to opt out rather than opt in.</li>
+</ul>
+<p><em>Source: <a href="https://github.com/avviiiral/Personal_Wealth_Monitoring_System" target="_blank" rel="noopener noreferrer">the PWMS repository</a>, files <code>backend/users/permissions.py</code>, <code>backend/portfolio/views.py</code> and <code>backend/users/test_family_data_ownership.py</code> at the commit of 18 November 2026. Excerpts are shortened.</em></p>
+
+<h2 id="related">Related reading</h2>
+<ul>
+<li><a href="/projects/personal-wealth-monitoring">Personal Wealth Monitoring System case study</a></li>
+<li><a href="/articles/duplicate-safe-data-imports">Duplicate-safe data imports and validation</a></li>
+<li><a href="/articles/auditable-portfolio-calculations">How to make portfolio calculations auditable</a></li>
+<li><a href="/services/#full-stack-web-apps">Full-stack web application services</a></li>
+</ul>
+<footer><a href="/articles/">All articles</a> · <a href="/contact/?topic=pwms">Discuss a similar application</a> · <a href="/resume/">Recruiter profile</a> · <a href="/privacy/">Privacy</a> · <a href="/sitemap/">Site map</a></footer>
+</main>
+<a class="to-top" href="#main-content" aria-label="Back to top"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></a>
+<script>
+(() => {
+  const themeToggle = document.getElementById("modeToggle");
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+  function syncThemeToggle() {
+    const isDark = document.body.classList.contains("dark");
+    themeToggle.textContent = isDark ? "LIGHT" : "DARK";
+    themeToggle.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
+    themeToggle.setAttribute("aria-pressed", String(isDark));
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute("content", isDark ? "#121714" : "#f5f3ee");
+    }
+  }
+
+  themeToggle.addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+    try {
+      localStorage.setItem("theme", document.body.classList.contains("dark") ? "dark" : "light");
+    } catch (error) {}
+    syncThemeToggle();
+  });
+
+  syncThemeToggle();
+})();
+</script>
+<script type="module" src="/assets/js/contact-links.js"></script>
+</body></html>

@@ -1,0 +1,49 @@
+/* Contact line added to every footer, and the phone-only WhatsApp button (assets/js/contact-links.js).
+   Colours: case-study tokens (--case-*) where the page has them, else the editorial --ink/--bg. */
+.site-contact {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 10px 0 0;
+  font-size: .8rem;
+  line-height: 1.6;
+}
+.site-contact a {
+  color: inherit;
+  font-size: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.site-contact a:focus-visible,
+.whatsapp-fab:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.whatsapp-fab { display: none; }
+@media (max-width: 680px) {
+  .whatsapp-fab {
+    position: fixed;
+    z-index: 999;
+    left: max(14px, env(safe-area-inset-left));
+    bottom: max(14px, env(safe-area-inset-bottom));
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--case-ink, var(--ink, #1c211f));
+    border-radius: 999px;
+    background: var(--case-ink, var(--ink, #1c211f));
+    color: var(--case-bg, var(--bg, #f5f3ee)) !important;
+    font: 650 .82rem/1 var(--sans, "DM Sans", system-ui, sans-serif);
+    text-decoration: none;
+    box-shadow: 0 10px 24px -14px rgba(28, 33, 31, .55);
+  }
+  .whatsapp-fab:hover { color: var(--case-bg, var(--bg, #f5f3ee)) !important; }
+}
+@media print {
+  .whatsapp-fab, .site-contact { display: none !important; }
+}

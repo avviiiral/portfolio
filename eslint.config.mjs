@@ -19,7 +19,8 @@ export default [
         IntersectionObserver: "readonly",
         MutationObserver: "readonly",
         ResizeObserver: "readonly",
-        URLSearchParams: "readonly"
+        URLSearchParams: "readonly",
+        FormData: "readonly"
       }
     },
     rules

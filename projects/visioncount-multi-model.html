@@ -491,6 +491,24 @@ try {
 <h2 id="what-count-measures">What does the count measure?</h2>
 <p class="answer-lead">The logged number is how many objects of the chosen class are in the frame at the moment of logging, once a minute. Hourly and daily charts add those snapshots up, so they show how busy each scene was over time. They are not a tally of unique items; that needs line-crossing or tracking, as in BGLIIN.AI.</p>
 
+<h2 id="model-card">Model card</h2>
+<div class="compare-table-wrap">
+<table class="compare-table">
+<caption>What the repository records about the detectors. “Not measured” means no figure exists; none has been estimated.</caption>
+<tbody>
+<tr><th scope="row">Model architecture</th><td>YOLOv8 through the Ultralytics library (8.2.0 or later), one weights file per camera, loaded lazily and cached.</td></tr>
+<tr><th scope="row">Dataset type and size</th><td>Not published. Each site supplies its own trained weights; none are in the repository.</td></tr>
+<tr><th scope="row">Detection classes</th><td>One class index per camera, 0 by default, or every class when set to none.</td></tr>
+<tr><th scope="row">Inference settings</th><td>Confidence threshold 0.5 per camera by default; frames resized to 640×360; counts logged every 60 seconds.</td></tr>
+<tr><th scope="row">Evaluation methodology</th><td>None published; accuracy depends on each site’s weights, cameras and lighting.</td></tr>
+<tr><th scope="row">Held-out test metrics</th><td>Not measured.</td></tr>
+<tr><th scope="row">Known failure cases</th><td>The logged value is the number of objects in frame at that moment, not unique items; a second browser tab starts a second set of camera workers and duplicate CSV rows.</td></tr>
+<tr><th scope="row">Hardware used for evaluation</th><td>Not measured.</td></tr>
+<tr><th scope="row">Inference latency and frame rate</th><td>Not measured.</td></tr>
+</tbody>
+</table>
+</div>
+
 <h2 id="production-changes">What would I change for production?</h2>
 <ul>
 <li>Camera workers are created in Streamlit’s per-browser session state, so a second open tab starts a second set of camera threads and writes duplicate CSV rows. A process-wide resource, or a separate capture service, fixes this.</li>
@@ -502,6 +520,7 @@ try {
 
 <h2 id="related">Related reading</h2>
 <ul>
+<li><a href="/services/factory-camera-counting/">Factory camera counting: how the single-camera pilot works</a></li>
 <li><a href="/projects/bgliin-ai">BGLIIN.AI: ten-camera production counting with one batched YOLOv8 model</a></li>
 <li><a href="/articles/multi-camera-monitoring">How to design a multi-camera YOLOv8 monitoring pipeline</a></li>
 <li><a href="/services/#ai-computer-vision">Computer vision services and typical budgets</a></li>
@@ -543,4 +562,5 @@ try {
 </script>
 <script type="module" src="/assets/js/page-scene.js"></script>
 <script type="module" src="/assets/js/enquiry-bar.js"></script>
+<script type="module" src="/assets/js/contact-links.js"></script>
 </body></html>

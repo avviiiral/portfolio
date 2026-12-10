@@ -601,3 +601,56 @@
 /* Featured project titles link to their case study, so the hub's links carry the project name. */
 .project-title a { color: inherit; text-decoration: none; }
 .project-title a:hover { color: var(--accent-strong); }
+
+/* Recruiter profile: a dated timeline (a real sequence, newest first), availability facts and resume links.
+   The skills matrix reuses .pricing-table, including its stacked layout on narrow screens. */
+.timeline { list-style: none; max-width: 920px; margin: 32px 0 0; padding: 0 0 0 24px; border-left: 1px solid var(--line-strong); }
+.timeline > li { position: relative; display: grid; grid-template-columns: minmax(150px, 190px) minmax(0, 1fr); gap: 4px 28px; padding-bottom: 34px; }
+.timeline > li:last-child { padding-bottom: 0; }
+.timeline > li::before { content: ""; position: absolute; left: -29px; top: .5em; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--bg); }
+.timeline-dates { margin: 0; color: var(--muted); font-size: .86rem; font-variant-numeric: tabular-nums; }
+.timeline h3 { margin: 0; font-size: 1.12rem; }
+.timeline-org { margin: 2px 0 10px; color: var(--accent-strong); font-weight: 650; }
+.timeline ul { margin: 0; padding-left: 1.1em; color: var(--muted); line-height: 1.7; }
+.fact-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1px; margin: 28px 0 0; border: 1px solid var(--line); background: var(--line); }
+.fact-list > div { padding: 18px 20px; background: var(--surface-strong); }
+.fact-list dt { color: var(--muted); font-size: .8rem; }
+.fact-list dd { margin: 4px 0 0; color: var(--ink); font-weight: 650; line-height: 1.5; }
+.skills-matrix tbody th { width: 26%; }
+.skills-matrix td:nth-child(2) { width: 18%; }
+.resume-version-links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 16px 0 0; }
+@media (max-width: 640px) {
+  .timeline { padding-left: 20px; }
+  .timeline > li { grid-template-columns: minmax(0, 1fr); }
+  .timeline > li::before { left: -25px; }
+}
+
+/* Services: the person behind the work, and billing terms in two columns on wide screens. */
+.services-person { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 44px; align-items: center; }
+.services-portrait { display: block; width: 200px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border: 1px solid var(--line); background: var(--surface); }
+@media (min-width: 900px) {
+  .billing-terms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; margin-top: 28px; }
+  .billing-terms > div:nth-child(2) { border-top: 0; padding-top: 0; }
+}
+@media (max-width: 640px) {
+  .services-person { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .services-portrait { width: 150px; }
+}
+
+/* Contact: optional scoping questionnaire above the enquiry form (assets/js/scoping-estimate.js). */
+.scoping-estimate { margin: 0 0 32px; border: 1px solid var(--line); background: var(--surface-strong); }
+.scoping-estimate > summary { padding: 18px 22px; color: var(--ink); font-weight: 650; cursor: pointer; }
+.scoping-estimate > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+.scoping-form { display: grid; gap: 14px; padding: 4px 22px 24px; }
+.scoping-note { margin: 0; color: var(--muted); font-size: .86rem; }
+.scoping-note a { color: var(--accent-strong); }
+.scoping-textarea { min-height: 84px; }
+.scoping-integrations, .scoping-currency { display: flex; flex-wrap: wrap; gap: 10px 20px; margin: 0; padding: 0; border: 0; }
+.scoping-integrations legend, .scoping-currency legend { width: 100%; margin-bottom: 6px; }
+.scoping-integrations label, .scoping-currency label { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-size: .9rem; }
+.scoping-result { padding: 18px 20px; border-left: 3px solid var(--accent); background: var(--accent-wash); }
+.scoping-range { margin: 0; color: var(--ink); font-size: 1.05rem; font-weight: 650; }
+.scoping-detail { margin: 8px 0 14px; color: var(--muted); font-size: .88rem; }
+.timeline-certs { color: var(--muted); }
+.scoping-integrations input, .scoping-currency input { flex: 0 0 auto; width: 18px !important; min-height: 0 !important; height: 18px; margin: 0; padding: 0; accent-color: var(--accent); }
+.scoping-integrations label, .scoping-currency label { min-height: 32px; line-height: 1.4; }

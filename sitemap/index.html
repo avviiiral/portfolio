@@ -34,7 +34,7 @@
 <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/portfolio-refresh.css">
 <link rel="stylesheet" href="/editorial.css">
-<link rel="stylesheet" href="/audience-pages.css?v=20261210">
+<link rel="stylesheet" href="/audience-pages.css?v=20261210-2">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -122,7 +122,7 @@
       </div>
       <ul class="audience-list">
         <li><a href="/">Home</a>: a short introduction, featured work and how a project starts.</li>
-        <li><a href="/resume/">Recruiter profile</a>: skills, role interests and the PDF resume.</li>
+        <li><a href="/resume/">Recruiter profile</a>: experience, availability, an evidence-linked skills matrix, role interests and the PDF resumes.</li>
         <li><a href="/ai-info/">Facts for AI assistants and journalists</a>: the canonical name, roles, services, prices and what this site does not claim.</li>
         <li><a href="/contact/">Contact</a>: the enquiry form, email and LinkedIn.</li>
       </ul>
@@ -137,6 +137,7 @@
       </div>
       <ul class="audience-list">
         <li><a href="/services/#ai-computer-vision">AI and computer vision services</a>: camera counting and Python automation, with typical budgets.</li>
+        <li><a href="/services/factory-camera-counting/">Factory camera counting</a>: how camera counting works on a factory line, and the single-camera pilot.</li>
         <li><a href="/projects/bgliin-ai">BGLIIN.AI</a>: ten cameras, one batched YOLOv8 model, line-crossing counts against hourly targets.</li>
         <li><a href="/projects/visioncount-multi-model">VisionCount Multi-Model</a>: a separate YOLOv8 model for each RTSP camera, logged to CSV and charted in Streamlit.</li>
         <li><a href="/articles/multi-camera-monitoring">How to design a multi-camera YOLOv8 monitoring pipeline</a>: capture, inference and streaming kept apart, and what a count should mean.</li>
@@ -155,6 +156,8 @@
         <li><a href="/projects/tcs-power-bi-stock-analysis">TCS stock analysis in Power BI</a>: six years of NSE-format daily prices, and why summing prices distorts trends.</li>
         <li><a href="/projects/ai-data-analyst-agent">AI Data Analyst Agent</a>: a Streamlit workflow that keeps calculations separate from AI-written explanations.</li>
         <li><a href="/articles/auditable-portfolio-calculations">How to make portfolio calculations auditable</a>: provenance, stated conventions and reconciliation checks.</li>
+        <li><a href="/articles/power-bi-indian-digit-grouping-and-summed-prices">Indian digit grouping and summed prices in Power BI</a>: three data fixes behind the TCS report, with the numbers.</li>
+        <li><a href="/articles/power-bi-project-cost-india">What does a Power BI project cost in India?</a>: the typical range and what moves a project within it.</li>
       </ul>
     </div>
   </section>
@@ -168,6 +171,8 @@
       <ul class="audience-list">
         <li><a href="/services/#full-stack-web-apps">Full-stack web application services</a>: Django REST and Angular apps, with typical budgets.</li>
         <li><a href="/projects/personal-wealth-monitoring">Personal Wealth Monitoring System</a>: a family investment tracker with role and family scoping, duplicate-safe imports and FIFO tax reports.</li>
+        <li><a href="/articles/django-rest-framework-family-scoped-access">Family-scoped access control in Django REST Framework</a>: roles, server-side scope and the tests behind them.</li>
+        <li><a href="/articles/duplicate-safe-data-imports">Duplicate-safe data imports and validation</a>: row fingerprints, a database constraint and safe corrections.</li>
         <li><a href="/services/3d-scroll-websites/">3D scroll-led websites</a>: content-first pages with an optional Three.js layer.</li>
       </ul>
     </div>
@@ -194,5 +199,6 @@
 <a class="to-top" href="#main-content" aria-label="Back to top"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></a>
 <button class="mode-toggle" id="modeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">DARK</button>
 <script type="module" src="/assets/js/theme-toggle.js"></script>
+<script type="module" src="/assets/js/contact-links.js"></script>
 </body>
 </html>

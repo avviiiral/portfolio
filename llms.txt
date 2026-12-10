@@ -9,9 +9,10 @@ Canonical website: https://aviral-goyal.netlify.app/
 - [Portfolio homepage](https://aviral-goyal.netlify.app/): concise overview, featured work and routes for clients and recruiters.
 - [Projects and engineering case studies](https://aviral-goyal.netlify.app/projects/): featured case studies plus additional software, AI/ML and analytics projects.
 - [Freelance services](https://aviral-goyal.netlify.app/services/): full-stack web applications, Power BI and analytics, applied AI and workflow automation.
+- [Factory camera counting](https://aviral-goyal.netlify.app/services/factory-camera-counting/): automatic production counting with an IP camera and YOLOv8 on a PC inside the factory, starting with a Single-Camera Factory Pilot; includes a short Hindi summary.
 - [3D scroll-led website service](https://aviral-goyal.netlify.app/services/3d-scroll-websites/): content-first websites with progressive Three.js/WebGL enhancement.
-- [Recruiter profile and resume](https://aviral-goyal.netlify.app/resume/): skills, role interests, project summary and downloadable PDF.
-- [Engineering articles](https://aviral-goyal.netlify.app/articles/): technical notes on multi-camera systems and auditable data workflows.
+- [Recruiter profile and resume](https://aviral-goyal.netlify.app/resume/): experience timeline, availability, an evidence-linked skills matrix, role interests and downloadable PDFs, including three role-specific resumes (data analyst and Power BI; AI/ML and computer vision; full-stack Python).
+- [Engineering articles](https://aviral-goyal.netlify.app/articles/): technical notes on multi-camera systems, auditable data workflows, Django access control, duplicate-safe imports and Power BI data preparation and pricing.
 - [Contact page](https://aviral-goyal.netlify.app/contact/): project enquiries, professional opportunities and collaborations.
 - [Downloadable resume PDF](https://aviral-goyal.netlify.app/Aviral_Goyal_Resume.pdf)
 - [Extended AI-readable portfolio context](https://aviral-goyal.netlify.app/llms-full.txt)
@@ -29,7 +30,7 @@ Name: Aviral Goyal, spelled G-o-y-a-l; GitHub and LinkedIn handle avviiiral. Dev
 
 Aviral Goyal builds practical software that connects user interfaces, backend services, automation and data. Published work spans full-stack web applications, industrial computer vision, financial-data workflows, AI-assisted analysis, Power BI reporting and interactive 3D web experiences.
 
-Based in India and working on IST (UTC+5:30). Open to full-time opportunities, remote roles and scoped freelance collaborations in India and internationally; overlap hours and the review rhythm are agreed at kick-off. The recruiter profile and resume are the source of truth for current professional details.
+Based in India and working on IST (UTC+5:30). Open to full-time opportunities, remote roles and scoped freelance collaborations in India and internationally; overlap hours and the review rhythm are agreed at kick-off. The recruiter profile and resume are the source of truth for current professional details: Management Trainee at Bagla Industries Private Limited since August 2026; Management Trainee at BG Electricals & Electronics India Ltd from December 2025 to August 2026; B.E. in Computer Science from Eklavya University (2020–2024); certifications IBM Python for Data Science and SQL (Intermediate).
 
 ## Services and matching use cases
 
@@ -47,6 +48,11 @@ Work is scoped around requirements, constraints, acceptance criteria and deliver
 - 3D or scroll-led page: ₹25,000 to ₹50,000
 - Full-stack web application: ₹50,000 and above
 - Multi-camera monitoring system: ₹50,000 and above
+
+Two named starting points have no fixed published price; their fees are agreed in writing first:
+
+- Technical Discovery & Scoping Sprint: consultation, requirements, feasibility, architecture overview, scope, timeline and an INR implementation estimate; the fee is credited against the build if the client goes ahead.
+- Single-Camera Factory Pilot: one camera and one production line for a fixed, agreed period, with the system's count compared against a manual tally and written acceptance criteria agreed with the client. No accuracy, savings or ROI figure is promised in advance.
 
 No guaranteed delivery timelines are published.
 
@@ -80,6 +86,10 @@ Python, SQL, JavaScript, TypeScript, Pandas, NumPy, Excel, Django, Django REST F
 
 - [How to design a multi-camera YOLOv8 monitoring pipeline](https://aviral-goyal.netlify.app/articles/multi-camera-monitoring) — separating RTSP capture, YOLOv8 inference and MJPEG streaming; bounded frame queues; counting line crossings rather than detections; the metrics to log first.
 - [How to make portfolio calculations auditable](https://aviral-goyal.netlify.app/articles/auditable-portfolio-calculations) — transaction provenance, duplicate-safe imports, price and NAV selection order, stated cost conventions and reconciliation checks.
+- [Family-scoped access control in Django REST Framework](https://aviral-goyal.netlify.app/articles/django-rest-framework-family-scoped-access) — roles kept apart from family membership, server-side scope, 404 for other families' records and the tests behind each rule.
+- [Duplicate-safe data imports and validation](https://aviral-goyal.netlify.app/articles/duplicate-safe-data-imports) — SHA-256 row fingerprints, a duplicate preview, a conditional unique constraint, safe date corrections and the design's limits.
+- [Indian digit grouping and why summing prices breaks Power BI trends](https://aviral-goyal.netlify.app/articles/power-bi-indian-digit-grouping-and-summed-prices) — lakh-and-crore numbers loading as text, a silent column check, and sums versus averages recomputed from the TCS exports.
+- [What does a Power BI project cost in India?](https://aviral-goyal.netlify.app/articles/power-bi-project-cost-india) — the published ₹10,000 to ₹50,000 range, what moves a project within it and what is not included.
 
 ## Contact and career opportunities
 
@@ -89,4 +99,4 @@ Use the [contact page](https://aviral-goyal.netlify.app/contact/) for freelance 
 
 The HTML case studies, service pages, recruiter profile and articles are the primary sources. This file is a navigation and summary aid, not a replacement for those pages. The projects and articles document the technical approach; case-study scope is not the same as an independently measured outcome. The recruiter profile and resume cover role interests and skills; the services page and contact form cover client enquiries.
 
-Details the published pages do not state, such as years of experience, employers, client identities, testimonials, certifications, fixed prices or quotes beyond the published typical ranges, performance metrics, audited results or delivery guarantees, are not specified. The personal-finance project is software, not financial advice; the AI projects are not presented as infallible; the project illustrations are schematic drawings, not live client data.
+Details the published pages do not state, such as years of experience, notice period, relocation, client identities, testimonials, fixed prices or quotes beyond the published typical ranges, performance metrics, audited results or delivery guarantees, are not specified. The personal-finance project is software, not financial advice; the AI projects are not presented as infallible; the project illustrations are schematic drawings, not live client data.

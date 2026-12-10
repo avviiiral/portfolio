@@ -36,7 +36,7 @@
 <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/portfolio-refresh.css">
 <link rel="stylesheet" href="/editorial.css">
-<link rel="stylesheet" href="/audience-pages.css?v=20261210">
+<link rel="stylesheet" href="/audience-pages.css?v=20261210-2">
 <link rel="stylesheet" href="/assets/css/page-scene.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -73,6 +73,7 @@ try { if (localStorage.getItem('theme') === 'dark') document.body.classList.add(
           <p id="page-summary">I'm Aviral Goyal, a developer working across Python, Django, Angular, AI/ML, computer vision and Power BI. I enjoy building practical software that connects interfaces, backend logic, automation and the data behind a product.</p>
           <div class="audience-actions">
             <a class="btn-primary" href="/Aviral_Goyal_Resume.pdf" download>Download PDF resume</a>
+            <a class="btn-secondary" href="#resume-versions">Role-specific resumes</a>
             <a class="btn-secondary" href="https://www.linkedin.com/in/avviiiral" target="_blank" rel="noopener noreferrer">View LinkedIn profile</a>
           </div>
           <div class="audience-tags" aria-label="Professional focus">
@@ -100,6 +101,65 @@ try { if (localStorage.getItem('theme') === 'dark') document.body.classList.add(
     </div>
   </section>
 
+
+  <section class="audience-section alt" id="experience" aria-labelledby="experience-heading">
+    <div class="container">
+      <div class="section-tag">Experience</div>
+      <h2 id="experience-heading">Experience and education</h2>
+      <p class="section-intro">Dates and responsibilities as they appear on the <a href="/Aviral_Goyal_Resume.pdf">PDF resume</a>. The camera-monitoring work is described in the <a href="/projects/bgliin-ai">BGLIIN.AI case study</a>; workplace dashboards are not published.</p>
+      <ol class="timeline">
+        <li>
+          <p class="timeline-dates"><time datetime="2026-08">August 2026</time> – present</p>
+          <div>
+            <h3 id="role-bagla">Management Trainee</h3>
+            <p class="timeline-org">Bagla Industries Private Limited</p>
+            <ul>
+              <li>Analyse operational and production data with Python, SQL and Power BI to support leadership decisions.</li>
+              <li>Contribute to real-time monitoring work across a 10-camera surveillance network on the production line.</li>
+              <li>Work with other teams to find workflow inefficiencies and propose data-backed improvements.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <p class="timeline-dates"><time datetime="2025-12">December 2025</time> – <time datetime="2026-08">August 2026</time></p>
+          <div>
+            <h3 id="role-bg-electricals">Management Trainee</h3>
+            <p class="timeline-org">BG Electricals &amp; Electronics India Ltd</p>
+            <ul>
+              <li>Built Power BI dashboards for production monitoring, downtime analysis and operational KPI tracking.</li>
+              <li>Automated manufacturing data analysis workflows with Python and SQL, reducing manual reporting effort.</li>
+              <li>Analysed uptime and downtime across production lines.</li>
+              <li>Helped develop AI-based monitoring for a real-time, 10-camera tracking initiative on the production line.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <p class="timeline-dates"><time datetime="2020-08">August 2020</time> – <time datetime="2024-08">August 2024</time></p>
+          <div>
+            <h3 id="education-be">Bachelor of Engineering, Computer Science</h3>
+            <p class="timeline-org">Eklavya University</p>
+          </div>
+        </li>
+      </ol>
+      <p class="service-detail-link timeline-certs">Certifications: IBM Python for Data Science; SQL (Intermediate).</p>
+    </div>
+  </section>
+
+  <section class="audience-section" id="availability" aria-labelledby="availability-heading">
+    <div class="container">
+      <div class="section-tag">Availability</div>
+      <h2 id="availability-heading">Location and working arrangement</h2>
+      <dl class="fact-list">
+        <div><dt>Location</dt><dd>Indore, Madhya Pradesh, India (IST, UTC+5:30)</dd></div>
+        <div><dt>Open to</dt><dd>Full-time roles and freelance projects</dd></div>
+        <div><dt>Working arrangement</dt><dd>Remote, with teams in India and other countries</dd></div>
+        <div><dt>Current role</dt><dd>Management Trainee, Bagla Industries</dd></div>
+        <div><dt>Last updated</dt><dd><time datetime="2026-12-10">10 December 2026</time></dd></div>
+      </dl>
+      <p class="service-detail-link">For notice period, on-site or hybrid arrangements and relocation, <a class="text-link" href="mailto:aviralgoyal739@gmail.com?subject=Role%20availability">email me about the specific role</a>.</p>
+    </div>
+  </section>
+
   <section class="audience-section alt" aria-labelledby="skills-heading">
     <div class="container">
       <div class="section-tag">Technical toolkit</div>
@@ -122,6 +182,27 @@ try { if (localStorage.getItem('theme') === 'dark') document.body.classList.add(
         <div class="audience-skill-group" data-scene-link="ai" data-scene-for="toolkit-plate"><h3 id="ai-computer-vision">AI and computer vision</h3><p>Machine learning, TensorFlow/Keras, scikit-learn, YOLOv8 and OpenCV.</p></div>
         <div class="audience-skill-group" data-scene-link="analytics" data-scene-for="toolkit-plate"><h3 id="analytics-delivery">Analytics and delivery</h3><p>Power BI, DAX, Matplotlib, Docker, Git and Linux.</p></div>
       </div>
+      <h3 id="skills-evidence">Skills, with the evidence behind each</h3>
+      <p class="section-intro">No percentages: each level is tied to work you can open. <strong>Confident</strong> means used across several published projects or in day-to-day work. <strong>Working knowledge</strong> means used in one published project, or the public evidence is narrower than the work. <strong>Learning</strong> means practice repositories only.</p>
+      <div class="pricing-table-wrap">
+        <table class="pricing-table skills-matrix">
+          <caption>Skills matrix. Every row links to a case study, article or repository.</caption>
+          <thead><tr><th scope="col">Skill</th><th scope="col">Level</th><th scope="col">Evidence</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Python</th><td data-label="Level">Confident</td><td data-label="Evidence"><a href="/projects/bgliin-ai">BGLIIN.AI</a>, <a href="/projects/visioncount-multi-model">VisionCount</a> and <a href="/projects/personal-wealth-monitoring">PWMS</a>, each with public code</td></tr>
+            <tr><th scope="row">Pandas and NumPy</th><td data-label="Level">Confident</td><td data-label="Evidence"><a href="/projects/tcs-power-bi-stock-analysis#data-preparation">TCS data preparation</a>, the <a href="/articles/duplicate-safe-data-imports">PWMS import pipeline</a>, VisionCount count analytics</td></tr>
+            <tr><th scope="row">Django and Django REST Framework</th><td data-label="Level">Confident</td><td data-label="Evidence"><a href="/articles/django-rest-framework-family-scoped-access">Family-scoped access in PWMS</a> and the <a href="/projects/bgliin-ai#pipeline">BGLIIN.AI API</a></td></tr>
+            <tr><th scope="row">Angular and TypeScript</th><td data-label="Level">Confident</td><td data-label="Evidence">Frontends of <a href="https://github.com/avviiiral/Personal_Wealth_Monitoring_System" target="_blank" rel="noopener noreferrer">PWMS</a> and <a href="https://github.com/avviiiral/bgliin.ai" target="_blank" rel="noopener noreferrer">BGLIIN.AI</a></td></tr>
+            <tr><th scope="row">YOLOv8 and OpenCV</th><td data-label="Level">Confident</td><td data-label="Evidence"><a href="/projects/bgliin-ai#model-card">BGLIIN.AI model card</a>, <a href="/projects/visioncount-multi-model#model-card">VisionCount model card</a>, <a href="/articles/multi-camera-monitoring">multi-camera pipeline article</a></td></tr>
+            <tr><th scope="row">Power BI</th><td data-label="Level">Confident</td><td data-label="Evidence"><a href="/projects/tcs-power-bi-stock-analysis">TCS report</a> and production dashboards in both roles above (not published)</td></tr>
+            <tr><th scope="row">DAX and Power Query</th><td data-label="Level">Working knowledge</td><td data-label="Evidence">The published <a href="/projects/tcs-power-bi-stock-analysis#pbix-evidence">TCS report uses built-in aggregations</a>; its named measures are planned for version two</td></tr>
+            <tr><th scope="row">SQL and PostgreSQL</th><td data-label="Level">Working knowledge</td><td data-label="Evidence">PWMS runs on PostgreSQL or SQLite with database-level <a href="/articles/duplicate-safe-data-imports#constraint">unique constraints</a>; SQL (Intermediate) certificate</td></tr>
+            <tr><th scope="row">PyTorch with CUDA</th><td data-label="Level">Working knowledge</td><td data-label="Evidence">BGLIIN.AI runs batched YOLOv8 inference on a CUDA GPU</td></tr>
+            <tr><th scope="row">Streamlit</th><td data-label="Level">Working knowledge</td><td data-label="Evidence"><a href="/projects/visioncount-multi-model">VisionCount</a> and the <a href="/projects/ai-data-analyst-agent">AI Data Analyst Agent</a></td></tr>
+            <tr><th scope="row">scikit-learn, TensorFlow and Keras</th><td data-label="Level">Learning</td><td data-label="Evidence">Practice repositories such as <a href="https://github.com/avviiiral/Plant-Disease-Prediction-with-CNN" target="_blank" rel="noopener noreferrer">plant disease prediction with a CNN</a></td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
 
@@ -142,7 +223,33 @@ try { if (localStorage.getItem('theme') === 'dark') document.body.classList.add(
     </div>
   </section>
 
-  <section class="audience-section alt" aria-labelledby="work-heading">
+
+  <section class="audience-section alt" id="resume-versions" aria-labelledby="resume-versions-heading">
+    <div class="container">
+      <div class="section-tag">Resumes</div>
+      <h2 id="resume-versions-heading">Choose the resume for the role</h2>
+      <p class="section-intro">Three single-column versions of the same facts, each ordered for one kind of role. They read cleanly in applicant tracking systems and print on A4. The <a href="/Aviral_Goyal_Resume.pdf" download>original combined resume</a> is still available.</p>
+      <div class="audience-grid">
+        <article class="audience-card">
+          <h3 id="resume-data">Data Analyst and Power BI Developer</h3>
+          <p>Power BI dashboards, KPI reporting and Python and SQL automation, led by the manufacturing analytics work.</p>
+          <p class="resume-version-links"><a class="text-link" href="/resume/Aviral_Goyal_Data_Analyst_Power_BI_Resume.pdf" download>Download PDF</a><a class="text-link" href="/resume/data-analyst-power-bi/">View and print</a></p>
+        </article>
+        <article class="audience-card">
+          <h3 id="resume-ai">AI/ML and Computer Vision Engineer</h3>
+          <p>YOLOv8 and OpenCV camera pipelines, batched GPU inference and counting logic, led by BGLIIN.AI.</p>
+          <p class="resume-version-links"><a class="text-link" href="/resume/Aviral_Goyal_AI_ML_Computer_Vision_Resume.pdf" download>Download PDF</a><a class="text-link" href="/resume/ai-ml-computer-vision/">View and print</a></p>
+        </article>
+        <article class="audience-card">
+          <h3 id="resume-fullstack">Full-Stack Python Developer</h3>
+          <p>Django REST Framework and Angular applications with tested permissions and imports, led by PWMS.</p>
+          <p class="resume-version-links"><a class="text-link" href="/resume/Aviral_Goyal_Full_Stack_Python_Resume.pdf" download>Download PDF</a><a class="text-link" href="/resume/full-stack-python/">View and print</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="audience-section" aria-labelledby="work-heading">
     <div class="container">
       <div class="section-tag">Selected work</div>
       <h2 id="work-heading">Project case studies</h2>
@@ -182,7 +289,7 @@ try { if (localStorage.getItem('theme') === 'dark') document.body.classList.add(
     </div>
   </section>
 
-  <section class="audience-section page-faq" id="faq" aria-labelledby="faq-heading">
+  <section class="audience-section alt page-faq" id="faq" aria-labelledby="faq-heading">
     <div class="container">
       <div class="section-tag">Questions from hiring teams</div>
       <h2 id="faq-heading">Frequently asked questions</h2>
@@ -211,7 +318,7 @@ try { if (localStorage.getItem('theme') === 'dark') document.body.classList.add(
     </div>
   </section>
 
-  <section class="audience-section alt" aria-label="Recruiter contact">
+  <section class="audience-section" aria-label="Recruiter contact">
     <div class="container">
       <div class="audience-cta">
         <div><h2 id="let-discuss-role-or-collaboration">Let's discuss a role or collaboration.</h2><p>For opportunities, project discussions or technical questions, contact me by email or connect through LinkedIn.</p></div>
@@ -233,5 +340,6 @@ try { if (localStorage.getItem('theme') === 'dark') document.body.classList.add(
 <button class="mode-toggle" id="modeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">DARK</button>
 <script type="module" src="/assets/js/theme-toggle.js"></script>
 <script type="module" src="/assets/js/page-scene.js"></script>
+<script type="module" src="/assets/js/contact-links.js"></script>
 </body>
 </html>
