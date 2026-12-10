@@ -493,6 +493,36 @@ try {
 <h2 id="report-design">How is the report built?</h2>
 <p class="answer-lead">One table and Power BI’s automatic date hierarchy, with no separate date table. Year, quarter, month and day columns are derived from the trading date, and the visuals use Power BI’s built-in aggregations rather than named DAX measures: averages on the overview page, sums on the trend and table pages. That kept version one quick to build.</p>
 
+<h2 id="pbix-evidence">What does the published .pbix file contain?</h2>
+<p class="answer-lead">One table, Combined_TCS_Stock_Data, with no relationships, and no visual uses a named DAX measure. The report layout inside the published .pbix file lists every visual and its aggregation: the overview cards and yearly charts average the price columns, while the four trend charts and the daily table sum them. That split explains the misleading dips.</p>
+<div class="compare-table-wrap">
+<table class="compare-table">
+<caption>Every visual in the published report, read from the .pbix layout. Column names, including Quater, are as they appear in the file.</caption>
+<thead><tr><th scope="col">Page</th><th scope="col">Visual</th><th scope="col">Fields</th><th scope="col">Aggregation</th></tr></thead>
+<tbody>
+<tr><th scope="row">TCS (overview)</th><td>Four KPI cards</td><td>OPEN, CLOSE, HIGH, LOW</td><td>Average</td></tr>
+<tr><th scope="row">TCS (overview)</th><td>Two range sliders</td><td>Year, Quater</td><td>None (filters)</td></tr>
+<tr><th scope="row">TCS (overview)</th><td>Column and bar chart by year</td><td>OPEN and CLOSE; LOW and HIGH</td><td>Average</td></tr>
+<tr><th scope="row">Line Chart</th><td>Four line charts by DAY, Month, Quater and Year</td><td>OPEN, CLOSE, HIGH, LOW</td><td>Sum</td></tr>
+<tr><th scope="row">Table</th><td>Stock table on the automatic date hierarchy</td><td>OPEN, CLOSE, HIGH, LOW</td><td>Sum</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="methodology">How the figures on this page were checked</h3>
+<p>The counts and dips quoted here were recomputed from the six CSV files in the repository with Pandas, after removing the Indian digit grouping from the price columns:</p>
+<ul>
+<li>1,493 rows and 1,490 distinct trading days; the repeats are 11 February 2021, 11 February 2022 and 11 February 2025.</li>
+<li>2026 has 28 trading days. Summed closing prices fall from 8,47,561.35 in 2025 to 88,338.70, about 90%, while the average close falls 6.9%, from 3,390.25 to 3,154.95.</li>
+<li>Day 31 appears 27 times against 45 for day 30, so its summed close is 40% lower; its average close is 0.6% higher.</li>
+</ul>
+<p>The full reasoning, with the Pandas checks, is in <a href="/articles/power-bi-indian-digit-grouping-and-summed-prices">Indian digit grouping and why summing prices breaks Power BI trends</a>.</p>
+<div class="panel"><h3 id="proposed-measures">Proposed measures for version 2</h3><p>Not in the published file. Named measures make each visual’s rule visible and reusable, after the three repeated days are removed in Power Query:</p>
+<pre tabindex="0"><code>Average Close = AVERAGE ( Combined_TCS_Stock_Data[CLOSE] )
+Trading Days  = DISTINCTCOUNT ( Combined_TCS_Stock_Data[DATE] )
+Daily Range   = AVERAGEX ( Combined_TCS_Stock_Data,
+                    Combined_TCS_Stock_Data[HIGH] - Combined_TCS_Stock_Data[LOW] )
+Total Volume  = SUM ( Combined_TCS_Stock_Data[VOLUME] )</code></pre></div>
+
 <h2 id="version-2">What would I change in version 2?</h2>
 <p class="answer-lead">Replace the sums on the trend page with averages or explicit DAX measures. Summing prices makes any bucket with fewer trading days look like a fall: day 31 exists in only seven months, and 2026 has 28 trading days against about 249 in a full year. Then add a date table and remove the duplicate rows.</p>
 <ul>
@@ -504,6 +534,8 @@ try {
 
 <h2 id="related">Related reading</h2>
 <ul>
+<li><a href="/articles/power-bi-indian-digit-grouping-and-summed-prices">Indian digit grouping and why summing prices breaks Power BI trends</a></li>
+<li><a href="/articles/power-bi-project-cost-india">What does a Power BI project cost in India?</a></li>
 <li><a href="/articles/auditable-portfolio-calculations">How to make portfolio calculations auditable</a></li>
 <li><a href="/projects/personal-wealth-monitoring">Personal Wealth Monitoring System: investment tracking in Django and Angular</a></li>
 <li><a href="/projects/ai-data-analyst-agent">AI Data Analyst Agent: exploring a dataset in Python and Streamlit</a></li>
@@ -546,4 +578,5 @@ try {
 </script>
 <script type="module" src="/assets/js/page-scene.js"></script>
 <script type="module" src="/assets/js/enquiry-bar.js"></script>
+<script type="module" src="/assets/js/contact-links.js"></script>
 </body></html>

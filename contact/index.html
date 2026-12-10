@@ -36,7 +36,7 @@
 <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/portfolio-refresh.css">
 <link rel="stylesheet" href="/editorial.css">
-<link rel="stylesheet" href="/audience-pages.css?v=20261210">
+<link rel="stylesheet" href="/audience-pages.css?v=20261210-2">
 <link rel="stylesheet" href="/assets/css/page-scene.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -90,6 +90,87 @@
       <h2 id="have-project-mind" class="section-h2">Have a Project in Mind?</h2>
       <p class="section-sub">Share what you are trying to build—website, web app, dashboard, or AI workflow—and let's discuss the next step.</p>
     </div>
+
+    <details class="scoping-estimate" data-scoping hidden>
+      <summary>Want an indicative estimate first? Answer seven short questions.</summary>
+      <form class="scoping-form" data-scoping-form aria-describedby="scoping-note">
+        <p class="scoping-note" id="scoping-note">The estimate comes from the typical budgets on the <a href="/services/#pricing">services page</a>. It is indicative, not a quote: the price is agreed in writing after scoping. Nothing is sent until you submit the contact form.</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="scope-category">Project category</label>
+            <select id="scope-category" name="category" class="form-input" required>
+              <option value="">Choose a category</option>
+              <option value="fix">Fix or feature for an app you already run</option>
+              <option value="website">Business website</option>
+              <option value="dashboard">Power BI dashboard</option>
+              <option value="cv">Computer vision proof of concept</option>
+              <option value="3d">3D or scroll-led page</option>
+              <option value="app">Full-stack web application</option>
+              <option value="multicam">Multi-camera monitoring system</option>
+              <option value="unsure">Not sure yet</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="scope-budget">Budget range</label>
+            <select id="scope-budget" name="budget" class="form-input">
+              <option value="">Prefer to discuss</option>
+              <option>Under ₹10,000</option>
+              <option>₹10,000–₹25,000</option>
+              <option>₹25,000–₹50,000</option>
+              <option>₹50,000+</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="scope-problem">Main problem</label>
+          <textarea id="scope-problem" name="problem" class="form-textarea scoping-textarea" placeholder="What takes too long, goes wrong or is missing today?"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="scope-features">Expected features</label>
+          <textarea id="scope-features" name="features" class="form-textarea scoping-textarea" placeholder="The few things the first version must do."></textarea>
+        </div>
+        <fieldset class="scoping-integrations">
+          <legend class="form-label">Integrations needed</legend>
+          <label><input type="checkbox" name="integrations" value="Excel or CSV files"> Excel or CSV files</label>
+          <label><input type="checkbox" name="integrations" value="An existing database or API"> An existing database or API</label>
+          <label><input type="checkbox" name="integrations" value="IP cameras or PLCs"> IP cameras or PLCs</label>
+          <label><input type="checkbox" name="integrations" value="Logins or user roles"> Logins or user roles</label>
+          <label><input type="checkbox" name="integrations" value="Payments or another third-party service"> Payments or another third-party service</label>
+        </fieldset>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="scope-timeline">Timeline</label>
+            <select id="scope-timeline" name="timeline" class="form-input">
+              <option value="">Flexible / not decided</option>
+              <option>Within 1 week</option>
+              <option>Within 2–4 weeks</option>
+              <option>Within 1–2 months</option>
+              <option>Longer-term / ongoing</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="scope-deployment">Where should it run?</label>
+            <select id="scope-deployment" name="deployment" class="form-input">
+              <option value="">Not sure</option>
+              <option>On our own computer or server (on-premise)</option>
+              <option>Cloud hosting we already use</option>
+              <option>Hosting you set up for us</option>
+            </select>
+          </div>
+        </div>
+        <fieldset class="scoping-currency">
+          <legend class="form-label">Show the estimate in</legend>
+          <label><input type="radio" name="currency" value="INR" checked> Indian rupees</label>
+          <label><input type="radio" name="currency" value="USD"> Indian rupees and US dollars</label>
+        </fieldset>
+        <button type="submit" class="form-submit">Show the indicative estimate</button>
+        <div class="scoping-result" data-scoping-result aria-live="polite" hidden>
+          <p class="scoping-range" data-scoping-range></p>
+          <p class="scoping-detail" data-scoping-detail></p>
+          <button type="button" class="btn-secondary scoping-apply" data-scoping-apply>Copy my answers into the message form</button>
+        </div>
+      </form>
+    </details>
 
     <div class="contact-grid">
 
@@ -312,5 +393,7 @@
 <script type="module" src="/assets/js/contact-page.js"></script>
 <script type="module" src="/assets/js/page-scene.js"></script>
 <script type="module" src="/assets/js/enquiry-context.js"></script>
+<script type="module" src="/assets/js/scoping-estimate.js"></script>
+<script type="module" src="/assets/js/contact-links.js"></script>
 </body>
 </html>

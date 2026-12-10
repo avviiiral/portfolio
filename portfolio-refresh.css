@@ -456,35 +456,6 @@ body {
 .skill-name {
   font-weight:500
 }
-.skill-pct {
-  color:var(--text3);
-  font-family:"DM Mono",monospace;
-  font-size:.75rem
-}
-.skill-bar {
-  height:4px;
-  background:rgba(255,255,255,0.06);
-  border-radius:100px;
-  overflow:hidden
-}
-.skill-fill {
-  height:100%;
-  border-radius:100px;
-  width:0;
-  transition:width 1.5s cubic-bezier(.4,0,.2,1)
-}
-.skill-fill.blue {
-  background:linear-gradient(90deg,#3b82f6,#8b5cf6)
-}
-.skill-fill.cyan {
-  background:linear-gradient(90deg,#06b6d4,#3b82f6)
-}
-.skill-fill.purple {
-  background:linear-gradient(90deg,#8b5cf6,#ec4899)
-}
-.skill-fill.green {
-  background:linear-gradient(90deg,#10b981,#06b6d4)
-}
 /* Projects */#projects {
   padding:6rem 0
 }
@@ -1270,10 +1241,6 @@ section:not(#hero) {
 }
 .skill-desc,.service-desc,.vision-text {
   color:var(--text2)
-}
-.skill-fill {
-  background:linear-gradient(90deg,#a5b9d5,#9edbd7);
-  box-shadow:none
 }
 .projects-header {
   margin-bottom:2rem

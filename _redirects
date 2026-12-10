@@ -16,6 +16,11 @@
 /projects/tcs-power-bi-stock-analysis.html /projects/tcs-power-bi-stock-analysis 301
 /articles/multi-camera-monitoring.html /articles/multi-camera-monitoring 301
 /articles/auditable-portfolio-calculations.html /articles/auditable-portfolio-calculations 301
+/articles/django-rest-framework-family-scoped-access.html /articles/django-rest-framework-family-scoped-access 301
+/articles/duplicate-safe-data-imports.html /articles/duplicate-safe-data-imports 301
+/articles/power-bi-indian-digit-grouping-and-summed-prices.html /articles/power-bi-indian-digit-grouping-and-summed-prices 301
+/articles/power-bi-project-cost-india.html /articles/power-bi-project-cost-india 301
+/services/factory-camera-counting/index.html /services/factory-camera-counting/ 301
 
 # publish = "." also serves repository-only files; answer 404 so they are not crawled or indexed.
 /README.md              /404.html   404!

@@ -590,6 +590,11 @@ def main() -> int:
         ("/projects/ai-data-analyst-agent.html", "/projects/ai-data-analyst-agent", "301"),
         ("/articles/multi-camera-monitoring.html", "/articles/multi-camera-monitoring", "301"),
         ("/articles/auditable-portfolio-calculations.html", "/articles/auditable-portfolio-calculations", "301"),
+        ("/articles/django-rest-framework-family-scoped-access.html", "/articles/django-rest-framework-family-scoped-access", "301"),
+        ("/articles/duplicate-safe-data-imports.html", "/articles/duplicate-safe-data-imports", "301"),
+        ("/articles/power-bi-indian-digit-grouping-and-summed-prices.html", "/articles/power-bi-indian-digit-grouping-and-summed-prices", "301"),
+        ("/articles/power-bi-project-cost-india.html", "/articles/power-bi-project-cost-india", "301"),
+        ("/services/factory-camera-counting/index.html", "/services/factory-camera-counting/", "301"),
     }
     if not redirects_file.is_file():
         errors.append("_redirects not found")
@@ -603,7 +608,8 @@ def main() -> int:
             errors.append(f"_redirects: missing permanent redirect {source} -> {target} ({code})")
 
     # Audience pages SAGE audits as answer sources: FAQ = schema, author, dates, breadcrumb, heading ids.
-    for rel in ("resume/index.html", "projects/index.html", "services/index.html", "articles/index.html", "contact/index.html"):
+    for rel in ("resume/index.html", "projects/index.html", "services/index.html", "articles/index.html", "contact/index.html",
+                "services/factory-camera-counting/index.html"):
         page = ROOT / rel
         if page.is_file():
             errors += check_answer_page(rel, read_file(page))
@@ -649,7 +655,8 @@ def main() -> int:
         if not modified or f'Last updated <time datetime="{modified.group(1)}">' not in privacy_source:
             errors.append("privacy/index.html: the visible 'Last updated' <time> must match WebPage dateModified")
     for rel in ("index.html", "contact/index.html", "projects/index.html", "services/index.html",
-                "services/3d-scroll-websites/index.html", "resume/index.html", "articles/index.html"):
+                "services/3d-scroll-websites/index.html", "services/factory-camera-counting/index.html",
+                "resume/index.html", "articles/index.html"):
         page = ROOT / rel
         if page.is_file() and 'href="/privacy/"' not in read_file(page):
             errors.append(f"{rel}: footer is missing the link to the privacy notice")
@@ -753,6 +760,7 @@ def main() -> int:
         "projects/tcs-power-bi-stock-analysis.html": "tcs",
         "services/index.html": "services",
         "services/3d-scroll-websites/index.html": "web3d",
+        "services/factory-camera-counting/index.html": "bgliin",
         "resume/index.html": "skills",
         "articles/index.html": "articles",
         "articles/multi-camera-monitoring.html": "multicam",

@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtm.js) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TT9Q7MHF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- End Google tag -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f3ee">
+<title>Indian Digit Grouping and Summed Prices in Power BI Trends</title>
+<meta name="description" content="Lessons from six NSE exports of TCS prices: lakh and crore digit grouping arrives as text, a case-sensitive column check, and why summed prices fake a fall.">
+<meta name="robots" content="index,follow">
+<meta name="author" content="Aviral Goyal">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://aviral-goyal.netlify.app/articles/power-bi-indian-digit-grouping-and-summed-prices">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-10">
+<meta property="article:modified_time" content="2026-12-10"><meta property="og:title" content="Indian Digit Grouping and Why Summing Prices Breaks Power BI Trends"><meta property="og:description" content="Lessons from six NSE exports of TCS prices: lakh and crore digit grouping arrives as text, a case-sensitive column check, and why summed prices fake a fall."><meta property="og:url" content="https://aviral-goyal.netlify.app/articles/power-bi-indian-digit-grouping-and-summed-prices">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Indian Digit Grouping and Why Summing Prices Breaks Power BI Trends">
+<meta name="twitter:description" content="Lessons from six NSE exports of TCS prices: lakh and crore digit grouping arrives as text, a case-sensitive column check, and why summed prices fake a fall.">
+<meta property="og:site_name" content="Aviral Goyal">
+<meta property="og:image" content="https://aviral-goyal.netlify.app/assets/social/powerbi-data.jpg">
+<meta property="og:image:alt" content="Power BI data preparation article card with a drawing of six exports combined into one report">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://aviral-goyal.netlify.app/assets/social/powerbi-data.jpg">
+<style>:root {
+  color-scheme:dark;
+  --bg:#080a0f;
+  --surface:#10151f;
+  --border:#252d3b;
+  --text:#f3f5f8;
+  --muted:#a7b0bf;
+  --cyan:#9edbd7
+}
+* {
+  box-sizing:border-box
+}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font:16px/1.8 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif
+}
+main {
+  max-width:860px;
+  margin:auto;
+  padding:clamp(28px,7vw,76px) 22px 90px
+}
+.back {
+  display:inline-block;
+  border:1px solid var(--border);
+  border-radius:999px;
+  padding:8px 14px;
+  color:var(--text);
+  text-decoration:none;
+  font-weight:650
+}
+.eyebrow {
+  font:600 .72rem/1.4 ui-monospace,monospace;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--cyan);
+  margin-top:3.5rem
+}
+h1 {
+  font-size:clamp(2.5rem,7vw,4.5rem);
+  line-height:1.04;
+  letter-spacing:-.055em;
+  margin:.8rem 0 1.2rem
+}
+h2 {
+  font-size:1.5rem;
+  letter-spacing:-.03em;
+  margin:2.6rem 0 .6rem
+}
+p,li {
+  color:var(--muted)
+}
+.lead {
+  font-size:1.18rem;
+  max-width:740px
+}
+a {
+  color:var(--cyan);
+  text-underline-offset:4px
+}
+.callout {
+  margin:1.6rem 0;
+  padding:1.2rem 1.3rem;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px
+}
+footer {
+  margin-top:4rem;
+  border-top:1px solid var(--border);
+  padding-top:1.4rem;
+  font-size:.85rem
+}
+@media(prefers-reduced-motion:reduce) {
+  * {
+    scroll-behavior:auto!important;
+    animation:none!important;
+    transition:none!important
+  }
+}
+
+/* Phase 1: readable article layout on narrow screens. */
+main {
+  width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+pre,
+table,
+figure {
+  max-width: 100%;
+}
+pre {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+img,
+svg,
+video {
+  max-width: 100%;
+  height: auto;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 640px) {
+  main {
+    padding: 28px 16px 52px;
+  }
+  h1 {
+    font-size: clamp(2rem, 9vw, 3.25rem);
+  }
+  h2 {
+    font-size: clamp(1.3rem, 5.5vw, 1.8rem);
+  }
+  pre {
+    font-size: .82rem;
+  }
+}
+
+</style>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://aviral-goyal.netlify.app/articles/power-bi-indian-digit-grouping-and-summed-prices#article",
+   "headline": "Indian digit grouping, and why summing prices breaks Power BI trends",
+   "description": "Lessons from six NSE exports of TCS prices: lakh and crore digit grouping arrives as text, a case-sensitive column check, and why summed prices fake a fall.",
+   "url": "https://aviral-goyal.netlify.app/articles/power-bi-indian-digit-grouping-and-summed-prices",
+   "mainEntityOfPage": "https://aviral-goyal.netlify.app/articles/power-bi-indian-digit-grouping-and-summed-prices",
+   "image": "https://aviral-goyal.netlify.app/assets/social/powerbi-data.jpg",
+   "inLanguage": "en-IN",
+   "datePublished": "2026-12-10",
+   "dateModified": "2026-12-10",
+   "author": {
+    "@type": "Person",
+    "@id": "https://aviral-goyal.netlify.app/#person",
+    "name": "Aviral Goyal",
+    "url": "https://aviral-goyal.netlify.app/"
+   },
+   "publisher": {
+    "@id": "https://aviral-goyal.netlify.app/#person"
+   },
+   "isPartOf": {
+    "@id": "https://aviral-goyal.netlify.app/#website"
+   },
+   "articleSection": "Engineering notes"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://aviral-goyal.netlify.app/articles/power-bi-indian-digit-grouping-and-summed-prices#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://aviral-goyal.netlify.app/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Articles",
+     "item": "https://aviral-goyal.netlify.app/articles/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Indian digit grouping and summed prices",
+     "item": "https://aviral-goyal.netlify.app/articles/power-bi-indian-digit-grouping-and-summed-prices"
+    }
+   ]
+  }
+ ]
+}
+</script>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/case-study.css">
+</head>
+<body>
+<script>
+try {
+  if (localStorage.getItem("theme") === "dark") document.body.classList.add("dark");
+} catch (error) {}
+</script>
+<div class="reading-progress" aria-hidden="true"><span></span></div>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<button class="mode-toggle" id="modeToggle" type="button" title="Toggle theme" aria-label="Switch to dark theme" aria-pressed="false">DARK</button>
+<main id="main-content">
+<div class="crumbs" role="navigation" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/articles/">Articles</a></li><li><span aria-current="page">Indian digit grouping and summed prices</span></li></ol></div>
+<div class="eyebrow">Data analytics / Power BI</div>
+<h1 id="indian-digit-grouping-summed-prices">Indian digit grouping, and why summing prices breaks Power BI trends</h1>
+<p class="lead">My TCS stock report combines six yearly NSE quote exports into one Power BI report. The files looked clean. Three details still changed what the charts said: numbers written in lakhs and crores, a column check that silently did nothing, and trend charts that summed prices. Every figure below was recomputed from the CSV files in the project repository.</p>
+<p class="byline">By <a href="/#about">Aviral Goyal</a> · Published <time datetime="2026-12-10">10 December 2026</time> · Last updated <time datetime="2026-12-10">10 December 2026</time></p>
+
+<h2 id="indian-grouping">What is Indian digit grouping?</h2>
+<p class="answer-lead">A way of writing large numbers in lakhs and crores: the last three digits form one group, then the digits are grouped in twos. The traded value 3,73,28,84,248.70 in the NSE export is 3,732,884,248.70 in international grouping. The number is the same, but the commas mean Pandas reads the whole column as text.</p>
+<pre tabindex="0"><code>df = pd.read_csv(path)
+df["VALUE"].iloc[0]          # '3,73,28,84,248.70'  (a string)
+
+df = pd.read_csv(path, thousands=",")
+df["VALUE"].iloc[0]          # 3732884248.7         (a float)</code></pre>
+<p>Removing the commas is safe because they carry no meaning in either system; only the decimal point does. The same applies to the price columns, which arrive as text such as “3,215.00”. In Power Query the equivalent is to remove the comma before changing the column type, rather than relying on how a locale guesses the grouping.</p>
+
+<h2 id="silent-check">How can a combine script fail without an error?</h2>
+<p class="answer-lead">By checking for a column that is never there. The script converted and sorted dates only if it found a column called Date, but the NSE header is DATE in capitals. Python compares names exactly, so the condition was false, the dates stayed text and the file kept each year’s newest-first order, with no warning at all.</p>
+<pre tabindex="0"><code>if 'Date' in combined_df.columns:      # the header is 'DATE', so this never runs
+    combined_df['Date'] = pd.to_datetime(combined_df['Date'], errors='coerce')
+    combined_df = combined_df.sort_values("Date")</code></pre>
+<p>Two habits prevent this: normalise header names as soon as a file is read, and fail loudly when an expected column is missing instead of skipping the step. With the format given explicitly, <code>pd.to_datetime(df["DATE"], format="%d-%b-%Y")</code> parses every date in the six files.</p>
+
+<h2 id="summing-prices">Why does summing prices break a trend chart?</h2>
+<p class="answer-lead">A sum grows with the number of rows. A month with 23 trading days adds up 23 closing prices, so any bucket with fewer days looks like a fall even when prices rose. In the TCS report, 2026 holds only 28 trading days and day 31 exists in only seven months, so both dip on the trend page.</p>
+<div class="compare-table-wrap">
+<table class="compare-table">
+<caption>Closing price of TCS by calendar year, from the six exports (February 2020 to February 2026). Sums use Indian digit grouping.</caption>
+<thead><tr><th scope="col">Year</th><th scope="col">Rows</th><th scope="col">Sum of close</th><th scope="col">Average close</th></tr></thead>
+<tbody>
+<tr><th scope="row">2020</th><td>222</td><td>5,04,929.35</td><td>2,274.46</td></tr>
+<tr><th scope="row">2021</th><td>249</td><td>8,34,961.50</td><td>3,353.26</td></tr>
+<tr><th scope="row">2022</th><td>249</td><td>8,46,220.80</td><td>3,398.48</td></tr>
+<tr><th scope="row">2023</th><td>246</td><td>8,34,030.15</td><td>3,390.37</td></tr>
+<tr><th scope="row">2024</th><td>249</td><td>10,18,443.30</td><td>4,090.13</td></tr>
+<tr><th scope="row">2025</th><td>250</td><td>8,47,561.35</td><td>3,390.25</td></tr>
+<tr><th scope="row">2026</th><td>28</td><td>88,338.70</td><td>3,154.95</td></tr>
+</tbody>
+</table>
+</div>
+<p>On a summed chart, 2026 looks about 90% below 2025. The average close fell 6.9%. The day-of-month chart has the same problem: day 31 appears 27 times against 45 for day 30, so its summed close is 40% lower, while its average close is 0.6% higher. Rows in 2021, 2022 and 2025 include the repeated boundary days described below.</p>
+
+<h2 id="better-measure">How should the measure be written instead?</h2>
+<p class="answer-lead">Average prices over the trading days in each bucket, and keep sums for quantities that really add up, such as volume and traded value. In DAX that means AVERAGE for the close and a count of distinct dates beside it, so a reader can see when a point on the chart stands on only a few days.</p>
+<pre tabindex="0"><code>Average Close = AVERAGE ( Combined_TCS_Stock_Data[CLOSE] )
+Trading Days  = DISTINCTCOUNT ( Combined_TCS_Stock_Data[DATE] )
+Total Volume  = SUM ( Combined_TCS_Stock_Data[VOLUME] )</code></pre>
+<p>These measures are planned for version two of the report; the published file uses Power BI’s built-in aggregations, as the <a href="/projects/tcs-power-bi-stock-analysis#pbix-evidence">visual-by-visual table in the case study</a> shows.</p>
+
+<h2 id="duplicates">The three repeated days</h2>
+<p>Each yearly export runs from 11 February to the following 11 February, so the files overlap. The combined table has 1,493 rows but only 1,490 distinct dates: 11 February 2021, 2022 and 2025 appear twice. Averages barely move, but at day level a sum shows those days at twice their price, and total volume counts them twice. Removing duplicate dates, with <code>drop_duplicates("DATE")</code> in Pandas or Remove Duplicates on the date column in Power Query, belongs before the model is built.</p>
+
+<h2 id="checks">Checks worth running on any price dataset</h2>
+<ul>
+<li>Row count against the count of distinct dates.</li>
+<li>The type of every numeric column after loading, not only its first few values.</li>
+<li>The first and last date of every source file, to see overlaps and gaps.</li>
+<li>The number of rows behind each point on a chart, shown next to the chart while building it.</li>
+<li>For every price visual, whether it sums or averages, written down beside the visual.</li>
+</ul>
+<p><em>Data: NSE India historical quote exports for TCS equity shares, as published in the <a href="https://github.com/avviiiral/TCS-Stock-Market-Analysis-PowerBI" target="_blank" rel="noopener noreferrer">project repository</a>. Calculations were rerun with Pandas on 10 December 2026.</em></p>
+
+<h2 id="related">Related reading</h2>
+<ul>
+<li><a href="/projects/tcs-power-bi-stock-analysis">TCS stock analysis in Power BI case study</a></li>
+<li><a href="/articles/power-bi-project-cost-india">What does a Power BI project cost in India?</a></li>
+<li><a href="/articles/auditable-portfolio-calculations">How to make portfolio calculations auditable</a></li>
+<li><a href="/services/#power-bi-dashboards">Power BI dashboard services</a></li>
+</ul>
+<footer><a href="/articles/">All articles</a> · <a href="/contact/?topic=tcs">Discuss a Power BI report</a> · <a href="/resume/">Recruiter profile</a> · <a href="/privacy/">Privacy</a> · <a href="/sitemap/">Site map</a></footer>
+</main>
+<a class="to-top" href="#main-content" aria-label="Back to top"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></a>
+<script>
+(() => {
+  const themeToggle = document.getElementById("modeToggle");
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+  function syncThemeToggle() {
+    const isDark = document.body.classList.contains("dark");
+    themeToggle.textContent = isDark ? "LIGHT" : "DARK";
+    themeToggle.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
+    themeToggle.setAttribute("aria-pressed", String(isDark));
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute("content", isDark ? "#121714" : "#f5f3ee");
+    }
+  }
+
+  themeToggle.addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+    try {
+      localStorage.setItem("theme", document.body.classList.contains("dark") ? "dark" : "light");
+    } catch (error) {}
+    syncThemeToggle();
+  });
+
+  syncThemeToggle();
+})();
+</script>
+<script type="module" src="/assets/js/contact-links.js"></script>
+</body></html>

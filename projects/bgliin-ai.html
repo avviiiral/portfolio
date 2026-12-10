@@ -495,6 +495,26 @@ try {
 <h2 id="trade-offs">Why one batched model instead of one model per camera?</h2>
 <p class="answer-lead">All ten stations handle parts one model can recognise, so a single set of weights loaded once on the GPU uses memory far better than ten copies, and batching frames from several cameras keeps the GPU busy. The trade-off is one shared confidence threshold. <a href="/projects/visioncount-multi-model">VisionCount</a> takes the opposite approach, for cameras that need different models.</p>
 
+<h2 id="model-card">Model card</h2>
+<div class="compare-table-wrap">
+<table class="compare-table">
+<caption>What the repository records about the detector. “Not measured” and “Not published” mean exactly that; no figure has been estimated.</caption>
+<tbody>
+<tr><th scope="row">Model architecture</th><td>YOLOv8 object detector through the Ultralytics library (version 8.3.0), with custom-trained weights loaded from <code>best.pt</code>. The model size variant is not recorded.</td></tr>
+<tr><th scope="row">Dataset type and size</th><td>Not published. The training images and labels are not in the repository.</td></tr>
+<tr><th scope="row">Detection classes</th><td>Not published; the weights file is not in the repository. The counter uses every detection above the threshold, whatever its class.</td></tr>
+<tr><th scope="row">Inference settings</th><td>Confidence threshold 0.3; frames resized to 512×288; batches of up to eight frames; CUDA when a GPU is present.</td></tr>
+<tr><th scope="row">Evaluation methodology</th><td>None published yet. The planned check is an on-site comparison of hourly counts with manual tallies for each station.</td></tr>
+<tr><th scope="row">Held-out test metrics</th><td>Not measured (no precision, recall or mAP).</td></tr>
+<tr><th scope="row">Count accuracy against a manual tally</th><td>Not measured.</td></tr>
+<tr><th scope="row">Known failure cases</th><td>Two parts crossing inside one 20-frame cooldown count once; only the detection nearest the line is followed; one confidence threshold is shared by all ten cameras; hourly rows hold running totals until the reset signal is connected.</td></tr>
+<tr><th scope="row">Hardware used for evaluation</th><td>Not measured. The project README recommends Windows 10 or 11, an NVIDIA GPU with CUDA 12.1 and at least 16 GB of memory.</td></tr>
+<tr><th scope="row">Inference latency and frame rate</th><td>Not measured.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Thinking about the same system for your own line? The <a href="/services/factory-camera-counting/">factory camera-counting service</a> starts with a single-camera pilot checked against your manual tally.</p>
+
 <h2 id="next">What would I change next?</h2>
 <ul>
 <li>Connect the hourly reset signal, which the logger already raises, to the counters in the inference process, so each hourly row holds that hour’s count rather than a running total.</li>
@@ -509,6 +529,7 @@ try {
 <ul>
 <li><a href="/projects/visioncount-multi-model">VisionCount: a separate YOLOv8 model for each camera</a></li>
 <li><a href="/articles/multi-camera-monitoring">Designing a multi-camera YOLOv8 monitoring pipeline</a></li>
+<li><a href="/services/factory-camera-counting/">Factory camera counting and the single-camera pilot</a></li>
 <li><a href="/services/#ai-computer-vision">Computer vision and automation services, with typical budgets</a></li>
 </ul>
 <div class="actions"><a class="btn primary" href="/contact/?topic=bgliin">Discuss a similar project</a><a class="btn" href="https://github.com/avviiiral/bgliin.ai" target="_blank" rel="noopener noreferrer">GitHub repository</a><a class="btn" href="/projects/">More projects</a></div>
@@ -548,4 +569,5 @@ try {
 </script>
 <script type="module" src="/assets/js/page-scene.js"></script>
 <script type="module" src="/assets/js/enquiry-bar.js"></script>
+<script type="module" src="/assets/js/contact-links.js"></script>
 </body></html>

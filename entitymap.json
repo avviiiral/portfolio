@@ -24,6 +24,7 @@
       "name": "Computer vision and production monitoring",
       "hub": "https://aviral-goyal.netlify.app/services/#ai-computer-vision",
       "pages": [
+        "https://aviral-goyal.netlify.app/services/factory-camera-counting/",
         "https://aviral-goyal.netlify.app/projects/bgliin-ai",
         "https://aviral-goyal.netlify.app/projects/visioncount-multi-model",
         "https://aviral-goyal.netlify.app/articles/multi-camera-monitoring"
@@ -43,7 +44,9 @@
       "pages": [
         "https://aviral-goyal.netlify.app/projects/tcs-power-bi-stock-analysis",
         "https://aviral-goyal.netlify.app/projects/ai-data-analyst-agent",
-        "https://aviral-goyal.netlify.app/articles/auditable-portfolio-calculations"
+        "https://aviral-goyal.netlify.app/articles/auditable-portfolio-calculations",
+        "https://aviral-goyal.netlify.app/articles/power-bi-indian-digit-grouping-and-summed-prices",
+        "https://aviral-goyal.netlify.app/articles/power-bi-project-cost-india"
       ],
       "concepts": [
         { "name": "Microsoft Power BI", "sameAs": "https://en.wikipedia.org/wiki/Microsoft_Power_BI" },
@@ -58,7 +61,9 @@
       "hub": "https://aviral-goyal.netlify.app/services/#full-stack-web-apps",
       "pages": [
         "https://aviral-goyal.netlify.app/projects/personal-wealth-monitoring",
-        "https://aviral-goyal.netlify.app/services/3d-scroll-websites/"
+        "https://aviral-goyal.netlify.app/services/3d-scroll-websites/",
+        "https://aviral-goyal.netlify.app/articles/django-rest-framework-family-scoped-access",
+        "https://aviral-goyal.netlify.app/articles/duplicate-safe-data-imports"
       ],
       "concepts": [
         { "name": "Python", "sameAs": "https://en.wikipedia.org/wiki/Python_(programming_language)" },

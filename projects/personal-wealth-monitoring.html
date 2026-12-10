@@ -497,6 +497,16 @@ try {
 <h2 id="imports">How are duplicate imports prevented?</h2>
 <p class="answer-lead">Before an Excel or CSV import is saved, a preview flags rows that already exist. Each transaction gets a SHA-256 key built from fields including its family, asset, ISIN, date, type, quantity, price and amount, and a database constraint rejects a second row with the same key. The user reviews the flagged rows and imports only the duplicates they confirm.</p>
 
+<h2 id="ai-verification">How did I verify the AI-assisted code?</h2>
+<p class="answer-lead">Parts of PWMS were written with AI coding assistants, so nothing was accepted on the strength of the generated code alone. Permission rules are pinned by tests that try to cross family boundaries, imports by a database constraint test, and the reliability plan forbids changing any financial formula without tests that prove identical results.</p>
+<ul>
+<li><strong>Code review against a written rule set:</strong> the permission module documents the role matrix it implements, and every check re-reads the user’s role and family from the database instead of trusting what the browser sends.</li>
+<li><strong>Test coverage:</strong> 781 test functions in 46 test files at the commit of 18 November 2026. Examples: a member of one family gets “not found” for another family’s asset, a family ID posted with a new asset cannot override the active family, and a user with no family cannot create financial data.</li>
+<li><strong>Data validation:</strong> a test inserts the same import key twice and expects the database to refuse the second row, so idempotency does not depend on the Python code alone. The full design is in <a href="/articles/duplicate-safe-data-imports">duplicate-safe data imports</a>.</li>
+<li><strong>Behaviour preservation:</strong> the October 2026 reliability plan bans changes to XIRR, FIFO matching, tax rules and valuation, asks for characterization tests first and allows performance work only with result-parity tests.</li>
+<li><strong>Manual verification:</strong> rows the import preview flags as duplicates are imported only when a person confirms them.</li>
+</ul>
+
 <h2 id="limitations">What are the known limitations?</h2>
 <ul>
 <li>Background jobs run as threads inside the web process, so a multi-worker deployment needs one scheduler, not one per worker.</li>
@@ -508,6 +518,8 @@ try {
 
 <h2 id="related">Related reading</h2>
 <ul>
+<li><a href="/articles/django-rest-framework-family-scoped-access">Family-scoped access control in Django REST Framework</a></li>
+<li><a href="/articles/duplicate-safe-data-imports">Duplicate-safe data imports and validation</a></li>
 <li><a href="/articles/auditable-portfolio-calculations">How to make portfolio calculations auditable</a></li>
 <li><a href="/services/#full-stack-web-apps">Full-stack web application services, with typical budgets</a></li>
 <li><a href="/projects/tcs-power-bi-stock-analysis">TCS stock analysis in Power BI</a></li>
@@ -549,4 +561,5 @@ try {
 </script>
 <script type="module" src="/assets/js/page-scene.js"></script>
 <script type="module" src="/assets/js/enquiry-bar.js"></script>
+<script type="module" src="/assets/js/contact-links.js"></script>
 </body></html>

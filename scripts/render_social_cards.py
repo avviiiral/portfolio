@@ -67,10 +67,28 @@ CARDS = {
     "contact": ("contact/index.html", "Contact · India · Remote worldwide", "Start a conversation.",
                 "Freelance projects, full-time roles and collaborations across web, data and AI.",
                 "Plate 12 — From India, to anywhere"),
+    "factory": ("services/factory-camera-counting/index.html", "Service · Manufacturing · India", "Count production automatically, with one camera.",
+                "An IP camera and YOLOv8 on a PC inside your factory. Start with a one-camera pilot checked against your manual tally.",
+                "Plate 16 — Camera to count"),
+    "drf-access": ("articles/django-rest-framework-family-scoped-access.html", "Article · Django REST Framework", "Family-scoped access control in Django REST Framework",
+                   "Roles kept apart from families, a server-side scope and the tests that pin each rule.",
+                   "Plate 04 — Ledger to report"),
+    "imports": ("articles/duplicate-safe-data-imports.html", "Article · Data engineering", "Duplicate-safe data imports and validation",
+                "Row fingerprints, a duplicate preview and a database constraint with the final word.",
+                "Plate 11 — Value, with its evidence"),
+    "powerbi-data": ("articles/power-bi-indian-digit-grouping-and-summed-prices.html", "Article · Power BI", "Indian digit grouping and summed prices in Power BI",
+                     "Three data fixes behind a six-year TCS report, with the numbers.",
+                     "Plate 15 — Six exports, one report"),
+    "powerbi-cost": ("articles/power-bi-project-cost-india.html", "Article · Pricing", "What does a Power BI project cost in India?",
+                     "A typical ₹10,000 to ₹50,000 range, what moves a project within it and what is not included.",
+                     "Plate 06 — Three areas of practice"),
     "privacy": ("privacy/index.html", "Privacy notice", "What this site collects, and why.",
                 "Enquiries, analytics and a theme preference kept in your browser. Nothing is sold and no ads run.",
                 "Plate 13 — Where data goes"),
 }
+
+# Cards for pages without a plate of their own reuse the drawing of a related plate.
+POSTER = {"factory": "bgliin", "drf-access": "pwms", "imports": "audit", "powerbi-data": "tcs", "powerbi-cost": "services"}
 
 FONT_LINK = "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap"
 
@@ -117,7 +135,7 @@ def tight_poster(card_id: str):
 
 def card_html(card_id: str) -> str:
     page, eyebrow, title, summary, caption = CARDS[card_id]
-    poster, width, height = tight_poster(card_id)
+    poster, width, height = tight_poster(POSTER.get(card_id, card_id))
     wide = width / height > 1.9
     image = "data:image/svg+xml;base64," + base64.b64encode(poster).decode("ascii")
     title_size = (50 if wide else 58) if len(title) < 34 else 46 if len(title) < 52 else 42

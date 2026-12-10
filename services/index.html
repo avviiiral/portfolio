@@ -36,7 +36,7 @@
 <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/portfolio-refresh.css">
 <link rel="stylesheet" href="/editorial.css">
-<link rel="stylesheet" href="/audience-pages.css?v=20261210">
+<link rel="stylesheet" href="/audience-pages.css?v=20261210-2">
 <link rel="stylesheet" href="/assets/css/page-scene.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -144,6 +144,7 @@ try { if (localStorage.getItem('theme') === 'dark') document.body.classList.add(
             <li>Results in a Django or Streamlit dashboard</li>
           </ul>
           <p class="audience-card-proof">Proof: <a href="/projects/bgliin-ai">production counting on a factory line</a> and <a href="/projects/visioncount-multi-model">a model-per-camera counter</a>. Method: <a href="/articles/multi-camera-monitoring">designing a multi-camera YOLOv8 pipeline</a></p>
+          <p class="audience-card-proof">For factories: <a href="/services/factory-camera-counting/">camera counting and the single-camera pilot</a></p>
           <a class="text-link audience-card-link" href="/contact/?topic=ai">Discuss a vision project →</a>
         </article>
       </div>
@@ -176,6 +177,41 @@ try { if (localStorage.getItem('theme') === 'dark') document.body.classList.add(
     </div>
   </section>
 
+
+  <section class="audience-section" id="discovery-sprint" aria-labelledby="discovery-heading">
+    <div class="container audience-split">
+      <div>
+        <div class="section-tag">Start with a plan</div>
+        <h2 id="discovery-heading">What is the Technical Discovery &amp; Scoping Sprint?</h2>
+        <p class="section-intro answer-lead">A short, paid piece of work that turns an idea into a plan you can build from, with me or any other developer. After a consultation, I check requirements and feasibility and write up the architecture, scope, timeline and an implementation estimate in rupees. If you go ahead with me, the sprint fee is credited against the build.</p>
+        <p class="service-detail-link">The sprint fee depends on the size of the system and is confirmed in writing before the sprint starts. <a class="text-link" href="/contact/?topic=discovery">Request a discovery sprint →</a></p>
+      </div>
+      <div>
+        <div class="audience-step"><strong>01</strong><div><h3 id="sprint-consultation">Consultation</h3><p>A call about the workflow, the people who will use the result and what a useful first version must do.</p></div></div>
+        <div class="audience-step"><strong>02</strong><div><h3 id="sprint-requirements">Requirements and feasibility</h3><p>I list the requirements, check the data, systems and hardware involved, and name the risks and unknowns.</p></div></div>
+        <div class="audience-step"><strong>03</strong><div><h3 id="sprint-architecture">Architecture and scope</h3><p>An architecture overview, the scope split into milestones with acceptance criteria, and what is left out.</p></div></div>
+        <div class="audience-step"><strong>04</strong><div><h3 id="sprint-estimate">Timeline and estimate</h3><p>A delivery timeline and an implementation estimate in INR, based on the typical budgets above. You keep the document whatever you decide.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="audience-section alt" id="factory-pilot" aria-labelledby="factory-pilot-heading">
+    <div class="container audience-split">
+      <div>
+        <div class="section-tag">Computer vision</div>
+        <h2 id="factory-pilot-heading">Single-Camera Factory Pilot</h2>
+        <p class="section-intro">Try camera counting on one production line before deciding on more. One camera, one line, a fixed pilot period and success criteria we write down together before installation. The system’s count is compared with a manual tally, and you get a short written report at the end.</p>
+        <p class="service-detail-link"><a class="text-link" href="/services/factory-camera-counting/">How factory camera counting and the pilot work →</a></p>
+      </div>
+      <ul class="audience-list">
+        <li>One IP camera, or an existing CCTV camera with an RTSP stream, on one line.</li>
+        <li>A Windows PC with an NVIDIA graphics card on your factory network.</li>
+        <li>Your supervisor’s manual count for agreed time windows, to compare against.</li>
+        <li>Written acceptance criteria agreed with you; no accuracy or savings figure is promised in advance.</li>
+      </ul>
+    </div>
+  </section>
+
   <section class="audience-section" aria-labelledby="approach-heading">
     <div class="container audience-split">
       <div>
@@ -195,6 +231,35 @@ try { if (localStorage.getItem('theme') === 'dark') document.body.classList.add(
         <div class="audience-step"><strong>03</strong><div><h3 id="build-review">Build and review</h3><p>Implement the agreed work and review important decisions and functionality along the way.</p></div></div>
         <div class="audience-step"><strong>04</strong><div><h3 id="verify-hand-over">Verify and hand over</h3><p>Check the deliverables and document the practical next steps for use or maintenance.</p></div></div>
       </div>
+    </div>
+  </section>
+
+
+  <section class="audience-section alt" id="who-you-work-with" aria-labelledby="who-heading">
+    <div class="container services-person">
+      <img class="services-portrait" src="/profile.webp" alt="Portrait of Aviral Goyal" width="380" height="475" loading="lazy" decoding="async">
+      <div>
+        <div class="section-tag">Who you work with</div>
+        <h2 id="who-heading">You talk to the person who writes the code.</h2>
+        <p class="section-intro">I’m Aviral Goyal, a developer in Indore, India. I scope the work, build it and hand it over, and I answer your questions about it directly. My background is manufacturing analytics, so production lines, shift reports and messy spreadsheets are familiar ground.</p>
+        <p class="service-detail-link"><a class="text-link" href="/resume/#experience">Experience and education →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="audience-section" id="billing" aria-labelledby="billing-heading">
+    <div class="container">
+      <div class="section-tag">Billing and confidentiality</div>
+      <h2 id="billing-heading">How do payments, NDAs and data handling work?</h2>
+      <p class="section-intro answer-lead">Everything is written down before work starts. The scope states the price in rupees, an advance and the milestone payments, and you pay by UPI or bank transfer against an invoice. I sign your NDA before you share confidential details, and your data, footage and results stay private unless you agree otherwise in writing.</p>
+      <dl class="privacy-storage billing-terms">
+        <div><dt>Invoices and GST</dt><dd>Prices are quoted and invoiced in Indian rupees. If your company needs a GST invoice, say so in your enquiry so it can be settled before the scope is signed.</dd></div>
+        <div><dt>Payment schedule</dt><dd>An advance before work starts and the remainder against the milestones in the written scope. The schedule and amounts are part of the scope you approve.</dd></div>
+        <div><dt>NDA and confidentiality</dt><dd>I sign your non-disclosure agreement before you share confidential material. Client names, data and results are never published on this site without written permission; case studies use public or placeholder data.</dd></div>
+        <div><dt>Data you share</dt><dd>Files, credentials and exports are used only for your project and are deleted or returned when it ends, unless the scope says otherwise. Please do not send passwords by email; we agree a safer way at kick-off.</dd></div>
+        <div><dt>Camera footage and production data</dt><dd>In my counting design, video frames are processed in memory on a computer in your factory and are not recorded; only counts and times are saved. Footage for testing a model is used only with your written permission.</dd></div>
+        <div><dt>On-premise deployment</dt><dd>Counting systems run on your own computer and network and do not need a cloud service. Access from outside the factory is set up only if you ask for it, behind a login.</dd></div>
+      </dl>
     </div>
   </section>
 
@@ -302,5 +367,6 @@ try { if (localStorage.getItem('theme') === 'dark') document.body.classList.add(
 <button class="mode-toggle" id="modeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">DARK</button>
 <script type="module" src="/assets/js/theme-toggle.js"></script>
 <script type="module" src="/assets/js/page-scene.js"></script>
+<script type="module" src="/assets/js/contact-links.js"></script>
 </body>
 </html>

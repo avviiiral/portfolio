@@ -19,7 +19,9 @@ const TOPICS = {
   web: { type: "Website or web application", subject: "A website or web application", note: "websites and full-stack applications" },
   dashboards: { type: "Data analytics or Power BI", subject: "An analytics or Power BI dashboard", note: "analytics and Power BI dashboards" },
   ai: { type: "AI, data or automation", subject: "An AI or automation workflow", note: "applied AI and workflow automation" },
-  "3d": { type: "3D or interactive web experience", subject: "A 3D or interactive web experience", note: "3D and interactive web experiences" }
+  "3d": { type: "3D or interactive web experience", subject: "A 3D or interactive web experience", note: "3D and interactive web experiences" },
+  discovery: { type: "Other / not sure yet", subject: "A Technical Discovery & Scoping Sprint", note: "the discovery and scoping sprint" },
+  factory: { type: "AI, data or automation", subject: "A Single-Camera Factory Pilot", note: "the factory camera-counting page" }
 };
 
 const form = document.querySelector("form[name='contact']");
