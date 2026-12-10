@@ -461,6 +461,14 @@ try {
   </ul>
   <a class="page-figure-cta" href="/services/3d-scroll-websites/" data-plate-cta>Designed and built for this site <span>Get a 3D experience for your product →</span></a>
 </figure>
+<aside class="takeaway key-findings" aria-label="Key findings">
+<p><strong>Key findings from building it</strong></p>
+<ul>
+<li>Holdings use weighted average cost, but the tax report uses first-in, first-out, the order in which Indian mutual fund redemptions are matched to purchases when capital gains are worked out.</li>
+<li>Each imported transaction gets a SHA-256 key, and a unique database constraint rejects a second copy, so importing the same statement twice cannot double a holding.</li>
+<li>Roles and family membership are re-read from the database on every request; a role or family ID sent by the browser is never trusted.</li>
+</ul>
+</aside>
 <h2 id="problem">What problem does PWMS solve?</h2>
 <p class="answer-lead">A family’s investments sit across shares, mutual funds, bonds, portfolio-management accounts and bank balances, each with its own statements. PWMS imports those transactions into one ledger, values holdings from market prices and AMFI NAVs, and produces XIRR, allocation, tax and liquidity reports for each family, so one person can review everything in one place.</p>
 
@@ -484,7 +492,7 @@ try {
 
 <h2 id="valuation">How are holdings and prices calculated?</h2>
 <p class="answer-lead">Holdings use weighted average cost: buys add units and cost, sells remove units at the current average, and bonus or split rows add units only. Each asset gets one current price, chosen in order: a manual override, then the AMFI NAV matched by ISIN for mutual funds, then the latest market price. Missing values stay blank, never estimated.</p>
-<div class="panel"><h3 id="two-conventions">Why two cost conventions?</h3><p>Weighted average cost keeps the holdings view simple and easy to reconcile. The tax report has a different job: it must match each sale to specific purchase lots, so it uses first-in, first-out. Each screen states which convention it uses, so one “gain” figure never means two things. The <a href="/articles/auditable-portfolio-calculations">auditable calculations article</a> explains the rules behind this.</p></div>
+<div class="panel"><h3 id="two-conventions">Why two cost conventions?</h3><p>Weighted average cost keeps the holdings view simple and easy to reconcile. The tax report has a different job: it must match each sale to specific purchase lots, so it uses first-in, first-out, which is also the order in which Indian mutual fund redemptions are matched to purchases when capital gains are worked out. Each screen states which convention it uses, so one “gain” figure never means two things. The <a href="/articles/auditable-portfolio-calculations">auditable calculations article</a> explains the rules behind this.</p></div>
 
 <h2 id="imports">How are duplicate imports prevented?</h2>
 <p class="answer-lead">Before an Excel or CSV import is saved, a preview flags rows that already exist. Each transaction gets a SHA-256 key built from fields including its family, asset, ISIN, date, type, quantity, price and amount, and a database constraint rejects a second row with the same key. The user reviews the flagged rows and imports only the duplicates they confirm.</p>
@@ -505,6 +513,7 @@ try {
 <li><a href="/projects/tcs-power-bi-stock-analysis">TCS stock analysis in Power BI</a></li>
 </ul>
 <div class="actions"><a class="btn primary" href="/contact/?topic=pwms">Discuss a similar application</a><a class="btn" href="https://github.com/avviiiral/Personal_Wealth_Monitoring_System" target="_blank" rel="noopener noreferrer">GitHub repository</a><a class="btn" href="/projects/">More projects</a></div>
+<footer><a href="/projects/">All projects</a> · <a href="/resume/">Recruiter profile</a> · <a href="/privacy/">Privacy</a> · <a href="/sitemap/">Site map</a></footer>
 </main>
 <aside class="enquiry-bar" data-enquiry-bar aria-label="Project enquiry" hidden>
   <div class="enquiry-bar-text"><span class="enquiry-bar-kicker">Personal Wealth Monitoring · Full-stack application</span><span class="enquiry-bar-title">Planning a project like this?</span></div>

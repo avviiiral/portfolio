@@ -1,0 +1,79 @@
+{
+  "description": "The people, website, projects and topics aviral-goyal.netlify.app is about, with the links that identify each one. scripts/check_site.py keeps the Person structured data on the site in step with this file.",
+  "updated": "2026-12-10",
+  "person": {
+    "@id": "https://aviral-goyal.netlify.app/#person",
+    "name": "Aviral Goyal",
+    "alternateName": ["avviiiral", "अविरल गोयल"],
+    "notTheSameAs": "Other developers named Aviral Goel (spelled with an e).",
+    "disambiguatingDescription": "India-based developer of Django and Angular web applications, YOLOv8 production-counting systems and Power BI reports; GitHub and LinkedIn handle avviiiral.",
+    "jobTitle": "Full-Stack Developer, Computer Vision Engineer and Power BI Developer",
+    "country": "IN",
+    "timeZone": "Asia/Kolkata",
+    "sameAs": ["https://github.com/avviiiral", "https://www.linkedin.com/in/avviiiral"],
+    "facts": "https://aviral-goyal.netlify.app/ai-info/"
+  },
+  "website": {
+    "@id": "https://aviral-goyal.netlify.app/#website",
+    "url": "https://aviral-goyal.netlify.app/",
+    "sitemap": "https://aviral-goyal.netlify.app/sitemap/"
+  },
+  "topics": [
+    {
+      "id": "computer-vision",
+      "name": "Computer vision and production monitoring",
+      "hub": "https://aviral-goyal.netlify.app/services/#ai-computer-vision",
+      "pages": [
+        "https://aviral-goyal.netlify.app/projects/bgliin-ai",
+        "https://aviral-goyal.netlify.app/projects/visioncount-multi-model",
+        "https://aviral-goyal.netlify.app/articles/multi-camera-monitoring"
+      ],
+      "concepts": [
+        { "name": "Computer vision", "sameAs": "https://en.wikipedia.org/wiki/Computer_vision" },
+        { "name": "YOLO (You Only Look Once)", "sameAs": "https://en.wikipedia.org/wiki/You_Only_Look_Once" },
+        { "name": "OpenCV", "sameAs": "https://en.wikipedia.org/wiki/OpenCV" },
+        { "name": "PyTorch", "sameAs": "https://en.wikipedia.org/wiki/PyTorch" },
+        { "name": "Real-Time Streaming Protocol", "sameAs": "https://en.wikipedia.org/wiki/Real-Time_Streaming_Protocol" }
+      ]
+    },
+    {
+      "id": "data-analytics",
+      "name": "Power BI and data analytics",
+      "hub": "https://aviral-goyal.netlify.app/services/#power-bi-dashboards",
+      "pages": [
+        "https://aviral-goyal.netlify.app/projects/tcs-power-bi-stock-analysis",
+        "https://aviral-goyal.netlify.app/projects/ai-data-analyst-agent",
+        "https://aviral-goyal.netlify.app/articles/auditable-portfolio-calculations"
+      ],
+      "concepts": [
+        { "name": "Microsoft Power BI", "sameAs": "https://en.wikipedia.org/wiki/Microsoft_Power_BI" },
+        { "name": "Data Analysis Expressions (DAX)", "sameAs": "https://en.wikipedia.org/wiki/Data_Analysis_Expressions" },
+        { "name": "Power Query", "sameAs": "https://en.wikipedia.org/wiki/Power_Query" },
+        { "name": "Pandas", "sameAs": "https://en.wikipedia.org/wiki/Pandas_(software)" }
+      ]
+    },
+    {
+      "id": "web-applications",
+      "name": "Full-stack web applications",
+      "hub": "https://aviral-goyal.netlify.app/services/#full-stack-web-apps",
+      "pages": [
+        "https://aviral-goyal.netlify.app/projects/personal-wealth-monitoring",
+        "https://aviral-goyal.netlify.app/services/3d-scroll-websites/"
+      ],
+      "concepts": [
+        { "name": "Python", "sameAs": "https://en.wikipedia.org/wiki/Python_(programming_language)" },
+        { "name": "Django", "sameAs": "https://en.wikipedia.org/wiki/Django_(web_framework)" },
+        { "name": "Angular", "sameAs": "https://en.wikipedia.org/wiki/Angular_(web_framework)" },
+        { "name": "TypeScript", "sameAs": "https://en.wikipedia.org/wiki/TypeScript" },
+        { "name": "PostgreSQL", "sameAs": "https://en.wikipedia.org/wiki/PostgreSQL" }
+      ]
+    }
+  ],
+  "projects": [
+    { "name": "BGLIIN.AI", "url": "https://aviral-goyal.netlify.app/projects/bgliin-ai", "code": "https://github.com/avviiiral/bgliin.ai", "topic": "computer-vision" },
+    { "name": "VisionCount Multi-Model", "url": "https://aviral-goyal.netlify.app/projects/visioncount-multi-model", "code": "https://github.com/avviiiral/visioncount-multi-model", "topic": "computer-vision" },
+    { "name": "TCS stock analysis in Power BI", "url": "https://aviral-goyal.netlify.app/projects/tcs-power-bi-stock-analysis", "code": "https://github.com/avviiiral/TCS-Stock-Market-Analysis-PowerBI", "topic": "data-analytics" },
+    { "name": "AI Data Analyst Agent", "url": "https://aviral-goyal.netlify.app/projects/ai-data-analyst-agent", "code": "https://github.com/avviiiral/AI-Data-Analyst-Agent_v1", "topic": "data-analytics" },
+    { "name": "Personal Wealth Monitoring System", "url": "https://aviral-goyal.netlify.app/projects/personal-wealth-monitoring", "code": "https://github.com/avviiiral/Personal_Wealth_Monitoring_System", "topic": "web-applications" }
+  ]
+}

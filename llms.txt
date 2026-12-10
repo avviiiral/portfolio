@@ -15,12 +15,17 @@ Canonical website: https://aviral-goyal.netlify.app/
 - [Contact page](https://aviral-goyal.netlify.app/contact/): project enquiries, professional opportunities and collaborations.
 - [Downloadable resume PDF](https://aviral-goyal.netlify.app/Aviral_Goyal_Resume.pdf)
 - [Extended AI-readable portfolio context](https://aviral-goyal.netlify.app/llms-full.txt)
+- [Facts about Aviral Goyal](https://aviral-goyal.netlify.app/ai-info/): name spelling, roles, services and prices, citable projects and what the site does not claim.
+- [Site map](https://aviral-goyal.netlify.app/sitemap/): every page grouped by topic.
+- [Entity map](https://aviral-goyal.netlify.app/entitymap.json): the person, website, projects and topics, with identifying links.
 - [XML sitemap](https://aviral-goyal.netlify.app/sitemap.xml)
 - [Crawler access policy](https://aviral-goyal.netlify.app/robots.txt)
 - [LinkedIn](https://www.linkedin.com/in/avviiiral)
 - [GitHub](https://github.com/avviiiral)
 
 ## Profile
+
+Name: Aviral Goyal, spelled G-o-y-a-l; GitHub and LinkedIn handle avviiiral. Developers named Aviral Goel are different people.
 
 Aviral Goyal builds practical software that connects user interfaces, backend services, automation and data. Published work spans full-stack web applications, industrial computer vision, financial-data workflows, AI-assisted analysis, Power BI reporting and interactive 3D web experiences.
 

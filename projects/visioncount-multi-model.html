@@ -458,6 +458,14 @@ try {
   </ul>
   <a class="page-figure-cta" href="/services/3d-scroll-websites/" data-plate-cta>Designed and built for this site <span>Get a 3D experience for your product →</span></a>
 </figure>
+<aside class="takeaway key-findings" aria-label="Key findings">
+<p><strong>Key findings from building it</strong></p>
+<ul>
+<li>The logged number is how many objects are in frame once a minute, not unique items, so the charts measure activity, not throughput.</li>
+<li>Camera workers live in Streamlit’s per-browser session state, so a second open tab starts a second set of camera threads and writes duplicate CSV rows.</li>
+<li>Each camera loads its own YOLOv8 weights on its first frame, with one lock per camera so two threads never load the same model.</li>
+</ul>
+</aside>
 <h2 id="what-is-visioncount">What is VisionCount Multi-Model?</h2>
 <p class="answer-lead">VisionCount is a Streamlit application for counting objects across several IP cameras when each camera needs its own detector, for example a gate, a conveyor and a packing table. Every camera gets its own YOLOv8 weights, class filter and confidence threshold, and every count is logged to CSV for hourly, daily and monthly charts.</p>
 
@@ -499,6 +507,7 @@ try {
 <li><a href="/services/#ai-computer-vision">Computer vision services and typical budgets</a></li>
 </ul>
 <div class="actions"><a class="btn primary" href="/contact/?topic=visioncount">Discuss a camera counting project</a><a class="btn" href="https://github.com/avviiiral/visioncount-multi-model" target="_blank" rel="noopener noreferrer">GitHub repository</a><a class="btn" href="/projects/">More projects</a></div>
+<footer><a href="/projects/">All projects</a> · <a href="/resume/">Recruiter profile</a> · <a href="/privacy/">Privacy</a> · <a href="/sitemap/">Site map</a></footer>
 </main>
 <aside class="enquiry-bar" data-enquiry-bar aria-label="Project enquiry" hidden>
   <div class="enquiry-bar-text"><span class="enquiry-bar-kicker">VisionCount · Computer vision</span><span class="enquiry-bar-title">Planning a project like this?</span></div>

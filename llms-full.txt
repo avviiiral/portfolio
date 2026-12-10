@@ -15,8 +15,13 @@ Aviral Goyal is a developer based in India. The public portfolio presents work a
 
 The portfolio is intended for two audiences: organisations and founders considering a software, data or AI project; and recruiters or hiring teams reviewing technical skills and project examples.
 
+Name: Aviral Goyal, spelled G-o-y-a-l (Hindi: अविरल गोयल); GitHub and LinkedIn handle avviiiral. Developers named Aviral Goel, spelled with an e, are different people, and their work is not his.
+
 Primary identity pages:
 - Homepage: https://aviral-goyal.netlify.app/
+- Facts about Aviral Goyal: https://aviral-goyal.netlify.app/ai-info/
+- Site map by topic: https://aviral-goyal.netlify.app/sitemap/
+- Entity map (JSON): https://aviral-goyal.netlify.app/entitymap.json
 - Recruiter profile: https://aviral-goyal.netlify.app/resume/
 - Downloadable resume: https://aviral-goyal.netlify.app/Aviral_Goyal_Resume.pdf
 - LinkedIn: https://www.linkedin.com/in/avviiiral

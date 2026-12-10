@@ -163,8 +163,8 @@ def visible_text(fragment: str) -> str:
     return " ".join(html.unescape(re.sub(r"<[^>]+>", "", fragment)).split())
 
 
-def ld_nodes(source: str) -> dict:
-    """JSON-LD nodes of a page, keyed by @type (first node of each type wins)."""
+def ld_nodes_all(source: str) -> list:
+    """Every top-level JSON-LD node of a page, in order."""
     graph = []
     for raw in re.findall(r'<script type="application/ld\+json">(.*?)</script>', source, re.S):
         try:
@@ -172,6 +172,12 @@ def ld_nodes(source: str) -> dict:
         except ValueError:
             continue  # reported by the general JSON-LD check
         graph += doc.get("@graph", [doc]) if isinstance(doc, dict) else doc
+    return [node for node in graph if isinstance(node, dict)]
+
+
+def ld_nodes(source: str) -> dict:
+    """JSON-LD nodes of a page, keyed by @type (first node of each type wins)."""
+    graph = ld_nodes_all(source)
     nodes = {}
     for node in graph:
         types = node.get("@type") if isinstance(node, dict) else None
@@ -237,18 +243,9 @@ def check_answer_page(rel: str, source: str) -> list:
 
 
 def check_home_answers(source: str) -> list:
-    """The homepage's how-to steps, which structured data repeats, and one "last updated" signal.
-    The FAQ, headings and speakable sections are covered by check_answer_page."""
+    """The homepage's one "last updated" signal. The FAQ, headings and speakable sections are
+    covered by check_answer_page. (HowTo markup was removed: Google retired HowTo rich results.)"""
     problems = check_answer_page("index.html", source)
-    nodes = ld_nodes(source)
-
-    # HowTo steps must match the visible ordered list.
-    visible_steps = [(visible_text(name), visible_text(text)) for name, text in re.findall(
-        r'<li id="step-[^"]+">\s*<h3 id="[^"]+">(.*?)</h3>\s*<p>(.*?)</p>\s*</li>', source, re.S)]
-    howto = nodes.get("HowTo")
-    schema_steps = [(step.get("name", ""), step.get("text", "")) for step in (howto or {}).get("step", [])]
-    if not visible_steps or schema_steps != visible_steps:
-        problems.append("index.html: HowTo structured data does not match the visible 'How to start a project' steps")
 
     # One "last updated" date: the visible <time>, WebPage.dateModified and the sitemap's homepage lastmod.
     if not re.search(r'class="home-footer-updated">Last updated <time datetime="[\d-]+">', source):
@@ -576,6 +573,8 @@ def main() -> int:
         ("/articles/index.html", "/articles/", "301"),
         ("/contact/index.html", "/contact/", "301"),
         ("/privacy/index.html", "/privacy/", "301"),
+        ("/sitemap/index.html", "/sitemap/", "301"),
+        ("/ai-info/index.html", "/ai-info/", "301"),
         ("/projects/bgliin-ai.html", "/projects/bgliin-ai", "301"),
         ("/projects/visioncount-multi-model.html", "/projects/visioncount-multi-model", "301"),
         ("/projects/tcs-power-bi-stock-analysis.html", "/projects/tcs-power-bi-stock-analysis", "301"),
@@ -807,6 +806,29 @@ def main() -> int:
             json.loads(lighthouse_config.read_text(encoding="utf-8"))
         except ValueError as exc:
             errors.append(f"lighthouserc.json: invalid JSON: {exc}")
+
+    # entitymap.json is the one place the person's profiles and name variants are written down:
+    # every Person node that lists them must agree with it, and every page it maps must exist.
+    try:
+        entity_map = json.loads((ROOT / "entitymap.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        errors.append(f"entitymap.json: cannot read: {exc}")
+        entity_map = None
+    if entity_map:
+        person = entity_map["person"]
+        for p in pages:
+            for node in ld_nodes_all(p.read_text(encoding="utf-8")):
+                if node.get("@type") != "Person" or node.get("@id") != person["@id"] or "sameAs" not in node:
+                    continue
+                rel = p.relative_to(ROOT).as_posix()
+                if node["sameAs"] != person["sameAs"]:
+                    errors.append(f"{rel}: Person sameAs differs from entitymap.json")
+                if node.get("alternateName") != person["alternateName"]:
+                    errors.append(f"{rel}: Person alternateName differs from entitymap.json")
+        mapped = {u.split("#")[0] for t in entity_map["topics"] for u in [t["hub"], *t["pages"]]}
+        mapped |= {project["url"] for project in entity_map["projects"]}
+        for url in sorted(mapped - (listed if sm.is_file() else set())):
+            errors.append(f"entitymap.json: {url} is not an indexable page in sitemap.xml")
 
     if errors:
         print(f"{len(errors)} problem(s) found:")

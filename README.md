@@ -10,7 +10,7 @@ There is no build step: plain HTML, CSS and a little vanilla JavaScript, deploye
 
 | Path | Purpose |
 |---|---|
-| `index.html`, `assets/js/home.js` | Homepage: audience paths for clients and hiring teams, an About section, "How to start a project" steps with a ways-to-work table, and an FAQ whose Person, WebPage (speakable), HowTo and FAQPage structured data repeats the visible text. `home.js` holds the theme toggle, mobile menu, analytics events and an optional WebMCP `navigateToSection` tool |
+| `index.html`, `assets/js/home.js` | Homepage: audience paths for clients and hiring teams, an About section, "How to start a project" steps with a ways-to-work table, and an FAQ whose Person, WebPage (speakable) and FAQPage structured data repeats the visible text (HowTo markup was removed in December 2026; Google no longer shows HowTo rich results). `home.js` holds the theme toggle, mobile menu, analytics events and an optional WebMCP `navigateToSection` tool |
 | `services/index.html` | Freelance services, engagement approach and project enquiry path |
 | `resume/index.html` | Professional profile, technical skills, selected projects and PDF resume |
 | `projects/*.html` | Case-study pages linked from the project cards: BGLIIN.AI, Personal Wealth Monitoring, AI Data Analyst Agent, VisionCount Multi-Model and the TCS Power BI analysis. Each opens with question headings answered in 40–60 words, then the detail |
@@ -27,6 +27,9 @@ There is no build step: plain HTML, CSS and a little vanilla JavaScript, deploye
 | `assets/js/enquiry-context.js` | Contact form context: `/contact/?topic=<id>` pre-selects the project type and subject and records the topic in the hidden `enquiry-context` field |
 | `assets/js/enquiry-bar.js`, `assets/css/enquiry-bar.css` | Sticky "Discuss a similar project" bar on the case-study pages: shown after the plate, hidden again when the closing call to action is on screen, dismissible for the rest of the visit, and absent without JavaScript |
 | `assets/social/*.jpg`, `scripts/render_social_cards.py` | Per-page 1200×630 social preview cards (title plus the page's plate), used by `og:image`/`twitter:image`. Re-render after changing a page title or plate; needs Playwright, see the script header |
+| `sitemap/index.html` | HTML site map: every indexable page grouped by topic (the visible topical map) |
+| `ai-info/index.html` | Facts about Aviral Goyal for AI assistants, journalists and recruiters: name spelling, roles, services and prices, citable projects and claim boundaries |
+| `entitymap.json` | The person, website, topics and projects the site is about, with identifying links. The Person structured data must match it (`check_site.py` enforces this), so change profiles or name variants here first |
 | `privacy/index.html` | Privacy notice: enquiries (Netlify Forms), Google Analytics through Tag Manager, browser storage and third-party providers. Update it, and its `Last updated` date, whenever the site starts handling data differently |
 | `thank-you.html` | Redirect target after a Netlify Forms submission (`noindex`) |
 | `404.html` | Custom "page not found" page (served automatically by Netlify) |
@@ -35,10 +38,10 @@ There is no build step: plain HTML, CSS and a little vanilla JavaScript, deploye
 | `robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt` | Search crawler discovery, clean canonical URL discovery, and an AI-readable summary of services, career interests and project evidence |
 | `favicon.svg` | Scalable browser-tab and bookmark icon |
 | `profile.jpg`, `profile.webp` | Portrait (WebP is served first, JPG is the fallback) |
-| `og-image.jpg` | 1200×630 social-share image for the homepage, 404 and thank-you pages (other pages use their own card in `assets/social/`) |
+| `og-image.jpg` | 1200×630 social-share image for the homepage, site map, AI facts, 404 and thank-you pages (other pages use their own card in `assets/social/`) |
 | `Aviral_Goyal_Resume.pdf` | Downloadable resume |
-| `docs/` | Analytics set-up notes, a private-lead-tracker template and the SEO notes (`seo-aeo-content-and-schema-2026-12.md`: titles, schema, internal-link map, manual actions) |
-| `scripts/check_site.py` | Offline checks (broken links, sitemap, meta tags, markup; on the homepage and audience pages: FAQ/HowTo schema matching the visible text, author and dates in structured data, breadcrumbs, heading ids, speakable selectors, and one `Last updated` date shared by the page, its schema and the sitemap) |
+| `docs/` | Analytics set-up notes, a private-lead-tracker template and the SEO notes (`seo-aeo-content-and-schema-2026-12.md`: titles, schema, internal-link map, manual actions; `topical-map-and-icp-keywords-2026-12.md`: topical map, ICP keyword research, information-gain and link-weaving notes) |
+| `scripts/check_site.py` | Offline checks (broken links, sitemap, meta tags, markup; on the homepage and audience pages: FAQ schema matching the visible text, Person schema matching `entitymap.json`, author and dates in structured data, breadcrumbs, heading ids, speakable selectors, and one `Last updated` date shared by the page, its schema and the sitemap) |
 
 ## Preview locally
 
@@ -89,7 +92,7 @@ The homepage includes an architecture explorer and two technical notes. Keep dia
 ## Adding a project
 
 1. Add a card to `index.html` inside the right group (`Featured work` or `More projects & experiments`) and set `data-category` to any of `fullstack`, `ai`, `data` (space-separated) so the filter buttons work.
-2. For a case study, copy an existing file in `projects/`, update its title, description, canonical URL, Open Graph tags, TechArticle and BreadcrumbList, add the URL to `sitemap.xml` and a `.html` → clean-URL line to `_redirects`, register its plate in `scripts/check_site.py`, and add a card to `scripts/render_social_cards.py`. Put each question heading's 40–60-word answer in a `<p class="answer-lead">` directly under it.
+2. For a case study, copy an existing file in `projects/`, update its title, description, canonical URL, Open Graph tags, TechArticle and BreadcrumbList, add the URL to `sitemap.xml` and a `.html` → clean-URL line to `_redirects`, register its plate in `scripts/check_site.py`, and add a card to `scripts/render_social_cards.py`. Then list it under its topic in `sitemap/index.html` and `entitymap.json`, and link to it from the matching service card and from at least one related case study or article. Put each question heading's 40–60-word answer in a `<p class="answer-lead">` directly under it.
 3. Run `python3 scripts/check_site.py`.
 
 ## Content policy

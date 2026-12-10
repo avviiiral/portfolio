@@ -267,6 +267,14 @@ try {
   </ul>
   <a class="page-figure-cta" href="/services/3d-scroll-websites/" data-plate-cta>Designed and built for this site <span>Get a 3D experience for your product →</span></a>
 </figure>
+<aside class="takeaway key-findings" aria-label="Key findings">
+<p><strong>Key findings from building it</strong></p>
+<ul>
+<li>Keep capture, inference and streaming in separate threads or processes, so a slow viewer, a reconnecting camera or a busy GPU cannot stall the other two.</li>
+<li>Decide what a count means before building charts: a line-crossing count measures throughput, while per-frame detections measure how busy a scene is.</li>
+<li>A bounded drop-oldest queue turns a slow model into dropped frames you can count, instead of a delay that keeps growing.</li>
+</ul>
+</aside>
 <div class="callout"><strong>Example flow</strong><div class="flow" aria-label="Camera to browser and inference pipeline"><span>RTSP camera<br><small>Video source</small></span><span>Frame capture<br><small>Reconnect / latest frame</small></span><span>Inference worker<br><small>Model workload</small></span><span>API + dashboard<br><small>Results / stream</small></span></div></div>
 
 <h2 id="separate-workloads">Why separate capture, inference and streaming?</h2>
@@ -283,6 +291,23 @@ try {
 <p class="answer-lead">A detection count says how many objects are in one frame; a production count says how many objects passed. For throughput, draw a counting line, follow objects across frames and count a crossing once, with a short cooldown. Summing per-frame detections measures presence over time instead, which suits occupancy trends but overcounts anything that stays in view.</p>
 <p>BGLIIN.AI counts line crossings with a direction, a movement threshold and a cooldown. VisionCount logs the number of detections in the current frame once a minute, which describes how busy a scene is rather than how many unique items moved through it. Choose deliberately and label the chart with what the number means.</p>
 
+<h3 id="side-by-side">BGLIIN.AI and VisionCount side by side</h3>
+<div class="compare-table-wrap">
+<table class="compare-table">
+<caption>Two counting systems with opposite trade-offs, from each project’s configuration and code.</caption>
+<thead><tr><th scope="col">Choice</th><th scope="col"><a href="/projects/bgliin-ai">BGLIIN.AI</a></th><th scope="col"><a href="/projects/visioncount-multi-model">VisionCount</a></th></tr></thead>
+<tbody>
+<tr><th scope="row">Models</th><td>One custom YOLOv8 model shared by ten cameras</td><td>A separate YOLOv8 model for each of up to ten cameras</td></tr>
+<tr><th scope="row">Where inference runs</th><td>A separate process, batching up to eight frames on the GPU</td><td>Inside each camera’s capture thread</td></tr>
+<tr><th scope="row">Buffer per camera</th><td>Five frames, oldest dropped</td><td>Two frames, oldest dropped</td></tr>
+<tr><th scope="row">Frame size</th><td>512×288</td><td>640×360</td></tr>
+<tr><th scope="row">What a count means</th><td>Parts that crossed a line, once each</td><td>Objects in frame, sampled once a minute</td></tr>
+<tr><th scope="row">Where counts go</th><td>Hourly rows compared with targets, shown in Django and Angular</td><td>A CSV row per camera per minute, charted in Streamlit</td></tr>
+<tr><th scope="row">Fits best</th><td>Identical stations and one GPU</td><td>Cameras that see different scenes</td></tr>
+</tbody>
+</table>
+</div>
+
 <h2 id="network-limits">Which network and browser limits matter?</h2>
 <p>RTSP quality depends on camera settings, the network path, packet loss and reconnect behaviour. Remote access through VPN relays adds latency. Reading RTSP over TCP with open and read timeouts turns a frozen stream into a reconnect you can log. Browsers also limit simultaneous connections, so test the target browser, protocol and number of feeds instead of assuming a single-feed demo scales.</p>
 
@@ -296,7 +321,7 @@ try {
 <li><a href="/projects/visioncount-multi-model">VisionCount: a separate YOLOv8 model for each RTSP camera</a></li>
 <li><a href="/services/#ai-computer-vision">Computer vision services and typical budgets</a></li>
 </ul>
-<footer><a href="/articles/">All articles</a> · <a href="/contact/?topic=multicam">Discuss a similar system</a></footer>
+<footer><a href="/articles/">All articles</a> · <a href="/contact/?topic=multicam">Discuss a similar system</a> · <a href="/resume/">Recruiter profile</a> · <a href="/privacy/">Privacy</a> · <a href="/sitemap/">Site map</a></footer>
 </main>
 <a class="to-top" href="#main-content" aria-label="Back to top"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></a>
 <script>

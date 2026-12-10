@@ -253,6 +253,14 @@ try {
   </ul>
   <a class="page-figure-cta" href="/services/3d-scroll-websites/" data-plate-cta>Designed and built for this site <span>Get a 3D experience for your product →</span></a>
 </figure>
+<aside class="takeaway key-findings" aria-label="Key findings">
+<p><strong>Key findings from building it</strong></p>
+<ul>
+<li>Two cost conventions can coexist, such as average cost for holdings and first-in, first-out for tax, as long as every screen states which one it uses.</li>
+<li>Duplicate-safe imports need a key built from the transaction’s own fields plus a unique database constraint, with suspected duplicates shown for review rather than dropped.</li>
+<li>The same discipline applies to BI dashboards: summing prices over periods with different numbers of trading days produces dips that are not in the data.</li>
+</ul>
+</aside>
 <h2 id="provenance">Why keep transaction provenance?</h2>
 <p class="answer-lead">Because every holding, gain and return is derived from transactions, and a figure you cannot trace cannot be checked. Keep an ordered ledger of buys, sells, units, fees, dates and corporate-action adjustments, with the import each row came from. Then any position can be rebuilt from its transactions and compared with a statement.</p>
 <p>Make imports idempotent as well. In the <a href="/projects/personal-wealth-monitoring">Personal Wealth Monitoring System</a>, each row gets a SHA-256 key built from fields including its family, asset, ISIN, date, type, quantity, price and amount, and a unique database constraint stops the same statement being imported twice. Rows that look like duplicates are shown for review instead of being dropped silently.</p>
@@ -280,7 +288,7 @@ try {
 <li><a href="/projects/tcs-power-bi-stock-analysis">TCS stock analysis in Power BI</a></li>
 <li><a href="/services/#power-bi-dashboards">Power BI dashboard services and typical budgets</a></li>
 </ul>
-<footer><a href="/articles/">All articles</a> · <a href="/contact/?topic=audit">Discuss an analytics application</a></footer>
+<footer><a href="/articles/">All articles</a> · <a href="/contact/?topic=audit">Discuss an analytics application</a> · <a href="/resume/">Recruiter profile</a> · <a href="/privacy/">Privacy</a> · <a href="/sitemap/">Site map</a></footer>
 </main>
 <a class="to-top" href="#main-content" aria-label="Back to top"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></a>
 <script>
