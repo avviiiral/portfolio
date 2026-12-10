@@ -26,16 +26,23 @@ RESUMES = {
 
 def main() -> int:
     with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(executable_path=os.environ.get("CHROME_PATH") or None)
+        try:
+            browser = playwright.chromium.launch(executable_path=os.environ.get("CHROME_PATH") or None)
+        except Exception as error:
+            sys.exit(f"render_resume_pdfs: could not start the browser; run `playwright install chromium` or set CHROME_PATH ({error})")
         page = browser.new_page()
         for folder, filename in RESUMES.items():
             source = ROOT / "resume" / folder / "index.html"
             if not source.is_file():
                 sys.exit(f"render_resume_pdfs: {source.relative_to(ROOT)} not found")
-            page.goto(source.as_uri(), wait_until="networkidle")
-            page.evaluate("document.fonts.ready")
             output = ROOT / "resume" / filename
-            page.pdf(path=str(output), format="A4", print_background=False, prefer_css_page_size=True)
+            try:
+                page.goto(source.as_uri(), wait_until="networkidle")
+                page.evaluate("document.fonts.ready")
+                page.pdf(path=str(output), format="A4", print_background=False, prefer_css_page_size=True)
+            except Exception as error:  # Playwright wraps browser and OS errors in its own types.
+                browser.close()
+                sys.exit(f"render_resume_pdfs: could not render {source.relative_to(ROOT)} to {output.relative_to(ROOT)} ({error})")
             print(f"wrote {output.relative_to(ROOT)}")
         browser.close()
     return 0
