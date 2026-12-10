@@ -13,7 +13,8 @@ There is no build step: plain HTML, CSS and a little vanilla JavaScript, deploye
 | `index.html`, `assets/js/home.js` | Homepage: audience paths for clients and hiring teams, an About section, "How to start a project" steps with a ways-to-work table, and an FAQ whose Person, WebPage (speakable), HowTo and FAQPage structured data repeats the visible text. `home.js` holds the theme toggle, mobile menu, analytics events and an optional WebMCP `navigateToSection` tool |
 | `services/index.html` | Freelance services, engagement approach and project enquiry path |
 | `resume/index.html` | Professional profile, technical skills, selected projects and PDF resume |
-| `projects/*.html` | Case-study pages linked from the project cards |
+| `projects/*.html` | Case-study pages linked from the project cards: BGLIIN.AI, Personal Wealth Monitoring, AI Data Analyst Agent, VisionCount Multi-Model and the TCS Power BI analysis. Each opens with question headings answered in 40–60 words, then the detail |
+| `assets/projects/` | Real, compressed WebP screenshots used on case studies (currently the TCS Power BI report; public market data only) |
 | `articles/*.html` | Short engineering notes on reliability and auditable data workflows |
 | `portfolio-refresh.css`, `editorial.css`, `case-study.css`, `project-gallery.css`, `project-gallery.scss`, `portfolio.js` | Shared layout foundations, editorial design system, case-study styling, responsive project UI gallery and its SCSS source, and the architecture switcher |
 | `assets/previews/` | Three self-contained synthetic SVG interface previews for PWMS, BGLIIN.AI and the AI Data Analyst Agent |
@@ -36,7 +37,7 @@ There is no build step: plain HTML, CSS and a little vanilla JavaScript, deploye
 | `profile.jpg`, `profile.webp` | Portrait (WebP is served first, JPG is the fallback) |
 | `og-image.jpg` | 1200×630 social-share image for the homepage, 404 and thank-you pages (other pages use their own card in `assets/social/`) |
 | `Aviral_Goyal_Resume.pdf` | Downloadable resume |
-| `docs/` | Analytics set-up notes and a private-lead-tracker template |
+| `docs/` | Analytics set-up notes, a private-lead-tracker template and the SEO notes (`seo-aeo-content-and-schema-2026-12.md`: titles, schema, internal-link map, manual actions) |
 | `scripts/check_site.py` | Offline checks (broken links, sitemap, meta tags, markup; on the homepage and audience pages: FAQ/HowTo schema matching the visible text, author and dates in structured data, breadcrumbs, heading ids, speakable selectors, and one `Last updated` date shared by the page, its schema and the sitemap) |
 
 ## Preview locally
@@ -56,7 +57,7 @@ python3 scripts/check_site.py
 
 After changing `assets/js/scene/system-model.js` or the `--scene-*` colours, regenerate the static drawings with `node scripts/render_scene_poster.mjs`; CI fails if they are stale (`--check`). Likewise, after changing `assets/js/scene/page-models.js` or the tokens in `assets/css/page-scene.css`, run `node scripts/render_page_posters.mjs`; its `--check` also fails when a key's `data-scene-link` does not name a station of its plate. CI also runs `node --check` and a pinned ESLint (`eslint.config.mjs`, via `npx`) on the scene modules.
 
-The checker validates page titles/descriptions/canonicals, social metadata, markup structure, duplicate IDs, image alt text, safe external links, internal links/anchors, referenced homepage assets, the robots.txt sitemap directive, favicon availability, and sitemap consistency. Google Search Console verification token files are excluded from page validation. The same script runs in GitHub Actions on every push and pull request (`.github/workflows/site-checks.yml`). It needs only Python 3.
+The checker validates answer-first sections (a question heading followed by a 40–60-word `answer-lead` paragraph), page titles/descriptions/canonicals, social metadata, markup structure, duplicate IDs, image alt text, safe external links, internal links/anchors, referenced homepage assets, the robots.txt sitemap directive, favicon availability, and sitemap consistency. Google Search Console verification token files are excluded from page validation. The same script runs in GitHub Actions on every push and pull request (`.github/workflows/site-checks.yml`). It needs only Python 3.
 
 ## Visual direction
 
@@ -88,7 +89,7 @@ The homepage includes an architecture explorer and two technical notes. Keep dia
 ## Adding a project
 
 1. Add a card to `index.html` inside the right group (`Featured work` or `More projects & experiments`) and set `data-category` to any of `fullstack`, `ai`, `data` (space-separated) so the filter buttons work.
-2. For a case study, copy an existing file in `projects/`, update its title, description, canonical URL and Open Graph tags, and add the URL to `sitemap.xml`.
+2. For a case study, copy an existing file in `projects/`, update its title, description, canonical URL, Open Graph tags, TechArticle and BreadcrumbList, add the URL to `sitemap.xml` and a `.html` → clean-URL line to `_redirects`, register its plate in `scripts/check_site.py`, and add a card to `scripts/render_social_cards.py`. Put each question heading's 40–60-word answer in a `<p class="answer-lead">` directly under it.
 3. Run `python3 scripts/check_site.py`.
 
 ## Content policy

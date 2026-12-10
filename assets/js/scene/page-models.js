@@ -454,6 +454,48 @@ MODELS.analyst = {
   traces: [caseRoute(STATIONS_5)]
 };
 
+/* VisionCount Multi-Model: cameras → one worker thread each → one YOLOv8 model each → CSV log → Streamlit. */
+const VISIONCOUNT = ["cameras", "workers", "models", "log", "dashboard"];
+MODELS.visioncount = {
+  title: "VisionCount signal path: three RTSP cameras, one worker thread per camera, a rack of per-camera YOLOv8 models, a CSV count log and a Streamlit dashboard",
+  view: WIDE_VIEW,
+  groups: stationGroups(VISIONCOUNT),
+  parts: [
+    base(7.3, 2.7),
+    ...stationPads(VISIONCOUNT, STATIONS_5),
+    ...camera("cameras", [-3.15, PAD, -0.7], 0.62, "x"),
+    ...camera("cameras", [-2.75, PAD, -0.2], 0.5, "x"),
+    ...camera("cameras", [-3.15, PAD, 0.3], 0.4, "x"),
+    // One daemon thread per camera: capture and inference share the lane.
+    ...repeat(3, (index) => box("workers", [-1.4, PAD, -0.86 + index * 0.2], [0.72, 0.08, 0.12], { tone: index === 1 ? "wash" : "part" })),
+    ...frames("workers", [-1.4, PAD, 0.1], 3, 0.6),
+    // A dedicated model per camera, loaded on its first frame.
+    ...cells("models", [0, PAD, -0.35], 5, 2, 0.14, 0.05),
+    ...ledger("log", [1.4, PAD, -0.3], [0.72, 0.82], 5),
+    ...screen("dashboard", [2.8, PAD, -0.45], [0.98, 0.62], "bars")
+  ],
+  traces: [caseRoute(STATIONS_5)]
+};
+
+/* TCS Power BI analysis: yearly NSE exports → combine and clean → one-table model → report pages. */
+const TCS = ["exports", "combine", "model", "report"];
+MODELS.tcs = {
+  title: "TCS Power BI data path: six yearly quote exports, a cleaning gate that combines them, a single-table model and a report screen with charts",
+  view: WIDE_VIEW,
+  groups: stationGroups(TCS),
+  parts: [
+    base(6.3, 2.7),
+    ...stationPads(TCS, STATIONS_4),
+    ...ledger("exports", [-2.45, PAD, -0.3], [0.76, 0.86], 6),
+    box("combine", [-0.8, PAD, -0.72], [0.62, 0.16, 0.3]),
+    ...gate("combine", [-0.8, PAD, -0.05]),
+    ...cells("model", [0.8, PAD, -0.3], 4, 3, 0.15, 0.05, true),
+    ...screen("report", [2.4, PAD, -0.5], [0.9, 0.6], "chart"),
+    ...bars("report", [2.4, PAD, 0.24], [0.14, 0.22, 0.18, 0.26], 0.1, 0.05, 3)
+  ],
+  traces: [trace("base", meander(STATIONS_4, { bus: 0.98, front: 0.6, depthIn: 0.42 }), { pulses: 3, speed: 0.7 })]
+};
+
 /* Services: web applications, data & BI, applied AI & automation. */
 MODELS.services = {
   title: "Three service modules on one plate: a browser and server for web applications, rising bars and a table for data and BI, and a camera with an AI chip for automation",

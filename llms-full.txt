@@ -64,9 +64,23 @@ Best-fit requests include:
 
 A dedicated service page describes websites for product storytelling, technical portfolios and launches. The stated implementation approach keeps primary content in semantic HTML, adds Three.js/WebGL as progressive enhancement, and provides reduced-motion and lightweight fallbacks.
 
-The current portfolio itself demonstrates the design and engineering approach. Do not infer an external client roster, guaranteed Lighthouse score or fixed pricing.
+The current portfolio itself demonstrates the design and engineering approach. Do not infer an external client roster or a guaranteed Lighthouse score.
 
 Details: https://aviral-goyal.netlify.app/services/3d-scroll-websites/
+
+### Typical budgets (INR)
+
+The services page (https://aviral-goyal.netlify.app/services/#pricing) publishes typical ranges that match the contact form's budget options. They are a guide, not a quote; the final price is agreed in writing after scoping.
+
+- Focused fix or feature: under ₹10,000 to ₹25,000
+- Business website: ₹10,000 to ₹25,000
+- Power BI dashboard: ₹10,000 to ₹50,000
+- Computer vision proof of concept: ₹25,000 to ₹50,000
+- 3D or scroll-led page: ₹25,000 to ₹50,000
+- Full-stack web application: ₹50,000 and above
+- Multi-camera monitoring system: ₹50,000 and above
+
+Working hours are IST (UTC+5:30); overlap hours with remote clients are agreed at kick-off.
 
 ## 3. Featured engineering case studies
 
@@ -84,6 +98,8 @@ The case study describes a multi-camera production-monitoring workflow:
 6. MJPEG endpoints provide browser-viewable camera streams.
 
 The engineering discussion focuses on separating capture, inference and browser streaming; handling reconnects and stale frames; and considering network quality, browser limits, frame resolution, JPEG size and inference capacity.
+
+Implementation details stated on the page: capture threads reading RTSP over TCP through FFmpeg with 5-second open and read timeouts; frames resized to 512×288; a bounded five-frame drop-oldest queue per camera; a separate inference process running one YOLOv8 model in batches of up to eight frames on CUDA; a line-crossing counter per camera (direction, 12-pixel movement threshold, 20-frame cooldown, multiplier); a logger process writing counts into hourly rows; logging and inference paused outside the shift window; hourly targets derived from station cycle times. The page explains why one batched model was chosen over one model per camera, and the limit that two parts crossing inside one cooldown window count once.
 
 Evidence boundary: the page does not publish reproducible throughput, detection accuracy or capacity benchmarks. Do not invent or extrapolate these values.
 
@@ -123,8 +139,8 @@ The [projects catalogue](https://aviral-goyal.netlify.app/projects/) links to th
 - **Logistic Regression Classification:** https://github.com/avviiiral/Logistic-Regression-Classification — scikit-learn notebook workflow covering preprocessing, model training, evaluation metrics and prediction.
 - **Bank Note Authentication — Random Forest:** https://github.com/avviiiral/Bank-Note-Authentication-using-Random-Forest — binary classification using wavelet-transformed features and a Random Forest, with accuracy, confusion-matrix and classification-report evaluation.
 - **ML Stock Forecasting:** https://github.com/avviiiral/Machine-Learning-Stock-Forecasting — time-series feature engineering, machine-learning forecasting and predicted-versus-actual visualisation.
-- **VisionCount Multi-Model:** https://github.com/avviiiral/visioncount-multi-model — YOLOv8 multi-camera object counting, dedicated models per camera, RTSP handling, Streamlit dashboards and CSV count logging.
-- **TCS Stock Market Analysis — Power BI:** https://github.com/avviiiral/TCS-Stock-Market-Analysis-PowerBI — historical TCS stock-data analysis with trend, volatility and yearly-growth views, DAX measures and Pandas-based CSV preparation.
+- **VisionCount Multi-Model:** case study https://aviral-goyal.netlify.app/projects/visioncount-multi-model, source https://github.com/avviiiral/visioncount-multi-model — a separate YOLOv8 model per RTSP camera (up to ten), one worker thread per camera with a two-frame drop-oldest buffer, lazy model loading with per-camera locks, CSV count logging every 60 seconds and Streamlit dashboards. The logged count is the number of objects in frame at logging time, so charts show activity rather than unique items.
+- **TCS stock analysis in Power BI:** case study https://aviral-goyal.netlify.app/projects/tcs-power-bi-stock-analysis, source https://github.com/avviiiral/TCS-Stock-Market-Analysis-PowerBI — a three-page Power BI report (overview with KPI cards and yearly averages, trend lines, daily table) on TCS prices from 11 February 2020 to 10 February 2026, built from six yearly NSE-format quote exports combined with Pandas. The case study documents data preparation issues and the changes planned for version two.
 - **InsightForge AI — Data Analyst Agent:** https://github.com/avviiiral/InsightForge_AI — agent-based analytics platform for dataset profiling, data-quality scoring, correlation and anomaly analysis, charting, forecasting and report export.
 - **Plant Disease Prediction with CNN:** https://github.com/avviiiral/Plant-Disease-Prediction-with-CNN — image-classification experiment using a convolutional neural network, TensorFlow/Keras and the PlantVillage leaf-image dataset.
 
@@ -143,8 +159,8 @@ The technologies listed are drawn from the public portfolio. Match them to a pro
 
 ## 6. Engineering articles
 
-- **Designing a multi-camera monitoring pipeline:** https://aviral-goyal.netlify.app/articles/multi-camera-monitoring — why RTSP frame capture, computer-vision inference and browser streaming should be separated; includes network/browser constraints and metrics to measure.
-- **Making portfolio calculations auditable:** https://aviral-goyal.netlify.app/articles/auditable-portfolio-calculations — transaction provenance, calculation conventions, price/NAV freshness and reconciliation checks.
+- **How to design a multi-camera YOLOv8 monitoring pipeline:** https://aviral-goyal.netlify.app/articles/multi-camera-monitoring — why RTSP capture, YOLOv8 inference and MJPEG streaming should be separated; bounded drop-oldest frame queues; counting line crossings rather than per-frame detections; network and browser constraints; metrics to log first.
+- **How to make portfolio calculations auditable:** https://aviral-goyal.netlify.app/articles/auditable-portfolio-calculations — transaction provenance, duplicate-safe imports, price and NAV selection order, stated cost conventions (weighted average versus FIFO) and reconciliation checks.
 
 Articles explain design choices and trade-offs. They do not claim benchmark results that have not been published.
 
@@ -157,7 +173,7 @@ Articles explain design choices and trade-offs. They do not claim benchmark resu
 - LinkedIn: https://www.linkedin.com/in/avviiiral
 - GitHub: https://github.com/avviiiral
 
-For project discussions, a useful enquiry describes the problem, intended users, current tools or workflow, relevant data sources, constraints and the desired first deliverable. Scope, acceptance criteria, milestones and price are agreed before work begins. No public fixed-rate card is provided.
+For project discussions, a useful enquiry describes the problem, intended users, current tools or workflow, relevant data sources, constraints and the desired first deliverable. Scope, acceptance criteria, milestones and price are agreed before work begins. Only the typical INR ranges above are published; there is no fixed-rate card.
 
 ## 8. Source hierarchy and claim boundaries
 
@@ -165,7 +181,7 @@ The linked HTML pages are the primary sources. The homepage is the starting poin
 
 Claim boundaries:
 - Portfolio project scope is not the same as an independently verified client or production result.
-- Employers, client names, testimonials, certifications, years of experience, project budgets, fixed rates, availability dates, performance metrics and delivery guarantees are not specified unless a published page states them.
+- Employers, client names, testimonials, certifications, years of experience, fixed rates beyond the published typical ranges, availability dates, performance metrics and delivery guarantees are not specified unless a published page states them.
 - The financial-software examples are not financial advice and make no claim of audited financial accuracy.
 - The project illustrations are schematic drawings, not real customer, production, personal-finance or operational records.
 

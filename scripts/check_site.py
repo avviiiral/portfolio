@@ -180,6 +180,10 @@ def ld_nodes(source: str) -> dict:
     return nodes
 
 
+# A question heading (h2/h3, never spanning into another heading) followed directly by its answer-lead paragraph.
+ANSWER_LEAD = r'<h([23])\b[^>]*>((?:(?!</?h[1-6]\b).)*?)</h\1>\s*<p class="[^"]*\banswer-lead\b[^"]*">(.*?)</p>'
+
+
 def check_faq(rel: str, source: str, nodes: dict) -> list:
     """FAQPage answers must say exactly what the visible FAQ says: schema that drifts from the page
     is misleading. Answers stay about 40-60 words, the length answer engines and voice assistants quote."""
@@ -194,7 +198,7 @@ def check_faq(rel: str, source: str, nodes: dict) -> list:
         problems.append(f"{rel}: FAQPage structured data does not match the visible FAQ questions and answers")
     for question, answer in visible_faq:
         words = len(answer.split())
-        if not 35 <= words <= 70:
+        if not 40 <= words <= 60:
             problems.append(f"{rel}: FAQ answer to '{question}' has {words} words; keep answers about 40-60 words for answer engines")
     return problems
 
@@ -267,7 +271,8 @@ def main() -> int:
         expected_home_sections = {"hero", "about", "home-pathways", "featured-work", "how-to-start", "home-writing", "faq", "home-contact"}
         if set(home_sections) != expected_home_sections:
             errors.append(f"index.html: expected compact homepage sections {sorted(expected_home_sections)}, found {sorted(set(home_sections))}")
-        if not re.search(r'<h1\b[^>]*>\s*Aviral Goyal\s*</h1>', home_source):
+        # The H1 opens with the name; a role line may follow inside it.
+        if not re.search(r'<h1\b[^>]*>\s*Aviral Goyal\b', home_source):
             errors.append("index.html: primary heading should identify Aviral Goyal")
         if re.search(r'<form\b', home_source, re.I):
             errors.append("index.html: move the long enquiry form to /contact/ to keep the homepage concise")
@@ -572,6 +577,8 @@ def main() -> int:
         ("/contact/index.html", "/contact/", "301"),
         ("/privacy/index.html", "/privacy/", "301"),
         ("/projects/bgliin-ai.html", "/projects/bgliin-ai", "301"),
+        ("/projects/visioncount-multi-model.html", "/projects/visioncount-multi-model", "301"),
+        ("/projects/tcs-power-bi-stock-analysis.html", "/projects/tcs-power-bi-stock-analysis", "301"),
         ("/projects/personal-wealth-monitoring.html", "/projects/personal-wealth-monitoring", "301"),
         ("/projects/ai-data-analyst-agent.html", "/projects/ai-data-analyst-agent", "301"),
         ("/articles/multi-camera-monitoring.html", "/articles/multi-camera-monitoring", "301"),
@@ -610,6 +617,20 @@ def main() -> int:
         dates = shown | modified | ({lastmod} if lastmod else set())
         if len(dates) != 1 or not modified or not lastmod:
             errors.append(f"{rel}: visible 'Last updated', dateModified and sitemap lastmod must all be set and equal (found {sorted(dates)})")
+
+    # Answer-first sections: the paragraph under a question heading answers it in 40-60 words, the
+    # length answer engines quote, and the heading before it is phrased as the question.
+    for page_path in pages:
+        page_source = page_path.read_text(encoding="utf-8")
+        rel = page_path.relative_to(ROOT).as_posix()
+        for _, heading, answer in re.findall(ANSWER_LEAD, page_source, re.S):
+            words = len(visible_text(answer).split())
+            if not 40 <= words <= 60:
+                errors.append(f"{rel}: answer under '{visible_text(heading)}' has {words} words; keep it to 40-60")
+            if not visible_text(heading).endswith("?"):
+                errors.append(f"{rel}: heading '{visible_text(heading)}' before an answer-lead should be a question")
+        if page_source.count("answer-lead") != len(re.findall(ANSWER_LEAD, page_source, re.S)) + page_source.count('".answer-lead"'):
+            errors.append(f"{rel}: every answer-lead paragraph must follow its question heading directly")
 
     # Privacy notice: dated, reachable from every site footer and from the form that collects data.
     privacy_page = ROOT / "privacy" / "index.html"
@@ -721,6 +742,8 @@ def main() -> int:
         "projects/bgliin-ai.html": "bgliin",
         "projects/personal-wealth-monitoring.html": "pwms",
         "projects/ai-data-analyst-agent.html": "analyst",
+        "projects/visioncount-multi-model.html": "visioncount",
+        "projects/tcs-power-bi-stock-analysis.html": "tcs",
         "services/index.html": "services",
         "services/3d-scroll-websites/index.html": "web3d",
         "resume/index.html": "skills",

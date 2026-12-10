@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtm.js) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TT9Q7MHF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- End Google tag -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f3ee">
+<title>VisionCount: Multi-Camera YOLOv8 Counting with Streamlit</title>
+<meta name="description" content="An open-source Python app that runs a separate YOLOv8 model per RTSP camera, logs counts to CSV every 60 seconds and charts them in Streamlit dashboards.">
+<meta name="robots" content="index,follow">
+<meta name="author" content="Aviral Goyal">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://aviral-goyal.netlify.app/projects/visioncount-multi-model">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-10">
+<meta property="article:modified_time" content="2026-12-10">
+<meta property="og:title" content="VisionCount Multi-Model | One YOLOv8 Model per Camera">
+<meta property="og:description" content="An open-source Python app that runs a separate YOLOv8 model per RTSP camera, logs counts to CSV every 60 seconds and charts them in Streamlit dashboards.">
+<meta property="og:url" content="https://aviral-goyal.netlify.app/projects/visioncount-multi-model">
+<meta property="og:site_name" content="Aviral Goyal">
+<meta property="og:image" content="https://aviral-goyal.netlify.app/assets/social/visioncount.jpg">
+<meta property="og:image:alt" content="VisionCount case study card with a drawing of cameras, worker threads, per-camera models, a CSV log and a dashboard">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VisionCount Multi-Model | One YOLOv8 Model per Camera">
+<meta name="twitter:description" content="An open-source Python app that runs a separate YOLOv8 model per RTSP camera, logs counts to CSV every 60 seconds and charts them in Streamlit dashboards.">
+<meta name="twitter:image" content="https://aviral-goyal.netlify.app/assets/social/visioncount.jpg">
+<style>:root {
+  color-scheme:dark;
+  --bg:#050810;
+  --surface:#0f1830;
+  --border:#1a2a50;
+  --text:#e8eeff;
+  --muted:#9aa9d0;
+  --blue:#60a5fa;
+  --cyan:#67e8f9
+}
+* {
+  box-sizing:border-box
+}
+body {
+  margin:0;
+  background:radial-gradient(ellipse at top right,#111c3b 0,transparent 50%),var(--bg);
+  color:var(--text);
+  font:16px/1.7 system-ui,-apple-system,Segoe UI,sans-serif
+}
+main {
+  max-width:920px;
+  margin:auto;
+  padding:56px 22px 80px
+}
+.back {
+  color:var(--cyan);
+  text-decoration:none
+}
+.eyebrow {
+  margin-top:56px;
+  color:var(--cyan);
+  font:12px ui-monospace,monospace;
+  letter-spacing:.16em;
+  text-transform:uppercase
+}
+h1 {
+  font-size:clamp(2.2rem,6vw,4rem);
+  line-height:1.08;
+  letter-spacing:-.04em;
+  margin:.7rem 0 1rem
+}
+h2 {
+  font-size:1.35rem;
+  margin:2.2rem 0 .5rem
+}
+p,li {
+  color:var(--muted)
+}
+.lead {
+  font-size:1.15rem;
+  max-width:760px
+}
+.chips {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:24px 0
+}
+.chips span {
+  border:1px solid var(--border);
+  background:var(--surface);
+  padding:6px 10px;
+  border-radius:8px;
+  color:var(--text);
+  font-size:.8rem
+}
+.panel {
+  border:1px solid var(--border);
+  background:rgba(15,24,48,.72);
+  border-radius:16px;
+  padding:22px;
+  margin-top:16px
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px
+}
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:32px
+}
+.btn {
+  display:inline-block;
+  padding:11px 16px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  text-decoration:none;
+  color:var(--text)
+}
+.btn.primary {
+  background:#2563eb;
+  border-color:#2563eb
+}
+@media(max-width:620px) {
+  main {
+    padding:28px 18px 56px
+  }
+  .grid {
+    grid-template-columns:1fr
+  }
+  .eyebrow {
+    margin-top:38px
+  }
+}
+/* Premium portfolio visual system */
+:root {
+  color-scheme:dark;
+  --bg:#080a0f;
+  --surface:#111720;
+  --border:#28313e;
+  --text:#f3f5f8;
+  --muted:#a7b0bf;
+  --blue:#a9c2e8;
+  --cyan:#9edbd7
+}
+* {
+  box-sizing:border-box
+}
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:2rem
+}
+body {
+  background:radial-gradient(ellipse at 80% 0%,rgba(114,133,167,.12),transparent 36%),var(--bg);
+  color:var(--text);
+  font:16px/1.8 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  letter-spacing:-.008em
+}
+main {
+  max-width:980px;
+  padding:clamp(28px,6vw,76px) clamp(20px,4vw,36px) 90px
+}
+.back {
+  display:inline-flex;
+  align-items:center;
+  gap:.5rem;
+  color:var(--cyan);
+  font-size:.9rem;
+  font-weight:600;
+  text-decoration:none;
+  border:1px solid var(--border);
+  border-radius:999px;
+  padding:8px 14px;
+  transition:background .2s,border-color .2s
+}
+.back:hover {
+  background:#141c27;
+  border-color:#53657a
+}
+.eyebrow {
+  margin-top:clamp(44px,7vw,78px);
+  color:var(--cyan);
+  font:600 .72rem/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;
+  letter-spacing:.16em
+}
+h1 {
+  font-size:clamp(2.5rem,7vw,5rem);
+  line-height:1.02;
+  letter-spacing:-.065em;
+  font-weight:700;
+  max-width:850px;
+  margin:1rem 0 1.4rem
+}
+.lead,.intro,.summary {
+  font-size:clamp(1.05rem,2vw,1.25rem);
+  line-height:1.8;
+  color:var(--muted);
+  max-width:760px
+}
+h2 {
+  font-size:clamp(1.45rem,3vw,2rem);
+  line-height:1.2;
+  letter-spacing:-.04em;
+  margin:3rem 0 1rem
+}
+h3 {
+  font-size:1.08rem;
+  letter-spacing:-.02em;
+  margin:1.5rem 0 .5rem
+}
+p,li {
+  color:#b3bdcb
+}
+a {
+  color:var(--cyan);
+  text-underline-offset:4px
+}
+a:focus-visible {
+  outline:2px solid var(--cyan);
+  outline-offset:4px;
+  border-radius:4px
+}
+ul,ol {
+  padding-left:1.35rem
+}
+li {
+  padding-left:.2rem;
+  margin:.3rem 0
+}
+section,.panel,.callout,.metric,.stack,.architecture,.result,.takeaway {
+  border-color:var(--border)
+}
+pre,code {
+  font-size:.88em
+}
+pre {
+  overflow:auto;
+  padding:1rem;
+  background:#0d121a;
+  border:1px solid var(--border);
+  border-radius:12px
+}
+hr {
+  border:0;
+  border-top:1px solid var(--border);
+  margin:2.5rem 0
+}
+@media(max-width:600px) {
+  main {
+    padding-left:20px;
+    padding-right:20px
+  }
+  .eyebrow {
+    margin-top:42px
+  }
+  h2 {
+    margin-top:2.3rem
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior:auto
+  }
+  *,*::before,*::after {
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important
+  }
+}
+
+/* Phase 1: compact card headings and resilient small-screen layout. */
+.panel > h2:first-child,
+.grid > .panel > h2:first-child {
+  margin-top: 0;
+}
+.panel > :last-child {
+  margin-bottom: 0;
+}
+.grid,
+.panel,
+main,
+.actions,
+.chips {
+  min-width: 0;
+}
+.grid > * {
+  min-width: 0;
+}
+main {
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+.architecture-case,
+pre,
+table {
+  max-width: 100%;
+}
+.architecture-case {
+  overscroll-behavior-inline: contain;
+}
+pre {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+@media (max-width: 640px) {
+  main {
+    padding: 28px 16px 52px;
+  }
+  h1 {
+    font-size: clamp(2rem, 9vw, 3.25rem);
+    line-height: 1.08;
+    overflow-wrap: anywhere;
+  }
+  h2 {
+    font-size: clamp(1.3rem, 5.5vw, 1.8rem);
+    line-height: 1.2;
+    margin-top: 2rem;
+    text-wrap: balance;
+  }
+  .panel {
+    padding: 16px;
+    border-radius: 14px;
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .actions {
+    gap: 10px;
+  }
+  .btn {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+  .architecture-case {
+    padding-bottom: .75rem;
+  }
+}
+
+</style>
+  <link rel="stylesheet" href="/portfolio-refresh.css">
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://aviral-goyal.netlify.app/projects/visioncount-multi-model#article",
+   "headline": "VisionCount Multi-Model: one YOLOv8 model per camera",
+   "description": "An open-source Python app that runs a separate YOLOv8 model per RTSP camera, logs counts to CSV every 60 seconds and charts them in Streamlit dashboards.",
+   "url": "https://aviral-goyal.netlify.app/projects/visioncount-multi-model",
+   "mainEntityOfPage": "https://aviral-goyal.netlify.app/projects/visioncount-multi-model",
+   "image": "https://aviral-goyal.netlify.app/assets/social/visioncount.jpg",
+   "inLanguage": "en-IN",
+   "datePublished": "2026-12-10",
+   "dateModified": "2026-12-10",
+   "author": {
+    "@type": "Person",
+    "@id": "https://aviral-goyal.netlify.app/#person",
+    "name": "Aviral Goyal",
+    "url": "https://aviral-goyal.netlify.app/"
+   },
+   "publisher": {
+    "@id": "https://aviral-goyal.netlify.app/#person"
+   },
+   "isPartOf": {
+    "@id": "https://aviral-goyal.netlify.app/#website"
+   },
+   "articleSection": "Case study",
+   "about": {
+    "@type": "SoftwareSourceCode",
+    "name": "VisionCount Multi-Model",
+    "codeRepository": "https://github.com/avviiiral/visioncount-multi-model",
+    "programmingLanguage": "Python",
+    "runtimePlatform": "Streamlit, Ultralytics YOLOv8, OpenCV, Pandas, Plotly",
+    "author": {
+     "@id": "https://aviral-goyal.netlify.app/#person"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://aviral-goyal.netlify.app/projects/visioncount-multi-model#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://aviral-goyal.netlify.app/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Projects",
+     "item": "https://aviral-goyal.netlify.app/projects/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "VisionCount Multi-Model",
+     "item": "https://aviral-goyal.netlify.app/projects/visioncount-multi-model"
+    }
+   ]
+  }
+ ]
+}
+</script>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/case-study.css">
+<link rel="stylesheet" href="/assets/css/page-scene.css">
+<link rel="stylesheet" href="/assets/css/project-illustrations.css">
+<link rel="stylesheet" href="/assets/css/enquiry-bar.css">
+</head>
+<body>
+<script>
+try {
+  if (localStorage.getItem("theme") === "dark") document.body.classList.add("dark");
+} catch (error) {}
+</script>
+<div class="reading-progress" aria-hidden="true"><span></span></div>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<button class="mode-toggle" id="modeToggle" type="button" title="Toggle theme" aria-label="Switch to dark theme" aria-pressed="false">DARK</button>
+<main id="main-content">
+<div class="crumbs" role="navigation" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/projects/">Projects</a></li><li><span aria-current="page">VisionCount Multi-Model</span></li></ol></div>
+<div class="eyebrow">Selected work / Computer vision</div>
+<h1 id="visioncount-one-model-per-camera">VisionCount Multi-Model: one YOLOv8 model per camera</h1>
+<p class="lead">An open-source Python application that watches up to ten RTSP cameras, runs a separate YOLOv8 model for each one, logs counts to CSV every minute and charts them in Streamlit. It is a configurable starting point for sites where each camera sees a different scene.</p>
+<p class="byline">By <a href="/#about">Aviral Goyal</a> · Published <time datetime="2026-12-10">10 December 2026</time> · Last updated <time datetime="2026-12-10">10 December 2026</time></p>
+<div class="chips"><span>Python</span><span>YOLOv8</span><span>OpenCV</span><span>Streamlit</span><span>Pandas</span><span>Plotly</span><span>RTSP</span></div>
+<figure class="page-figure page-figure--wide" data-page-scene="visioncount" data-scene-mode="static">
+  <figcaption class="page-figure-caption">
+    <span class="page-figure-title">Plate 14 — One camera, one model</span>
+    <span class="page-figure-status" aria-hidden="true"><span class="page-figure-status-static">Axonometric · schematic</span><span class="page-figure-status-live">Live model · schematic</span></span>
+    <span class="visually-hidden">Drawing of the VisionCount pipeline across five stations: RTSP cameras on posts, one worker lane per camera with frames moving through a small buffer, a rack of per-camera YOLOv8 models, a stacked CSV count log and a Streamlit dashboard screen with bars.</span>
+  </figcaption>
+  <div class="page-figure-drawing" data-scene-viewport>
+    <img class="page-figure-poster page-figure-poster-light" src="/assets/posters/visioncount.svg" alt="" width="839" height="371" decoding="async">
+    <img class="page-figure-poster page-figure-poster-dark" src="/assets/posters/visioncount-dark.svg" alt="" width="839" height="371" loading="lazy" decoding="async">
+  </div>
+  <ul class="page-figure-keys" aria-label="Highlight a stage in the drawing">
+    <li><button class="page-figure-key" type="button" data-scene-link="cameras" data-scene-label="Cameras" aria-pressed="false"><span>01 · RTSP</span>Cameras</button></li>
+    <li><button class="page-figure-key" type="button" data-scene-link="workers" data-scene-label="Worker per camera" aria-pressed="false"><span>02 · Threads</span>Worker per camera</button></li>
+    <li><button class="page-figure-key" type="button" data-scene-link="models" data-scene-label="Model per camera" aria-pressed="false"><span>03 · YOLOv8</span>Model per camera</button></li>
+    <li><button class="page-figure-key" type="button" data-scene-link="log" data-scene-label="Count log" aria-pressed="false"><span>04 · CSV</span>Count log</button></li>
+    <li><button class="page-figure-key" type="button" data-scene-link="dashboard" data-scene-label="Dashboards" aria-pressed="false"><span>05 · Streamlit</span>Dashboards</button></li>
+  </ul>
+  <a class="page-figure-cta" href="/services/3d-scroll-websites/" data-plate-cta>Designed and built for this site <span>Get a 3D experience for your product →</span></a>
+</figure>
+<h2 id="what-is-visioncount">What is VisionCount Multi-Model?</h2>
+<p class="answer-lead">VisionCount is a Streamlit application for counting objects across several IP cameras when each camera needs its own detector, for example a gate, a conveyor and a packing table. Every camera gets its own YOLOv8 weights, class filter and confidence threshold, and every count is logged to CSV for hourly, daily and monthly charts.</p>
+
+<h2 id="architecture">How does the architecture work?</h2>
+<p class="answer-lead">A configuration file lists up to ten cameras, each with an RTSP address, a model file, the class to count and a threshold. One background thread per camera reads frames, resizes them to 640×360, runs that camera’s model and places an annotated JPEG in a two-frame buffer. Streamlit pages read those buffers and the CSV log.</p>
+<div class="architecture-scroll">
+<div class="architecture-case" aria-label="System flow">
+<div>RTSP cameras <small>Up to ten</small></div><span aria-hidden="true">→</span><div>Worker threads <small>One per camera</small></div><span aria-hidden="true">→</span><div>YOLOv8 models <small>One per camera</small></div><span aria-hidden="true">→</span><div>Count log <small>CSV · every 60 s</small></div><span aria-hidden="true">→</span><div>Dashboards <small>Streamlit · Plotly</small></div>
+</div>
+</div>
+<ul>
+<li><strong>Lazy model registry:</strong> a model loads on its camera’s first frame and stays cached. Double-checked locking with one lock per camera stops two threads loading the same weights.</li>
+<li><strong>Drop-oldest buffer:</strong> when a camera’s two-frame buffer is full, the oldest frame is discarded, so the live grid always shows the newest annotated frame.</li>
+<li><strong>Reconnects:</strong> a stream that will not open, or stops returning frames, shows an error frame and retries after five seconds.</li>
+<li><strong>Logging:</strong> every 60 seconds each camera appends its name, count, date and time to a CSV file through a lock-protected writer.</li>
+<li><strong>Dashboards:</strong> a 5×2 live grid with model status and a monthly calendar; a camera page with hourly and 30-day charts; a day page with KPIs, a per-camera bar chart, a heatmap and a table.</li>
+</ul>
+
+<h2 id="model-per-camera">When does a separate model per camera make sense?</h2>
+<p class="answer-lead">When cameras look at different things: different products, angles or lighting that one set of weights handles poorly. The price is memory, because every camera loads its own model, and no batching across cameras. For identical stations, one shared model on a GPU, as in <a href="/projects/bgliin-ai">BGLIIN.AI</a>, uses the hardware far better.</p>
+<p>The project notes suggest the smallest YOLOv8 variant, or an ONNX export, when ten models strain memory, and staggering camera start-up on smaller machines.</p>
+
+<h2 id="what-count-measures">What does the count measure?</h2>
+<p class="answer-lead">The logged number is how many objects of the chosen class are in the frame at the moment of logging, once a minute. Hourly and daily charts add those snapshots up, so they show how busy each scene was over time. They are not a tally of unique items; that needs line-crossing or tracking, as in BGLIIN.AI.</p>
+
+<h2 id="production-changes">What would I change for production?</h2>
+<ul>
+<li>Camera workers are created in Streamlit’s per-browser session state, so a second open tab starts a second set of camera threads and writes duplicate CSV rows. A process-wide resource, or a separate capture service, fixes this.</li>
+<li>Read RTSP credentials from environment variables instead of the configuration file, as the project README already advises.</li>
+<li>Move the count log from CSV to SQLite or PostgreSQL once more than one process writes to it.</li>
+<li>Add line-crossing counts where the question is throughput rather than activity.</li>
+</ul>
+<p><em>No accuracy or frame-rate figures are published: they depend on each site’s models, cameras and hardware and need a benchmark from that site.</em></p>
+
+<h2 id="related">Related reading</h2>
+<ul>
+<li><a href="/projects/bgliin-ai">BGLIIN.AI: ten-camera production counting with one batched YOLOv8 model</a></li>
+<li><a href="/articles/multi-camera-monitoring">How to design a multi-camera YOLOv8 monitoring pipeline</a></li>
+<li><a href="/services/#ai-computer-vision">Computer vision services and typical budgets</a></li>
+</ul>
+<div class="actions"><a class="btn primary" href="/contact/?topic=visioncount">Discuss a camera counting project</a><a class="btn" href="https://github.com/avviiiral/visioncount-multi-model" target="_blank" rel="noopener noreferrer">GitHub repository</a><a class="btn" href="/projects/">More projects</a></div>
+</main>
+<aside class="enquiry-bar" data-enquiry-bar aria-label="Project enquiry" hidden>
+  <div class="enquiry-bar-text"><span class="enquiry-bar-kicker">VisionCount · Computer vision</span><span class="enquiry-bar-title">Planning a project like this?</span></div>
+  <a class="btn primary" href="/contact/?topic=visioncount">Discuss a camera counting project <span aria-hidden="true">→</span></a>
+  <button class="enquiry-bar-close" type="button" aria-label="Hide this enquiry bar" data-enquiry-bar-close><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></button>
+</aside>
+<a class="to-top" href="#main-content" aria-label="Back to top"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></a>
+<script>
+(() => {
+  const themeToggle = document.getElementById("modeToggle");
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+  function syncThemeToggle() {
+    const isDark = document.body.classList.contains("dark");
+    themeToggle.textContent = isDark ? "LIGHT" : "DARK";
+    themeToggle.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
+    themeToggle.setAttribute("aria-pressed", String(isDark));
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute("content", isDark ? "#121714" : "#f5f3ee");
+    }
+  }
+
+  themeToggle.addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+    try {
+      localStorage.setItem("theme", document.body.classList.contains("dark") ? "dark" : "light");
+    } catch (error) {}
+    syncThemeToggle();
+  });
+
+  syncThemeToggle();
+})();
+</script>
+<script type="module" src="/assets/js/page-scene.js"></script>
+<script type="module" src="/assets/js/enquiry-bar.js"></script>
+</body></html>

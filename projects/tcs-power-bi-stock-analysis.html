@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtm.js) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TT9Q7MHF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- End Google tag -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f3ee">
+<title>TCS Stock Analysis in Power BI: Six Years of NSE Data</title>
+<meta name="description" content="A Power BI report on six years of TCS daily prices: combining yearly NSE CSV exports in Pandas, cleaning Indian number formats and lessons on aggregation.">
+<meta name="robots" content="index,follow">
+<meta name="author" content="Aviral Goyal">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://aviral-goyal.netlify.app/projects/tcs-power-bi-stock-analysis">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-10">
+<meta property="article:modified_time" content="2026-12-10">
+<meta property="og:title" content="TCS Stock Market Analysis in Power BI, 2020–2026">
+<meta property="og:description" content="A Power BI report on six years of TCS daily prices: combining yearly NSE CSV exports in Pandas, cleaning Indian number formats and lessons on aggregation.">
+<meta property="og:url" content="https://aviral-goyal.netlify.app/projects/tcs-power-bi-stock-analysis">
+<meta property="og:site_name" content="Aviral Goyal">
+<meta property="og:image" content="https://aviral-goyal.netlify.app/assets/social/tcs.jpg">
+<meta property="og:image:alt" content="TCS Power BI case study card with a drawing of yearly exports, a cleaning step, a one-table model and a report">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TCS Stock Market Analysis in Power BI, 2020–2026">
+<meta name="twitter:description" content="A Power BI report on six years of TCS daily prices: combining yearly NSE CSV exports in Pandas, cleaning Indian number formats and lessons on aggregation.">
+<meta name="twitter:image" content="https://aviral-goyal.netlify.app/assets/social/tcs.jpg">
+<style>:root {
+  color-scheme:dark;
+  --bg:#050810;
+  --surface:#0f1830;
+  --border:#1a2a50;
+  --text:#e8eeff;
+  --muted:#9aa9d0;
+  --blue:#60a5fa;
+  --cyan:#67e8f9
+}
+* {
+  box-sizing:border-box
+}
+body {
+  margin:0;
+  background:radial-gradient(ellipse at top right,#111c3b 0,transparent 50%),var(--bg);
+  color:var(--text);
+  font:16px/1.7 system-ui,-apple-system,Segoe UI,sans-serif
+}
+main {
+  max-width:920px;
+  margin:auto;
+  padding:56px 22px 80px
+}
+.back {
+  color:var(--cyan);
+  text-decoration:none
+}
+.eyebrow {
+  margin-top:56px;
+  color:var(--cyan);
+  font:12px ui-monospace,monospace;
+  letter-spacing:.16em;
+  text-transform:uppercase
+}
+h1 {
+  font-size:clamp(2.2rem,6vw,4rem);
+  line-height:1.08;
+  letter-spacing:-.04em;
+  margin:.7rem 0 1rem
+}
+h2 {
+  font-size:1.35rem;
+  margin:2.2rem 0 .5rem
+}
+p,li {
+  color:var(--muted)
+}
+.lead {
+  font-size:1.15rem;
+  max-width:760px
+}
+.chips {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:24px 0
+}
+.chips span {
+  border:1px solid var(--border);
+  background:var(--surface);
+  padding:6px 10px;
+  border-radius:8px;
+  color:var(--text);
+  font-size:.8rem
+}
+.panel {
+  border:1px solid var(--border);
+  background:rgba(15,24,48,.72);
+  border-radius:16px;
+  padding:22px;
+  margin-top:16px
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px
+}
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:32px
+}
+.btn {
+  display:inline-block;
+  padding:11px 16px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  text-decoration:none;
+  color:var(--text)
+}
+.btn.primary {
+  background:#2563eb;
+  border-color:#2563eb
+}
+@media(max-width:620px) {
+  main {
+    padding:28px 18px 56px
+  }
+  .grid {
+    grid-template-columns:1fr
+  }
+  .eyebrow {
+    margin-top:38px
+  }
+}
+/* Premium portfolio visual system */
+:root {
+  color-scheme:dark;
+  --bg:#080a0f;
+  --surface:#111720;
+  --border:#28313e;
+  --text:#f3f5f8;
+  --muted:#a7b0bf;
+  --blue:#a9c2e8;
+  --cyan:#9edbd7
+}
+* {
+  box-sizing:border-box
+}
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:2rem
+}
+body {
+  background:radial-gradient(ellipse at 80% 0%,rgba(114,133,167,.12),transparent 36%),var(--bg);
+  color:var(--text);
+  font:16px/1.8 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  letter-spacing:-.008em
+}
+main {
+  max-width:980px;
+  padding:clamp(28px,6vw,76px) clamp(20px,4vw,36px) 90px
+}
+.back {
+  display:inline-flex;
+  align-items:center;
+  gap:.5rem;
+  color:var(--cyan);
+  font-size:.9rem;
+  font-weight:600;
+  text-decoration:none;
+  border:1px solid var(--border);
+  border-radius:999px;
+  padding:8px 14px;
+  transition:background .2s,border-color .2s
+}
+.back:hover {
+  background:#141c27;
+  border-color:#53657a
+}
+.eyebrow {
+  margin-top:clamp(44px,7vw,78px);
+  color:var(--cyan);
+  font:600 .72rem/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;
+  letter-spacing:.16em
+}
+h1 {
+  font-size:clamp(2.5rem,7vw,5rem);
+  line-height:1.02;
+  letter-spacing:-.065em;
+  font-weight:700;
+  max-width:850px;
+  margin:1rem 0 1.4rem
+}
+.lead,.intro,.summary {
+  font-size:clamp(1.05rem,2vw,1.25rem);
+  line-height:1.8;
+  color:var(--muted);
+  max-width:760px
+}
+h2 {
+  font-size:clamp(1.45rem,3vw,2rem);
+  line-height:1.2;
+  letter-spacing:-.04em;
+  margin:3rem 0 1rem
+}
+h3 {
+  font-size:1.08rem;
+  letter-spacing:-.02em;
+  margin:1.5rem 0 .5rem
+}
+p,li {
+  color:#b3bdcb
+}
+a {
+  color:var(--cyan);
+  text-underline-offset:4px
+}
+a:focus-visible {
+  outline:2px solid var(--cyan);
+  outline-offset:4px;
+  border-radius:4px
+}
+ul,ol {
+  padding-left:1.35rem
+}
+li {
+  padding-left:.2rem;
+  margin:.3rem 0
+}
+section,.panel,.callout,.metric,.stack,.architecture,.result,.takeaway {
+  border-color:var(--border)
+}
+pre,code {
+  font-size:.88em
+}
+pre {
+  overflow:auto;
+  padding:1rem;
+  background:#0d121a;
+  border:1px solid var(--border);
+  border-radius:12px
+}
+hr {
+  border:0;
+  border-top:1px solid var(--border);
+  margin:2.5rem 0
+}
+@media(max-width:600px) {
+  main {
+    padding-left:20px;
+    padding-right:20px
+  }
+  .eyebrow {
+    margin-top:42px
+  }
+  h2 {
+    margin-top:2.3rem
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior:auto
+  }
+  *,*::before,*::after {
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important
+  }
+}
+
+/* Phase 1: compact card headings and resilient small-screen layout. */
+.panel > h2:first-child,
+.grid > .panel > h2:first-child {
+  margin-top: 0;
+}
+.panel > :last-child {
+  margin-bottom: 0;
+}
+.grid,
+.panel,
+main,
+.actions,
+.chips {
+  min-width: 0;
+}
+.grid > * {
+  min-width: 0;
+}
+main {
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+.architecture-case,
+pre,
+table {
+  max-width: 100%;
+}
+.architecture-case {
+  overscroll-behavior-inline: contain;
+}
+pre {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+@media (max-width: 640px) {
+  main {
+    padding: 28px 16px 52px;
+  }
+  h1 {
+    font-size: clamp(2rem, 9vw, 3.25rem);
+    line-height: 1.08;
+    overflow-wrap: anywhere;
+  }
+  h2 {
+    font-size: clamp(1.3rem, 5.5vw, 1.8rem);
+    line-height: 1.2;
+    margin-top: 2rem;
+    text-wrap: balance;
+  }
+  .panel {
+    padding: 16px;
+    border-radius: 14px;
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .actions {
+    gap: 10px;
+  }
+  .btn {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+  .architecture-case {
+    padding-bottom: .75rem;
+  }
+}
+
+</style>
+  <link rel="stylesheet" href="/portfolio-refresh.css">
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://aviral-goyal.netlify.app/projects/tcs-power-bi-stock-analysis#article",
+   "headline": "TCS stock market analysis in Power BI, 2020–2026",
+   "description": "A Power BI report on six years of TCS daily prices: combining yearly NSE CSV exports in Pandas, cleaning Indian number formats and lessons on aggregation.",
+   "url": "https://aviral-goyal.netlify.app/projects/tcs-power-bi-stock-analysis",
+   "mainEntityOfPage": "https://aviral-goyal.netlify.app/projects/tcs-power-bi-stock-analysis",
+   "image": "https://aviral-goyal.netlify.app/assets/social/tcs.jpg",
+   "inLanguage": "en-IN",
+   "datePublished": "2026-12-10",
+   "dateModified": "2026-12-10",
+   "author": {
+    "@type": "Person",
+    "@id": "https://aviral-goyal.netlify.app/#person",
+    "name": "Aviral Goyal",
+    "url": "https://aviral-goyal.netlify.app/"
+   },
+   "publisher": {
+    "@id": "https://aviral-goyal.netlify.app/#person"
+   },
+   "isPartOf": {
+    "@id": "https://aviral-goyal.netlify.app/#website"
+   },
+   "articleSection": "Case study",
+   "about": [
+    {
+     "@type": "SoftwareSourceCode",
+     "name": "TCS Stock Market Analysis (Power BI)",
+     "codeRepository": "https://github.com/avviiiral/TCS-Stock-Market-Analysis-PowerBI",
+     "programmingLanguage": [
+      "Python",
+      "DAX"
+     ],
+     "runtimePlatform": "Power BI Desktop, Pandas",
+     "author": {
+      "@id": "https://aviral-goyal.netlify.app/#person"
+     }
+    },
+    {
+     "@type": "Corporation",
+     "name": "Tata Consultancy Services",
+     "alternateName": "TCS",
+     "tickerSymbol": "NSE:TCS"
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://aviral-goyal.netlify.app/projects/tcs-power-bi-stock-analysis#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://aviral-goyal.netlify.app/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Projects",
+     "item": "https://aviral-goyal.netlify.app/projects/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "TCS stock analysis in Power BI",
+     "item": "https://aviral-goyal.netlify.app/projects/tcs-power-bi-stock-analysis"
+    }
+   ]
+  }
+ ]
+}
+</script>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/case-study.css">
+<link rel="stylesheet" href="/assets/css/page-scene.css">
+<link rel="stylesheet" href="/assets/css/project-illustrations.css">
+<link rel="stylesheet" href="/assets/css/enquiry-bar.css">
+</head>
+<body>
+<script>
+try {
+  if (localStorage.getItem("theme") === "dark") document.body.classList.add("dark");
+} catch (error) {}
+</script>
+<div class="reading-progress" aria-hidden="true"><span></span></div>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<button class="mode-toggle" id="modeToggle" type="button" title="Toggle theme" aria-label="Switch to dark theme" aria-pressed="false">DARK</button>
+<main id="main-content">
+<div class="crumbs" role="navigation" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/projects/">Projects</a></li><li><span aria-current="page">TCS stock analysis in Power BI</span></li></ol></div>
+<div class="eyebrow">Selected work / Power BI &amp; data analytics</div>
+<h1 id="tcs-stock-analysis-power-bi">TCS stock market analysis in Power BI, 2020–2026</h1>
+<p class="lead">A three-page Power BI report on six years of Tata Consultancy Services (TCS) daily share prices. Six yearly quote exports are combined with Pandas, loaded as one table and explored by year, quarter, month and trading day.</p>
+<p class="byline">By <a href="/#about">Aviral Goyal</a> · Published <time datetime="2026-12-10">10 December 2026</time> · Last updated <time datetime="2026-12-10">10 December 2026</time></p>
+<div class="chips"><span>Power BI</span><span>Power Query</span><span>DAX</span><span>Python</span><span>Pandas</span><span>NSE data</span></div>
+<figure class="page-figure page-figure--wide" data-page-scene="tcs" data-scene-mode="static">
+  <figcaption class="page-figure-caption">
+    <span class="page-figure-title">Plate 15 — Six exports, one report</span>
+    <span class="page-figure-status" aria-hidden="true"><span class="page-figure-status-static">Axonometric · schematic</span><span class="page-figure-status-live">Live model · schematic</span></span>
+    <span class="visually-hidden">Drawing of the TCS report pipeline across four stations: a stack of six yearly quote exports, a gate where they are combined and cleaned, a flat grid for the one-table model, and a report screen with a line chart and bars.</span>
+  </figcaption>
+  <div class="page-figure-drawing" data-scene-viewport>
+    <img class="page-figure-poster page-figure-poster-light" src="/assets/posters/tcs.svg" alt="" width="741" height="300" decoding="async">
+    <img class="page-figure-poster page-figure-poster-dark" src="/assets/posters/tcs-dark.svg" alt="" width="741" height="300" loading="lazy" decoding="async">
+  </div>
+  <ul class="page-figure-keys" aria-label="Highlight a stage in the drawing">
+    <li><button class="page-figure-key" type="button" data-scene-link="exports" data-scene-label="Yearly exports" aria-pressed="false"><span>01 · NSE CSV</span>Yearly exports</button></li>
+    <li><button class="page-figure-key" type="button" data-scene-link="combine" data-scene-label="Combine &amp; clean" aria-pressed="false"><span>02 · Pandas</span>Combine &amp; clean</button></li>
+    <li><button class="page-figure-key" type="button" data-scene-link="model" data-scene-label="Data model" aria-pressed="false"><span>03 · One table</span>Data model</button></li>
+    <li><button class="page-figure-key" type="button" data-scene-link="report" data-scene-label="Report pages" aria-pressed="false"><span>04 · Power BI</span>Report pages</button></li>
+  </ul>
+  <a class="page-figure-cta" href="/services/3d-scroll-websites/" data-plate-cta>Designed and built for this site <span>Get a 3D experience for your product →</span></a>
+</figure>
+<h2 id="what-it-shows">What does the TCS Power BI dashboard show?</h2>
+<p class="answer-lead">Average open, close, daily high and daily low prices for TCS shares between February 2020 and February 2026. The overview page has four KPI cards, year and quarter range sliders and yearly bar charts; a trend page charts prices by day of month, month, quarter and year; a table page lists every trading day.</p>
+<div class="case-shots">
+<figure><img src="/assets/projects/tcs-power-bi-overview.webp" alt="Power BI overview page titled TCS Stock Market Dashboard: four KPI cards for average close, open, daily high and daily low, year and quarter range sliders, and bar charts of average open and close and average low and high by year from 2020 to 2026." width="1200" height="675" loading="lazy" decoding="async"><figcaption>Overview page: KPI cards, range sliders and yearly averages.</figcaption></figure>
+<figure><img src="/assets/projects/tcs-power-bi-trends.webp" alt="Power BI trend page with four line charts of TCS open, close, high and low prices by day of month, month, quarter and year." width="1200" height="673" loading="lazy" decoding="async"><figcaption>Trend page. These charts sum prices, which is why day 31 and 2026 dip; see version 2 below.</figcaption></figure>
+<figure><img src="/assets/projects/tcs-power-bi-table.webp" alt="Power BI table page listing TCS open, high, low and close prices by year, quarter, month and day." width="1200" height="670" loading="lazy" decoding="async"><figcaption>Table page: daily prices on a date hierarchy.</figcaption></figure>
+</div>
+
+<h2 id="data-source">Where does the data come from?</h2>
+<p class="answer-lead">Six CSV files, one per year from 11 February 2020 to 10 February 2026, in the format of NSE India’s historical quote download for TCS equity shares. Together they hold 1,493 rows covering 1,490 trading days, with 14 columns including open, high, low, close, VWAP, 52-week high and low, traded value and number of trades.</p>
+
+<h2 id="data-preparation">How was the data prepared?</h2>
+<p class="answer-lead">A short Pandas script reads the six exports and concatenates them into one file. Power BI then has to handle three details: prices and traded value arrive as text with Indian digit grouping such as 3,73,28,84,248.70, dates arrive as 11-Feb-21, and the yearly files overlap on their boundary dates, so three days appear twice.</p>
+
+<h2 id="report-design">How is the report built?</h2>
+<p class="answer-lead">One table and Power BI’s automatic date hierarchy, with no separate date table. Year, quarter, month and day columns are derived from the trading date, and the visuals use Power BI’s built-in aggregations rather than named DAX measures: averages on the overview page, sums on the trend and table pages. That kept version one quick to build.</p>
+
+<h2 id="version-2">What would I change in version 2?</h2>
+<p class="answer-lead">Replace the sums on the trend page with averages or explicit DAX measures. Summing prices makes any bucket with fewer trading days look like a fall: day 31 exists in only seven months, and 2026 has 28 trading days against about 249 in a full year. Then add a date table and remove the duplicate rows.</p>
+<ul>
+<li>Named measures such as average close, daily range and total volume, reused on every page.</li>
+<li>A marked date table for year-on-year change, moving averages and volatility.</li>
+<li>Remove the three repeated boundary dates in Power Query; at day level, summing shows those days at twice their price.</li>
+<li>Use the VWAP and traded-value columns the exports already contain.</li>
+</ul>
+
+<h2 id="related">Related reading</h2>
+<ul>
+<li><a href="/articles/auditable-portfolio-calculations">How to make portfolio calculations auditable</a></li>
+<li><a href="/projects/personal-wealth-monitoring">Personal Wealth Monitoring System: investment tracking in Django and Angular</a></li>
+<li><a href="/services/#power-bi-dashboards">Power BI dashboard services and typical budgets</a></li>
+</ul>
+<div class="actions"><a class="btn primary" href="/contact/?topic=tcs">Discuss a Power BI report</a><a class="btn" href="https://github.com/avviiiral/TCS-Stock-Market-Analysis-PowerBI" target="_blank" rel="noopener noreferrer">GitHub repository</a><a class="btn" href="/projects/">More projects</a></div>
+</main>
+<aside class="enquiry-bar" data-enquiry-bar aria-label="Project enquiry" hidden>
+  <div class="enquiry-bar-text"><span class="enquiry-bar-kicker">TCS analysis · Power BI</span><span class="enquiry-bar-title">Planning a project like this?</span></div>
+  <a class="btn primary" href="/contact/?topic=tcs">Discuss a Power BI report <span aria-hidden="true">→</span></a>
+  <button class="enquiry-bar-close" type="button" aria-label="Hide this enquiry bar" data-enquiry-bar-close><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></button>
+</aside>
+<a class="to-top" href="#main-content" aria-label="Back to top"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></a>
+<script>
+(() => {
+  const themeToggle = document.getElementById("modeToggle");
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+  function syncThemeToggle() {
+    const isDark = document.body.classList.contains("dark");
+    themeToggle.textContent = isDark ? "LIGHT" : "DARK";
+    themeToggle.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
+    themeToggle.setAttribute("aria-pressed", String(isDark));
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute("content", isDark ? "#121714" : "#f5f3ee");
+    }
+  }
+
+  themeToggle.addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+    try {
+      localStorage.setItem("theme", document.body.classList.contains("dark") ? "dark" : "light");
+    } catch (error) {}
+    syncThemeToggle();
+  });
+
+  syncThemeToggle();
+})();
+</script>
+<script type="module" src="/assets/js/page-scene.js"></script>
+<script type="module" src="/assets/js/enquiry-bar.js"></script>
+</body></html>

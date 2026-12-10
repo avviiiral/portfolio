@@ -12,6 +12,8 @@ const TOPICS = {
   bgliin: { type: "AI, data or automation", subject: "A project like BGLIIN.AI (industrial computer vision)", note: "the BGLIIN.AI case study" },
   pwms: { type: "Website or web application", subject: "An application like the Personal Wealth Monitoring System", note: "the Personal Wealth Monitoring case study" },
   analyst: { type: "AI, data or automation", subject: "A project like the AI Data Analyst Agent", note: "the AI Data Analyst Agent case study" },
+  visioncount: { type: "AI, data or automation", subject: "A camera counting system like VisionCount", note: "the VisionCount case study" },
+  tcs: { type: "Data analytics or Power BI", subject: "A Power BI report like the TCS stock analysis", note: "the TCS Power BI case study" },
   multicam: { type: "AI, data or automation", subject: "A multi-camera monitoring pipeline", note: "the multi-camera monitoring article" },
   audit: { type: "Data analytics or Power BI", subject: "Auditable reporting or portfolio calculations", note: "the auditable calculations article" },
   web: { type: "Website or web application", subject: "A website or web application", note: "websites and full-stack applications" },

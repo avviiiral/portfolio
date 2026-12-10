@@ -12,16 +12,18 @@
 <!-- End Google tag -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f5f3ee">
-<title>Auditable Portfolio Calculations | Investment Data Engineering Notes</title>
-<meta name="description" content="Auditable investment reporting: transaction provenance, price and NAV freshness, cost basis conventions, realized results and reconciliation checks.">
+<title>How to Make Portfolio Calculations Auditable: Field Notes</title>
+<meta name="description" content="Notes on auditable investment reporting: transaction provenance, duplicate-safe imports, price and NAV selection, cost conventions and reconciliation.">
 <meta name="robots" content="index,follow">
 <meta name="author" content="Aviral Goyal">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://aviral-goyal.netlify.app/articles/auditable-portfolio-calculations">
-<meta property="og:type" content="article"><meta property="og:title" content="Making Portfolio Calculations Auditable"><meta property="og:description" content="Build investment reporting around explicit inputs, assumptions, transaction provenance and reconciliation."><meta property="og:url" content="https://aviral-goyal.netlify.app/articles/auditable-portfolio-calculations">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-10-13">
+<meta property="article:modified_time" content="2026-12-10"><meta property="og:title" content="How to Make Portfolio Calculations Auditable | Aviral Goyal"><meta property="og:description" content="Notes on auditable investment reporting: transaction provenance, duplicate-safe imports, price and NAV selection, cost conventions and reconciliation."><meta property="og:url" content="https://aviral-goyal.netlify.app/articles/auditable-portfolio-calculations">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Auditable Portfolio Calculations | Investment Data Engineering Notes">
-<meta name="twitter:description" content="Engineering notes for auditable investment reporting: transaction provenance, price and NAV freshness, cost basis conventions, realized results and reconciliation.">
+<meta name="twitter:title" content="How to Make Portfolio Calculations Auditable | Aviral Goyal">
+<meta name="twitter:description" content="Notes on auditable investment reporting: transaction provenance, duplicate-safe imports, price and NAV selection, cost conventions and reconciliation.">
 <meta property="og:site_name" content="Aviral Goyal">
 <meta property="og:image" content="https://aviral-goyal.netlify.app/assets/social/audit.jpg">
 <meta property="og:image:alt" content="Auditable portfolio calculations article card with a drawing of the ledger-to-report path">
@@ -155,7 +157,60 @@ h3 {
 </style>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"TechArticle","headline":"Making portfolio calculations auditable","name":"Making portfolio calculations auditable","description":"Engineering notes for auditable investment reporting: transaction provenance, price and NAV freshness, cost basis conventions, realized results and reconciliation.","url":"https://aviral-goyal.netlify.app/articles/auditable-portfolio-calculations","mainEntityOfPage":"https://aviral-goyal.netlify.app/articles/auditable-portfolio-calculations","image":"https://aviral-goyal.netlify.app/assets/social/audit.jpg","author":{"@type":"Person","@id":"https://aviral-goyal.netlify.app/#person","name":"Aviral Goyal","url":"https://aviral-goyal.netlify.app/"},"publisher":{"@id":"https://aviral-goyal.netlify.app/#person"},"inLanguage":"en"}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://aviral-goyal.netlify.app/articles/auditable-portfolio-calculations#article",
+   "headline": "How to make portfolio calculations auditable",
+   "description": "Notes on auditable investment reporting: transaction provenance, duplicate-safe imports, price and NAV selection, cost conventions and reconciliation.",
+   "url": "https://aviral-goyal.netlify.app/articles/auditable-portfolio-calculations",
+   "mainEntityOfPage": "https://aviral-goyal.netlify.app/articles/auditable-portfolio-calculations",
+   "image": "https://aviral-goyal.netlify.app/assets/social/audit.jpg",
+   "inLanguage": "en-IN",
+   "datePublished": "2026-10-13",
+   "dateModified": "2026-12-10",
+   "author": {
+    "@type": "Person",
+    "@id": "https://aviral-goyal.netlify.app/#person",
+    "name": "Aviral Goyal",
+    "url": "https://aviral-goyal.netlify.app/"
+   },
+   "publisher": {
+    "@id": "https://aviral-goyal.netlify.app/#person"
+   },
+   "isPartOf": {
+    "@id": "https://aviral-goyal.netlify.app/#website"
+   },
+   "articleSection": "Engineering notes"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://aviral-goyal.netlify.app/articles/auditable-portfolio-calculations#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://aviral-goyal.netlify.app/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Articles",
+     "item": "https://aviral-goyal.netlify.app/articles/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Auditable portfolio calculations",
+     "item": "https://aviral-goyal.netlify.app/articles/auditable-portfolio-calculations"
+    }
+   ]
+  }
+ ]
+}
 </script>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -175,10 +230,11 @@ try {
 <a class="skip-link" href="#main-content">Skip to content</a>
 <button class="mode-toggle" id="modeToggle" type="button" title="Toggle theme" aria-label="Switch to dark theme" aria-pressed="false">DARK</button>
 <main id="main-content">
-<a class="back" href="/">← Portfolio</a>
+<div class="crumbs" role="navigation" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/articles/">Articles</a></li><li><span aria-current="page">Auditable portfolio calculations</span></li></ol></div>
 <div class="eyebrow">Data engineering / Financial reporting</div>
-<h1>Making portfolio calculations auditable</h1>
-<p class="lead">A portfolio dashboard is only as reliable as the data and conventions behind it. Showing a value is useful; explaining where it came from, how old its price is and how the result reconciles is what makes it auditable.</p>
+<h1 id="auditable-portfolio-calculations">How to make portfolio calculations auditable</h1>
+<p class="lead">A portfolio dashboard is only as reliable as the data and conventions behind it. Showing a value is useful; showing where it came from, how old its price is and how it reconciles is what makes it auditable. These notes come from building the Personal Wealth Monitoring System.</p>
+<p class="byline">By <a href="/#about">Aviral Goyal</a> · Published <time datetime="2026-10-13">13 October 2026</time> · Last updated <time datetime="2026-12-10">10 December 2026</time></p>
 <figure class="page-figure page-figure--wide" data-page-scene="audit" data-scene-mode="static">
   <figcaption class="page-figure-caption">
     <span class="page-figure-title">Plate 11 — Value, with its evidence</span>
@@ -197,21 +253,34 @@ try {
   </ul>
   <a class="page-figure-cta" href="/services/3d-scroll-websites/" data-plate-cta>Designed and built for this site <span>Get a 3D experience for your product →</span></a>
 </figure>
-<h2>Keep transaction provenance</h2>
-<p>Maintain an ordered record of buys, sells, units, fees, dates and any corporate-action adjustments used by the calculation. A position should be traceable to the transactions that contribute to it, while imported closing balances can serve as a separate reconciliation source.</p>
-<h2>Define each measure</h2>
+<h2 id="provenance">Why keep transaction provenance?</h2>
+<p class="answer-lead">Because every holding, gain and return is derived from transactions, and a figure you cannot trace cannot be checked. Keep an ordered ledger of buys, sells, units, fees, dates and corporate-action adjustments, with the import each row came from. Then any position can be rebuilt from its transactions and compared with a statement.</p>
+<p>Make imports idempotent as well. In the <a href="/projects/personal-wealth-monitoring">Personal Wealth Monitoring System</a>, each row gets a SHA-256 key built from fields including its family, asset, ISIN, date, type, quantity, price and amount, and a unique database constraint stops the same statement being imported twice. Rows that look like duplicates are shown for review instead of being dropped silently.</p>
+
+<h2 id="measures">Which conventions must each measure state?</h2>
+<p class="answer-lead">Every number needs its rule written next to it. State how cost is allocated across units, which price or NAV date values a holding, how sold units are matched to purchases, and how cash-flow timing and signs feed XIRR. Two screens can use different conventions, such as average cost for holdings and FIFO for tax, if each one says so.</p>
 <ul>
-<li><strong>Cost basis:</strong> document the convention used to allocate acquisition cost and fees across units.</li>
-<li><strong>Market value:</strong> state the price or NAV date and flag missing or stale market data.</li>
-<li><strong>Realized result:</strong> explain how disposed units are matched to cost under the chosen accounting method.</li>
-<li><strong>Unrealized result:</strong> distinguish remaining-position value versus cost basis from realized proceeds.</li>
-<li><strong>Cash flows and returns:</strong> make timing and sign conventions explicit before presenting XIRR or a time-weighted measure.</li>
+<li><strong>Cost basis:</strong> weighted average cost, or lot-by-lot matching such as first-in, first-out.</li>
+<li><strong>Market value:</strong> the price or NAV and its date, with missing or stale data flagged rather than estimated.</li>
+<li><strong>Price selection:</strong> a fixed order, for example a manual override, then the AMFI NAV by ISIN for mutual funds, then the latest market price.</li>
+<li><strong>Realised and unrealised results:</strong> kept separate, so proceeds from sales are never mixed with the value of what is still held.</li>
+<li><strong>Returns:</strong> timing and sign conventions made explicit before presenting XIRR or a time-weighted measure.</li>
 </ul>
-<h2>Add reconciliation checks</h2>
-<p>Compare transaction-derived units to imported or custodian closing units, report unexplained differences, and retain rounding rules. Reconciliation differences should be visible and investigated rather than silently overwritten. For mutual funds, capture the NAV date as part of the price record.</p>
-<div class="callout"><strong>Practical rule:</strong> calculations should be testable independently of the UI. Keep example ledgers for buys, partial sells, fees, missing prices and date boundaries, then assert expected units, cost, value and realized/unrealized outcomes.</div>
-<h2>Related project</h2><p>See the <a href="/projects/personal-wealth-monitoring">Personal Wealth Monitoring System case study</a> for the product scope and data considerations.</p>
-<footer><a href="/projects/">Back to projects</a> · <a href="/contact/?topic=audit">Discuss an analytics application</a></footer>
+
+<h2 id="reconciliation">How do reconciliation checks catch errors?</h2>
+<p class="answer-lead">Compare what your transactions say you hold with what the broker or fund house says you hold. Rebuild units from the ledger, set them against imported closing balances, and show every unexplained difference instead of overwriting it. Most errors surface here: a missed bonus, a split entered twice, a rounding rule or a statement imported twice.</p>
+<div class="callout"><strong>Practical rule:</strong> keep calculations testable without the interface. Maintain example ledgers for buys, partial sells, fees, missing prices and date boundaries, and assert the expected units, cost, value and realised and unrealised results.</div>
+
+<h2 id="bi-dashboards">Does the same apply to BI dashboards?</h2>
+<p>Yes. In the <a href="/projects/tcs-power-bi-stock-analysis">TCS Power BI analysis</a>, yearly exports overlapped on their boundary dates, and trend charts that summed prices dipped wherever a period had fewer trading days. Removing duplicates at load time and choosing the aggregation per measure are the same discipline as reconciling a ledger.</p>
+
+<h2 id="related">Related reading</h2>
+<ul>
+<li><a href="/projects/personal-wealth-monitoring">Personal Wealth Monitoring System: family investment tracking in Django and Angular</a></li>
+<li><a href="/projects/tcs-power-bi-stock-analysis">TCS stock analysis in Power BI</a></li>
+<li><a href="/services/#power-bi-dashboards">Power BI dashboard services and typical budgets</a></li>
+</ul>
+<footer><a href="/articles/">All articles</a> · <a href="/contact/?topic=audit">Discuss an analytics application</a></footer>
 </main>
 <a class="to-top" href="#main-content" aria-label="Back to top"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></a>
 <script>

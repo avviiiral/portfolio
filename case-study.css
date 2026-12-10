@@ -331,3 +331,18 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   main { padding-inline: 14px !important; }
   .panel, .callout, .metric, .stack, .architecture, .result, .takeaway { padding: 15px !important; }
 }
+
+/* Breadcrumb, byline and answer-first paragraphs on case studies and articles. The breadcrumb mirrors
+   the BreadcrumbList and the byline dates mirror the TechArticle dates and the sitemap lastmod. */
+.crumbs ol { display:flex; flex-wrap:wrap; gap:4px 10px; margin:0 0 30px; padding:0; list-style:none; }
+.crumbs li { margin:0; padding:0; font-size:.8rem; }
+.crumbs li + li::before { content:"/"; margin-right:10px; color:var(--case-line); }
+.crumbs a { text-decoration:none; }
+.crumbs [aria-current="page"] { color:var(--case-ink); }
+.byline { margin:-8px 0 26px!important; font-size:.84rem!important; }
+.answer-lead { max-width:760px; color:var(--case-ink)!important; font-size:1.02rem!important; }
+.panel h3 { margin-top:0; }
+.case-shots { display:grid; gap:22px; margin:26px 0 0; }
+.case-shots figure { margin:0; }
+.case-shots img { display:block; width:100%; height:auto; border:1px solid var(--case-line); }
+.case-shots figcaption { margin-top:8px; color:var(--case-muted); font-size:.84rem; line-height:1.6; }
