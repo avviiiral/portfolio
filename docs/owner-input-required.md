@@ -51,6 +51,18 @@ Facts, prices, URLs and policies that could not be verified from the repository,
 | AI-assistance statement on the PWMS case study ("Parts of PWMS were written with AI coding assistants") | Based on your brief and your described workflow; confirm the wording |
 | Performance checks for the AI-assisted work | Not claimed: no published latency or query-count baseline was found in the repository |
 
+## Added on 12 December 2026
+
+| Item | Status |
+|---|---|
+| **AI Data Analyst Agent wording** | The linked repository (`AI-Data-Analyst-Agent_v1`, one commit, June 2026) has no language model: questions are matched by keywords and RapidFuzz, and summaries come from fixed templates. Every page, both role resumes, `llms.txt`, `llms-full.txt` and the illustration now say so. If a newer version with an LLM exists, publish its code first, then restore the claim with a link to it |
+| BGLIIN.AI and employer permission | Confirm the employer allows the BGLIIN.AI repository to stay public and to be described on this site. The reason was given privately in the summary of 12 December 2026; it overlaps the recruiter-profile question above |
+| PLC signals in the BGLIIN.AI architecture | The brief asked for "IP cameras / PLC signals" as the first stage. The BGLIIN.AI repository reads cameras only, so PLC signals were not added to that case study. The Live PLC Dashboard needs permission before it is described (see Demos) |
+| Contact form: new fields | `company` and `project-stage` were added. After the next deploy, send a test enquiry and check that both appear in Netlify Forms and in the notification email |
+| GA4 key event | Mark `generate_lead` as a key event and add triggers for the new click events (see `portfolio-analytics-and-leads.md`) |
+| Prices for services without a published range | Django backend, Angular frontend, AI/ML prototypes and Python automation say "priced in the written scope". Add a range to the pricing table only when you are happy to quote it |
+| Testimonials block | Not on the site. When three permission-approved testimonials exist, add a section to the homepage and services page with each person's name, role, company (if they agree) and a link to the original, such as their LinkedIn recommendation. Add no `Review` or `AggregateRating` structured data |
+
 ## Videos
 
 - Approve the provider, model, resolution and budget in `docs/video-production-notes.md` (recommended: Seedance 2.0 Fast at 1080p plus ElevenLabs, about $170 with retakes), or supply your own keys.

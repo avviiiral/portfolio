@@ -364,7 +364,7 @@ pre {
    "image": "https://aviral-goyal.netlify.app/assets/social/bgliin.jpg",
    "inLanguage": "en-IN",
    "datePublished": "2026-10-13",
-   "dateModified": "2026-12-10",
+   "dateModified": "2026-12-12",
    "author": {
     "@type": "Person",
     "@id": "https://aviral-goyal.netlify.app/#person",
@@ -443,7 +443,7 @@ try {
 <div class="eyebrow">Selected work / Computer vision</div>
 <h1 id="bgliin-ai-production-counting">BGLIIN.AI: multi-camera production counting with YOLOv8</h1>
 <p class="lead">A production-monitoring system for a ten-station assembly line. IP cameras watch each station, one YOLOv8 model counts parts as they cross a line, and a Django and Angular dashboard shows hourly output against each station’s target.</p>
-<p class="byline">By <a href="/#about">Aviral Goyal</a> · Published <time datetime="2026-10-13">13 October 2026</time> · Last updated <time datetime="2026-12-10">10 December 2026</time></p>
+<p class="byline">By <a href="/#about">Aviral Goyal</a> · Published <time datetime="2026-10-13">13 October 2026</time> · Last updated <time datetime="2026-12-12">12 December 2026</time></p>
 <div class="chips"><span>Python</span><span>YOLOv8</span><span>PyTorch (CUDA)</span><span>OpenCV</span><span>Django REST Framework</span><span>Angular</span></div>
 <figure class="page-figure page-figure--wide project-illustration-plate" data-page-scene="bgliin" data-scene-mode="static" data-scene-static-only>
   <figcaption class="page-figure-caption">
@@ -471,6 +471,19 @@ try {
 <li>A part counts only after moving more than 12 pixels across the line, then a 20-frame cooldown starts; two parts crossing inside one cooldown count once.</li>
 </ul>
 </aside>
+<div class="compare-table-wrap">
+<table class="compare-table">
+<caption>Project facts, from the public repository. “Not measured” means no figure exists yet.</caption>
+<tbody>
+<tr><th scope="row">Type</th><td>Production-counting system for a ten-station assembly line, with public code</td></tr>
+<tr><th scope="row">My role</th><td>Main developer: 23 of the 24 commits in the repository (May to July 2026)</td></tr>
+<tr><th scope="row">Testing and validation</th><td>No tests of the counting logic; the Angular spec files are the generated component checks. The planned check is an on-site comparison with manual tallies (see the <a href="#model-card">model card</a>).</td></tr>
+<tr><th scope="row">Verified outcomes</th><td>Not measured. No accuracy, throughput or time-saving figure is published.</td></tr>
+<tr><th scope="row">Demo</th><td>None public: the trained weights and factory footage are not published</td></tr>
+<tr><th scope="row">Code</th><td><a href="https://github.com/avviiiral/bgliin.ai" target="_blank" rel="noopener noreferrer">github.com/avviiiral/bgliin.ai</a></td></tr>
+</tbody>
+</table>
+</div>
 <h2 id="problem">What problem does BGLIIN.AI solve?</h2>
 <p class="answer-lead">A multi-station assembly line needs a live view of how many parts each station produces per hour, without manual tallies. BGLIIN.AI watches every station through an IP camera, counts parts with a YOLOv8 model as they cross a counting line, and compares output with an hourly target worked out from that station’s cycle time.</p>
 

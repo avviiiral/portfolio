@@ -39,11 +39,11 @@
 <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/portfolio-refresh.css">
 <link rel="stylesheet" href="/editorial.css">
-<link rel="stylesheet" href="/audience-pages.css?v=20261210-2">
+<link rel="stylesheet" href="/audience-pages.css?v=20261212">
 <link rel="stylesheet" href="/assets/css/page-scene.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"ContactPage","@id":"https://aviral-goyal.netlify.app/contact/#webpage","url":"https://aviral-goyal.netlify.app/contact/","name":"Contact Aviral Goyal","description":"Contact Aviral Goyal in India about freelance web, data and AI projects, full-time roles, collaborations or technical questions.","mainEntity":{"@type":"Person","@id":"https://aviral-goyal.netlify.app/#person","name":"Aviral Goyal","url":"https://aviral-goyal.netlify.app/","email":"mailto:aviralgoyal739@gmail.com","telephone":"+91-7399999508","address":{"@type":"PostalAddress","addressCountry":"IN"}},"inLanguage":"en-IN","isPartOf":{"@id":"https://aviral-goyal.netlify.app/#website"},"author":{"@type":"Person","@id":"https://aviral-goyal.netlify.app/#person","name":"Aviral Goyal","url":"https://aviral-goyal.netlify.app/"},"publisher":{"@id":"https://aviral-goyal.netlify.app/#person"},"datePublished":"2026-11-19","dateModified":"2026-12-01","breadcrumb":{"@id":"https://aviral-goyal.netlify.app/contact/#breadcrumb"},"hasPart":{"@id":"https://aviral-goyal.netlify.app/contact/#faq"},"speakable":{"@type":"SpeakableSpecification","cssSelector":["#page-summary",".page-faq-answer"]}},
+{"@type":"ContactPage","@id":"https://aviral-goyal.netlify.app/contact/#webpage","url":"https://aviral-goyal.netlify.app/contact/","name":"Contact Aviral Goyal","description":"Contact Aviral Goyal in India about freelance web, data and AI projects, full-time roles, collaborations or technical questions.","mainEntity":{"@type":"Person","@id":"https://aviral-goyal.netlify.app/#person","name":"Aviral Goyal","url":"https://aviral-goyal.netlify.app/","email":"mailto:aviralgoyal739@gmail.com","telephone":"+91-7399999508","address":{"@type":"PostalAddress","addressCountry":"IN"}},"inLanguage":"en-IN","isPartOf":{"@id":"https://aviral-goyal.netlify.app/#website"},"author":{"@type":"Person","@id":"https://aviral-goyal.netlify.app/#person","name":"Aviral Goyal","url":"https://aviral-goyal.netlify.app/"},"publisher":{"@id":"https://aviral-goyal.netlify.app/#person"},"datePublished":"2026-11-19","dateModified": "2026-12-12","breadcrumb":{"@id":"https://aviral-goyal.netlify.app/contact/#breadcrumb"},"hasPart":{"@id":"https://aviral-goyal.netlify.app/contact/#faq"},"speakable":{"@type":"SpeakableSpecification","cssSelector":["#page-summary",".page-faq-answer"]}},
 {"@type":"BreadcrumbList","@id":"https://aviral-goyal.netlify.app/contact/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://aviral-goyal.netlify.app/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://aviral-goyal.netlify.app/contact/"}]},
 {"@type":"FAQPage","@id":"https://aviral-goyal.netlify.app/contact/#faq","inLanguage":"en-IN","isPartOf":{"@id":"https://aviral-goyal.netlify.app/contact/#webpage"},"author":{"@type":"Person","@id":"https://aviral-goyal.netlify.app/#person","name":"Aviral Goyal","url":"https://aviral-goyal.netlify.app/"},"mainEntity":[{"@type":"Question","name":"What can I contact Aviral Goyal about?","acceptedAnswer":{"@type":"Answer","text":"Aviral Goyal is a developer based in India who takes on freelance web, data and AI projects and is open to full-time roles. Use this page for a project enquiry, a job opportunity, a collaboration or a technical question. Email, phone, WhatsApp and LinkedIn work too."}},{"@type":"Question","name":"What should I include in my message?","acceptedAnswer":{"@type":"Answer","text":"Describe what you want to build or fix, who will use it and what a useful first version would do. Add links or examples if you have them, and a budget range or timeline if you know them. Please leave out passwords, API keys and sensitive financial details."}},{"@type":"Question","name":"What happens after I send the form?","acceptedAnswer":{"@type":"Answer","text":"You'll see a confirmation page and your message reaches my inbox. I review the details, ask about scope or constraints if anything is unclear, and then we agree on a practical next step, such as a short call, a written scope or a direct answer to your question."}},{"@type":"Question","name":"Do I have to share a budget?","acceptedAnswer":{"@type":"Answer","text":"No. The budget and timeline fields are optional, and you can leave them on Prefer to discuss. A rough range helps me suggest a scope that fits your needs, but the price is always agreed after I understand your requirements, never before."}},{"@type":"Question","name":"How is my information used?","acceptedAnswer":{"@type":"Answer","text":"Your details are used only to reply to your enquiry and discuss it. Netlify Forms processes the form, and nothing you send is added to a mailing list or sold. The privacy notice explains what is stored, which services are involved and how to ask for deletion."}}]}
 ]}
@@ -271,19 +271,34 @@
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="contact-email">Email</label>
+            <label class="form-label" for="contact-email">Work or business email</label>
             <input
               id="contact-email"
               type="email"
               name="email"
               class="form-input"
               toolparamdescription="Email address where the visitor wants the reply."
-              placeholder="you@example.com"
+              placeholder="you@company.com"
               autocomplete="email"
               required
             >
           </div>
 
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="contact-company">Company (optional)</label>
+            <input id="contact-company" type="text" name="company" class="form-input" toolparamdescription="The visitor's company or organisation, if they gave one." placeholder="Company or organisation" autocomplete="organization">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="project-stage">New project or existing application?</label>
+            <select id="project-stage" name="project-stage" class="form-input" toolparamdescription="Whether the work is a new build or a change to an application the visitor already runs.">
+              <option value="">Not sure yet</option>
+              <option>New project</option>
+              <option>Existing application to improve or fix</option>
+            </select>
+          </div>
         </div>
 
         <div class="form-group">
@@ -305,6 +320,7 @@
               <option value="">Choose a project type</option>
               <option>Website or web application</option>
               <option>Data analytics or Power BI</option>
+              <option>Computer vision or production monitoring</option>
               <option>AI, data or automation</option>
               <option>3D or interactive web experience</option>
               <option>Bug fix or feature improvement</option>
@@ -387,7 +403,7 @@
   </section>
 </main>
 <footer class="audience-footer"><div class="audience-footer-inner">
-<span>© 2026 Aviral Goyal <span class="audience-footer-updated">· Last updated <time datetime="2026-12-01">1 December 2026</time></span></span>
+<span>© 2026 Aviral Goyal <span class="audience-footer-updated">· Last updated <time datetime="2026-12-12">12 December 2026</time></span></span>
 <span><a href="/">Home</a> · <a href="/#about">About</a> · <a href="/projects/">Projects</a> · <a href="/services/">Services</a> · <a href="/resume/">Recruiter profile</a> · <a href="/articles/">Articles</a> · <a href="https://github.com/avviiiral" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/avviiiral" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="/privacy/">Privacy</a> · <a href="/sitemap/">Site map</a></span>
 </div></footer>
 <a class="to-top" href="#main-content" aria-label="Back to top"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></a>

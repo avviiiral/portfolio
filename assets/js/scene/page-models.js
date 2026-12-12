@@ -429,10 +429,10 @@ MODELS.pwms = {
   traces: [caseRoute(STATIONS_5)]
 };
 
-/* AI Data Analyst Agent: dataset → inspect → calculate → explain → review. */
+/* AI Data Analyst Agent: dataset → inspect → calculate → summarise (fixed templates, no language model) → review. */
 const ANALYST = ["dataset", "inspect", "calculate", "explain", "review"];
 MODELS.analyst = {
-  title: "AI Data Analyst Agent workflow: a dataset grid, a lens inspecting quality, a Python calculation engine, an optional AI chip and a Streamlit review screen",
+  title: "AI Data Analyst Agent workflow: a dataset grid, a lens inspecting quality, a Python calculation engine, a chip for the template-written summary and a Streamlit review screen",
   view: WIDE_VIEW,
   groups: stationGroups(ANALYST),
   parts: [
