@@ -73,7 +73,10 @@
   function gtag(){window.dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TT9Q7MHF"></script>
+<script>
+  // Load GTM on first interaction or 3 s after load, keeping its ~180 KB off the main thread during first render (TBT/INP); dataLayer queues events until then.
+  (()=>{let done=false;const go=()=>{if(done)return;done=true;const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-TT9Q7MHF';document.head.append(s);};['pointerdown','keydown','scroll','touchstart'].forEach(e=>addEventListener(e,go,{once:true,passive:true}));addEventListener('load',()=>setTimeout(go,3000));})();
+</script>
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site-header">
   <a class="brand" href="/" aria-label="Aviral Goyal home">AG<span>/</span></a>
@@ -188,7 +191,7 @@
   </section>
   <section class="closing-cta"><div><p class="eyebrow">Have a story worth showing?</p><h2>Start with the idea.<br><em>Then choose the technology.</em></h2></div><a class="button button-primary" href="/contact/?topic=3d">Start a project enquiry</a></section>
 </main>
-<footer class="site-footer"><span>© 2026 Aviral Goyal</span><nav aria-label="Footer navigation"><a href="/">Home</a><a href="/services/">Services</a><a href="/projects/">Projects</a><a href="/articles/">Articles</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/sitemap/">Site map</a></nav></footer>
+<footer class="site-footer"><span>© 2026 Aviral Goyal</span><nav aria-label="Footer navigation"><a href="/">Home</a><a href="/services/">Services</a><a href="/projects/">Projects</a><a href="/articles/">Articles</a><a href="/contact/">Contact</a><a href="/resume/">Recruiter profile</a> · <a href="https://github.com/avviiiral" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/avviiiral" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="/privacy/">Privacy</a><a href="/sitemap/">Site map</a></nav></footer>
 <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle colour theme" aria-pressed="false">DARK</button>
 <script>
 (() => {

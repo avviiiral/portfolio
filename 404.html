@@ -3,7 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <!-- Google tag (gtm.js) -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TT9Q7MHF"></script>
+<script>
+  // Load GTM on first interaction or 3 s after load, keeping its ~180 KB off the main thread during first render (TBT/INP); dataLayer queues events until then.
+  (()=>{let done=false;const go=()=>{if(done)return;done=true;const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-TT9Q7MHF';document.head.append(s);};['pointerdown','keydown','scroll','touchstart'].forEach(e=>addEventListener(e,go,{once:true,passive:true}));addEventListener('load',()=>setTimeout(go,3000));})();
+</script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -365,7 +368,7 @@ try { if (localStorage.getItem("theme") === "dark") document.body.classList.add(
     </figure>
   </div>
 </main>
-<footer class="site-footer">Aviral Goyal · Full-stack development · AI/ML · Data analytics · <a href="/sitemap/">Site map</a></footer>
+<footer class="site-footer">Aviral Goyal · Full-stack development · AI/ML · Data analytics · <a href="/resume/">Recruiter profile</a> · <a href="https://github.com/avviiiral" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/avviiiral" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="/sitemap/">Site map</a></footer>
 <script>
 (() => {
   const toggle = document.getElementById("modeToggle");

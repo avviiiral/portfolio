@@ -3,7 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <!-- Google tag (gtm.js) -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TT9Q7MHF"></script>
+<script>
+  // Load GTM on first interaction or 3 s after load, keeping its ~180 KB off the main thread during first render (TBT/INP); dataLayer queues events until then.
+  (()=>{let done=false;const go=()=>{if(done)return;done=true;const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-TT9Q7MHF';document.head.append(s);};['pointerdown','keydown','scroll','touchstart'].forEach(e=>addEventListener(e,go,{once:true,passive:true}));addEventListener('load',()=>setTimeout(go,3000));})();
+</script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -446,11 +449,10 @@ try {
   <figcaption class="page-figure-caption">
     <span class="page-figure-title">Plate 03 — Capture to dashboard</span>
     <span class="page-figure-status" aria-hidden="true"><span class="page-figure-status-static">Editorial illustration · schematic</span></span>
-    <span class="visually-hidden">Editorial drawing of camera streams observing a conveyor, with captured frames moving through OpenCV, YOLOv8 detection and production-event counting.</span>
   </figcaption>
   <div class="page-figure-drawing" data-scene-viewport>
-    <img class="page-figure-poster page-figure-poster-light project-illustration" src="/assets/illustrations/industrial-vision.svg" alt="" width="1600" height="900" decoding="async">
-    <img class="page-figure-poster page-figure-poster-dark project-illustration" src="/assets/illustrations/industrial-vision.svg" alt="" width="1600" height="900" loading="lazy" decoding="async">
+    <img class="page-figure-poster page-figure-poster-light project-illustration" src="/assets/illustrations/industrial-vision.svg" alt="Editorial drawing of camera streams observing a conveyor, with captured frames moving through OpenCV, YOLOv8 detection and production-event counting." width="1600" height="900" decoding="async">
+    <img class="page-figure-poster page-figure-poster-dark project-illustration" src="/assets/illustrations/industrial-vision.svg" alt="Editorial drawing of camera streams observing a conveyor, with captured frames moving through OpenCV, YOLOv8 detection and production-event counting." width="1600" height="900" loading="lazy" decoding="async">
   </div>
   <ul class="page-figure-keys" aria-label="Stages represented in the illustration">
     <li><span class="page-figure-key" data-scene-link="cameras" data-scene-label="IP cameras"><span>01 · RTSP</span>IP cameras</span></li>
@@ -533,7 +535,7 @@ try {
 <li><a href="/services/#ai-computer-vision">Computer vision and automation services, with typical budgets</a></li>
 </ul>
 <div class="actions"><a class="btn primary" href="/contact/?topic=bgliin">Discuss a similar project</a><a class="btn" href="https://github.com/avviiiral/bgliin.ai" target="_blank" rel="noopener noreferrer">GitHub repository</a><a class="btn" href="/projects/">More projects</a></div>
-<footer><a href="/projects/">All projects</a> · <a href="/resume/">Recruiter profile</a> · <a href="/privacy/">Privacy</a> · <a href="/sitemap/">Site map</a></footer>
+<footer><a href="/projects/">All projects</a> · <a href="/resume/">Recruiter profile</a> · <a href="https://github.com/avviiiral" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/avviiiral" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="/privacy/">Privacy</a> · <a href="/sitemap/">Site map</a></footer>
 </main>
 <aside class="enquiry-bar" data-enquiry-bar aria-label="Project enquiry" hidden>
   <div class="enquiry-bar-text"><span class="enquiry-bar-kicker">BGLIIN.AI · Computer vision</span><span class="enquiry-bar-title">Planning a project like this?</span></div>

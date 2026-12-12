@@ -273,7 +273,7 @@ def main() -> int:
     if homepage.is_file():
         home_source = read_file(homepage)
         home_sections = re.findall(r'<section\b[^>]*\bid="([^"]+)"', home_source)
-        expected_home_sections = {"hero", "about", "home-pathways", "featured-work", "how-to-start", "home-writing", "faq", "home-contact"}
+        expected_home_sections = {"hero", "about", "services-overview", "home-pathways", "featured-work", "how-to-start", "home-writing", "faq", "home-contact"}
         if set(home_sections) != expected_home_sections:
             errors.append(f"index.html: expected compact homepage sections {sorted(expected_home_sections)}, found {sorted(set(home_sections))}")
         # The H1 opens with the name; a role line may follow inside it.

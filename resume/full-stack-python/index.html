@@ -7,7 +7,10 @@
   function gtag(){window.dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TT9Q7MHF"></script>
+<script>
+  // Load GTM on first interaction or 3 s after load, keeping its ~180 KB off the main thread during first render (TBT/INP); dataLayer queues events until then.
+  (()=>{let done=false;const go=()=>{if(done)return;done=true;const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-TT9Q7MHF';document.head.append(s);};['pointerdown','keydown','scroll','touchstart'].forEach(e=>addEventListener(e,go,{once:true,passive:true}));addEventListener('load',()=>setTimeout(go,3000));})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aviral Goyal — Full-Stack Python Developer Resume</title>
 <meta name="description" content="Resume of Aviral Goyal for full-stack Python roles: Django, Django REST Framework, Angular, PostgreSQL, role-based access and tested data imports.">

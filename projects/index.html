@@ -7,7 +7,10 @@
   function gtag(){window.dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TT9Q7MHF"></script>
+<script>
+  // Load GTM on first interaction or 3 s after load, keeping its ~180 KB off the main thread during first render (TBT/INP); dataLayer queues events until then.
+  (()=>{let done=false;const go=()=>{if(done)return;done=true;const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-TT9Q7MHF';document.head.append(s);};['pointerdown','keydown','scroll','touchstart'].forEach(e=>addEventListener(e,go,{once:true,passive:true}));addEventListener('load',()=>setTimeout(go,3000));})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects &amp; Engineering Case Studies | Aviral Goyal</title>
 <meta name="description" content="Aviral Goyal's software projects: industrial computer vision, full-stack web apps, financial data workflows, machine learning and Power BI analytics.">
@@ -122,6 +125,7 @@
             <p class="project-gallery-kicker">Financial data product</p>
             <h3 id="personal-wealth-monitoring-system">Personal Wealth Monitoring System</h3>
             <p>Consolidates holdings, transactions and date-aware market/NAV inputs into a traceable portfolio workflow. The API owns validation and reconciliation; the UI presents the resulting valuations and reports.</p>
+            <a class="text-link" href="/projects/personal-wealth-monitoring">Read the Personal Wealth Monitoring case study →</a>
           </figcaption>
         </figure>
 
@@ -144,6 +148,7 @@
             <p class="project-gallery-kicker">Industrial computer vision</p>
             <h3 id="bgliin-ai-multi-camera-monitor">BGLIIN.AI Multi-Camera Monitor</h3>
             <p>Separates camera capture, YOLOv8/OpenCV inference and count aggregation so one slow stream does not obscure the health of the rest. The monitoring layer brings stream state, throughput and recovery events into one operational view.</p>
+            <a class="text-link" href="/projects/bgliin-ai">Read the BGLIIN.AI case study →</a>
           </figcaption>
         </figure>
 
@@ -166,6 +171,7 @@
             <p class="project-gallery-kicker">AI-assisted analytics</p>
             <h3 id="ai-data-analyst-agent">AI Data Analyst Agent</h3>
             <p>Splits dataset inspection, deterministic Python analysis and AI-generated explanations into visible layers. The workflow keeps computed metrics independently reviewable rather than treating generated narrative as the source of truth.</p>
+            <a class="text-link" href="/projects/ai-data-analyst-agent">Read the AI Data Analyst Agent case study →</a>
           </figcaption>
         </figure>
       </div>
@@ -467,7 +473,7 @@
 <footer class="audience-footer">
   <div class="audience-footer-inner">
     <span>© 2026 Aviral Goyal <span class="audience-footer-updated">· Last updated <time datetime="2026-12-10">10 December 2026</time></span></span>
-    <span><a href="/">Home</a> · <a href="/#about">About</a> · <a href="/services/">Services</a> · <a href="/resume/">Recruiter profile</a> · <a href="/articles/">Articles</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/sitemap/">Site map</a></span>
+    <span><a href="/">Home</a> · <a href="/#about">About</a> · <a href="/services/">Services</a> · <a href="/resume/">Recruiter profile</a> · <a href="/articles/">Articles</a> · <a href="/contact/">Contact</a> · <a href="https://github.com/avviiiral" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/avviiiral" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="/privacy/">Privacy</a> · <a href="/sitemap/">Site map</a></span>
   </div>
 </footer>
 <a class="to-top" href="#main-content" aria-label="Back to top"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></a>
