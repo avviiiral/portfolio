@@ -7,7 +7,10 @@
   function gtag(){window.dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TT9Q7MHF"></script>
+<script>
+  // Load GTM on first interaction or 3 s after load, keeping its ~180 KB off the main thread during first render (TBT/INP); dataLayer queues events until then.
+  (()=>{let done=false;const go=()=>{if(done)return;done=true;const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-TT9Q7MHF';document.head.append(s);};['pointerdown','keydown','scroll','touchstart'].forEach(e=>addEventListener(e,go,{once:true,passive:true}));addEventListener('load',()=>setTimeout(go,3000));})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Engineering Articles on AI &amp; Data Systems | Aviral Goyal</title>
 <meta name="description" content="Engineering notes by Aviral Goyal on computer vision, multi-camera systems, financial data quality, auditable calculations and software reliability.">
@@ -175,7 +178,7 @@
 </main>
 <footer class="audience-footer"><div class="audience-footer-inner">
 <span>© 2026 Aviral Goyal <span class="audience-footer-updated">· Last updated <time datetime="2026-12-10">10 December 2026</time></span></span>
-<span><a href="/">Home</a> · <a href="/#about">About</a> · <a href="/projects/">Projects</a> · <a href="/services/">Services</a> · <a href="/resume/">Recruiter profile</a> · <a href="/articles/">Articles</a> · <a href="/privacy/">Privacy</a> · <a href="/sitemap/">Site map</a></span>
+<span><a href="/">Home</a> · <a href="/#about">About</a> · <a href="/projects/">Projects</a> · <a href="/services/">Services</a> · <a href="/resume/">Recruiter profile</a> · <a href="/articles/">Articles</a> · <a href="https://github.com/avviiiral" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/avviiiral" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="/privacy/">Privacy</a> · <a href="/sitemap/">Site map</a></span>
 </div></footer>
 <a class="to-top" href="#main-content" aria-label="Back to top"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></a>
 <button class="mode-toggle" id="modeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">DARK</button>

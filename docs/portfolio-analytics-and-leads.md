@@ -4,7 +4,7 @@ This guide covers the website's Google Tag Manager integration and the separate 
 
 ## 1. Configure Google Tag Manager and GA4
 
-The site uses the existing Google Tag Manager web container `GTM-TT9Q7MHF`. Its install snippet is included once in the `<head>` of every HTML page, including project notes and the enquiry confirmation page. The public container ID is not a secret.
+The site uses the existing Google Tag Manager web container `GTM-TT9Q7MHF`. Its install snippet is included once in the `<head>` of every HTML page, including project notes and the enquiry confirmation page. To keep the page fast, the snippet loads `gtm.js` on the first scroll, tap or key press, or 3 seconds after the page loads, whichever comes first; events pushed to `dataLayer` before then are queued, but visits that leave within those first seconds without interacting are not recorded. The public container ID is not a secret.
 
 1. In Google Tag Manager, open the `GTM-TT9Q7MHF` container and create or select the GA4 Google tag.
 2. Set that tag's Measurement ID (format: `G-XXXXXXXXXX`) and use an **All Pages** trigger. The Measurement ID belongs in the GTM workspace; do not add a second Google snippet to the website.

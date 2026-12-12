@@ -61,6 +61,7 @@
   line-height: 1.5;
   text-transform: uppercase;
 }
+.home-pathway-card h2,
 .home-pathway-card h3,
 .home-work-body h3 {
   margin: 12px 0 9px;
@@ -204,7 +205,7 @@
   .home-contact-actions a { width: 100%; }
 }
 @supports (content-visibility: auto) {
-  #home-pathways, #featured-work, #how-to-start, #home-writing, #faq, #home-contact {
+  #services-overview, #home-pathways, #featured-work, #how-to-start, #home-writing, #faq, #home-contact {
     content-visibility: auto;
     contain-intrinsic-size: auto 520px;
   }

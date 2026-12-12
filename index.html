@@ -2,8 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<link rel="preload" as="image" href="/profile.webp" type="image/webp" fetchpriority="high">
 <!-- Google tag (gtm.js) -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TT9Q7MHF"></script>
+<script>
+  // Load GTM on first interaction or 3 s after load, keeping its ~180 KB off the main thread during first render (TBT/INP); dataLayer queues events until then.
+  (()=>{let done=false;const go=()=>{if(done)return;done=true;const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-TT9Q7MHF';document.head.append(s);};['pointerdown','keydown','scroll','touchstart'].forEach(e=>addEventListener(e,go,{once:true,passive:true}));addEventListener('load',()=>setTimeout(go,3000));})();
+</script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -11,20 +15,19 @@
 </script>
 <!-- End Google tag -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aviral Goyal | Full-Stack, Computer Vision &amp; Power BI</title>
-<meta name="description" content="Aviral Goyal builds Django and Angular web apps, YOLOv8 computer vision systems and Power BI dashboards from India, with typical INR budgets and IST hours.">
+<title>Full Stack Developer &amp; AI/ML Engineer | Aviral Goyal</title>
+<meta name="description" content="Aviral Goyal is a Full Stack Developer and AI/ML Engineer in India specializing in Python, Django, Angular, Power BI, YOLOv8, OpenCV and custom web apps.">
 <meta name="author" content="Aviral Goyal">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#f5f3ee">
 <link rel="canonical" href="https://aviral-goyal.netlify.app/">
-<link rel="preload" as="image" href="/profile.webp" type="image/webp" fetchpriority="high">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Aviral Goyal | Full-Stack, Computer Vision &amp; Power BI">
+<meta property="og:title" content="Full Stack Developer &amp; AI/ML Engineer | Aviral Goyal">
 <meta property="og:description" content="Case studies in Django and Angular apps, YOLOv8 production counting and Power BI reporting. Based in India (IST); remote projects and full-time roles.">
 <meta property="og:locale" content="en_IN">
 <meta property="og:url" content="https://aviral-goyal.netlify.app/">
-<meta name="twitter:title" content="Aviral Goyal | Full-Stack, Computer Vision &amp; Power BI">
+<meta name="twitter:title" content="Full Stack Developer &amp; AI/ML Engineer | Aviral Goyal">
 <meta name="twitter:description" content="Case studies in Django and Angular apps, YOLOv8 production counting and Power BI reporting. Based in India (IST); remote projects and full-time roles.">
 <meta property="og:site_name" content="Aviral Goyal">
 <meta property="og:image" content="https://aviral-goyal.netlify.app/og-image.jpg">
@@ -215,8 +218,8 @@
       "@type": "WebPage",
       "@id": "https://aviral-goyal.netlify.app/#webpage",
       "url": "https://aviral-goyal.netlify.app/",
-      "name": "Aviral Goyal | Full-Stack, Computer Vision & Power BI",
-      "description": "Aviral Goyal builds Django and Angular web apps, YOLOv8 computer vision systems and Power BI dashboards from India, with typical INR budgets and IST hours.",
+      "name": "Full Stack Developer & AI/ML Engineer | Aviral Goyal",
+      "description": "Aviral Goyal is a Full Stack Developer and AI/ML Engineer in India specializing in Python, Django, Angular, Power BI, YOLOv8, OpenCV and custom web apps.",
       "inLanguage": "en-IN",
       "isPartOf": {
         "@id": "https://aviral-goyal.netlify.app/#website"
@@ -232,7 +235,7 @@
         "url": "https://aviral-goyal.netlify.app/profile.webp"
       },
       "datePublished": "2026-05-28",
-      "dateModified": "2026-12-10",
+      "dateModified": "2026-12-12",
       "hasPart": [
         {
           "@id": "https://aviral-goyal.netlify.app/#how-to-start"
@@ -354,7 +357,7 @@ try { if (localStorage.getItem('theme') === 'dark') document.body.classList.add(
           <span class="hero-tag-dot"></span>
           Open to Full-Time Roles &amp; Freelance Projects
         </div>
-        <h1 class="hero-h1" id="hero-heading">Aviral Goyal <span class="type-wrap">Full-stack, computer vision &amp; Power BI developer in India</span></h1>
+        <h1 class="hero-h1" id="hero-heading">Aviral Goyal <span class="type-wrap">Full Stack Developer &amp; AI/ML Engineer in India</span></h1>
         <p class="hero-sub">
           I build Django and Angular web applications, YOLOv8 camera systems that count products on factory lines, and Power BI dashboards that replace manual reports. I work from India on IST (UTC+5:30) with clients in India and abroad, and I’m open to full-time roles.
         </p>
@@ -373,7 +376,7 @@ try { if (localStorage.getItem('theme') === 'dark') document.body.classList.add(
   <div class="hero-portrait-frame">
     <picture>
       <source srcset="profile.webp" type="image/webp">
-      <img class="hero-portrait" src="profile.jpg" alt="Portrait of Aviral Goyal" width="380" height="380" fetchpriority="high" decoding="async">
+      <img class="hero-portrait" src="profile.jpg" alt="Aviral Goyal, Full Stack Developer in India" width="380" height="380" fetchpriority="high" decoding="async">
     </picture>
   </div>
 </div>
@@ -488,6 +491,35 @@ try { if (localStorage.getItem('theme') === 'dark') document.body.classList.add(
   </div>
 </section>
 
+<section class="home-section alt" id="services-overview" aria-labelledby="services-overview-tag">
+  <div class="container">
+    <div class="home-section-heading">
+      <div class="section-tag" id="services-overview-tag">Services</div>
+      <p>Three areas of work for businesses in India and abroad, as freelance projects or a full-time role. Each project is scoped and priced before work starts.</p>
+    </div>
+    <div class="home-work-grid">
+      <article class="home-pathway-card" data-tilt>
+        <span class="home-kicker">Python · Django · Angular</span>
+        <h2 id="service-full-stack">Full-stack web development</h2>
+        <p>Custom web applications and REST APIs: Angular and TypeScript frontends, Python and Django REST Framework backends, and PostgreSQL databases. The <a href="/projects/personal-wealth-monitoring">Personal Wealth Monitoring System</a> shows the approach.</p>
+        <a href="/services/#full-stack-web-apps" class="text-link">Full-stack development services →</a>
+      </article>
+      <article class="home-pathway-card" data-tilt>
+        <span class="home-kicker">YOLOv8 · OpenCV · PyTorch</span>
+        <h2 id="service-ai-ml">AI/ML and computer vision</h2>
+        <p>YOLOv8 and OpenCV systems that count products from factory cameras, and machine-learning prototypes in Python. <a href="/projects/bgliin-ai">BGLIIN.AI</a> and <a href="/projects/visioncount-multi-model">VisionCount</a> show how they are built.</p>
+        <a href="/services/#ai-computer-vision" class="text-link">AI and computer vision services →</a>
+      </article>
+      <article class="home-pathway-card" data-tilt>
+        <span class="home-kicker">Power BI · DAX · SQL</span>
+        <h2 id="service-power-bi">Power BI dashboards and data analytics</h2>
+        <p>Power BI reports with DAX measures and Power Query, built on data cleaned with Python, Pandas or SQL, so manual reports become dashboards. See the <a href="/projects/tcs-power-bi-stock-analysis">TCS stock analysis</a>.</p>
+        <a href="/services/#power-bi-dashboards" class="text-link">Power BI dashboard services →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="home-section alt" id="home-pathways" aria-labelledby="pathways-heading">
   <div class="container">
     <div class="home-section-heading">
@@ -590,7 +622,7 @@ try { if (localStorage.getItem('theme') === 'dark') document.body.classList.add(
     </ol>
     <div class="home-table-wrap">
       <table class="home-engagements" role="table">
-        <caption id="engagements-caption">Ways to work together. Scope and price are agreed after reviewing your requirements; <a href="/services/#pricing">typical budgets in INR</a> are on the services page.</caption>
+        <caption id="engagements-caption">Ways to work together. Scope and price are agreed after reviewing your requirements; typical budgets in INR are on the services page.</caption>
         <thead role="rowgroup">
           <tr role="row">
             <th scope="col" role="columnheader">Engagement</th>
@@ -696,7 +728,7 @@ try { if (localStorage.getItem('theme') === 'dark') document.body.classList.add(
   <div class="home-footer-inner">
     <p class="home-footer-meta">
       <span class="home-footer-name">© 2026 Aviral Goyal</span>
-      <span class="home-footer-updated">Last updated <time datetime="2026-12-10">10 December 2026</time></span>
+      <span class="home-footer-updated">Last updated <time datetime="2026-12-12">12 December 2026</time></span>
     </p>
     <nav aria-label="Footer navigation">
       <a href="#about">About</a>
