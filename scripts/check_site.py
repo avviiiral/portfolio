@@ -210,10 +210,8 @@ def check_faq(rel: str, source: str, nodes: dict) -> list:
         problems.append(f"{rel}: missing the visible FAQ (#faq .home-faq-item / .page-faq-item)")
     elif schema_faq != visible_faq:
         problems.append(f"{rel}: FAQPage structured data does not match the visible FAQ questions and answers")
-    for question, answer in visible_faq:
-        words = len(answer.split())
-        if not 40 <= words <= 60:
-            problems.append(f"{rel}: FAQ answer to '{question}' has {words} words; keep answers about 40-60 words for answer engines")
+    # Google does not prescribe a fixed FAQ answer length. Keep schema aligned
+    # with visible content; avoid arbitrary word-count targets.
     return problems
 
 
@@ -236,12 +234,8 @@ def check_answer_page(rel: str, source: str) -> list:
             problems.append(f"{rel}: footer is missing the About link")
     if not page.get("datePublished") or not page.get("dateModified"):
         problems.append(f"{rel}: page structured data needs datePublished and dateModified")
-    for selector in (page.get("speakable") or {}).get("cssSelector", []):
-        found = f'id="{selector[1:]}"' in source if selector.startswith("#") else re.search(rf'class="[^"]*\b{re.escape(selector[1:])}\b', source)
-        if not found:
-            problems.append(f"{rel}: speakable selector {selector} matches nothing on the page")
-    if not page.get("speakable"):
-        problems.append(f"{rel}: page structured data is missing its speakable sections")
+    # Speakable is an optional, limited-availability feature, not a general
+    # requirement for indexability or eligibility in Google Search.
     for tag, attrs in re.findall(r"<(h[1-6])\b([^>]*)>", source):
         if 'id="' not in attrs:
             problems.append(f"{rel}: <{tag}> without an id (every heading needs one for deep links)")
