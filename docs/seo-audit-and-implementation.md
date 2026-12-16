@@ -257,3 +257,25 @@ SAGE re-scanned five inner pages on the deploy preview: profile 65, articles 58,
 - **Hero images without `loading="lazy"`**: the light drawing of each hero plate is above the fold and is the likely largest paint, so it stays eager. Only the profile page's below-the-fold toolkit drawing was changed.
 - **Reading ease**: new copy uses short, plain sentences (estimated reading ease rose on every page), but names such as Django, PostgreSQL and TensorFlow keep technical pages below a voice-assistant score.
 - **Keyword density ("data" at 3.4% on the profile)**: the new text dilutes it naturally; no words were added only to change the ratio.
+
+
+## Google Search policy guardrails (December 2026 review)
+
+- Write for people first. Use the terms a prospective client or recruiter would naturally use only where they accurately describe the page and the work. Do not create near-duplicate landing pages, repeat keyword variants, or add text solely to manipulate rankings.
+- Keep structured data accurate, visible-content-aligned and relevant to the page. Valid JSON-LD does not guarantee a rich result, indexing or ranking. Do not add unsupported review, rating, employment, credential or performance claims.
+- FAQ markup may remain useful as a machine-readable description when it accurately represents visible FAQs, but Google limits FAQ rich-result display primarily to well-known, authoritative government- and health-focused sites. Do not forecast FAQ rich snippets for this personal portfolio.
+- Speakable markup is an optional feature with limited availability, not a general SEO requirement. Its presence is not a substitute for crawlable text, clear page structure or useful content.
+- Google does not prescribe a 40–60-word FAQ answer length. Keep answers as concise or detailed as the reader needs; validate that structured answers match the visible page rather than enforcing arbitrary word counts.
+- A sitemap is a discovery hint, not an indexing guarantee. Keep only canonical, indexable, successful URLs in it, and update `lastmod` only for meaningful page changes. Verify deployed response codes and canonical destinations after publishing.
+- Treat Core Web Vitals as real-user experience metrics, not a ranking shortcut. Measure LCP, INP and CLS with PageSpeed Insights / Search Console field data; do not claim a page passes without measurement.
+
+### Official Google references
+
+- [Google Search Essentials](https://developers.google.com/search/docs/essentials)
+- [Spam policies for Google Web Search](https://developers.google.com/search/docs/essentials/spam-policies)
+- [Influencing title links in Search](https://developers.google.com/search/docs/appearance/title-link)
+- [How to write meta descriptions](https://developers.google.com/search/docs/appearance/snippet)
+- [Structured data policies](https://developers.google.com/search/docs/appearance/structured-data/sd-policies)
+- [FAQ structured data](https://developers.google.com/search/docs/appearance/structured-data/faqpage)
+- [Speakable structured data](https://developers.google.com/search/docs/appearance/structured-data/speakable)
+- [Core Web Vitals](https://developers.google.com/search/docs/appearance/core-web-vitals)
