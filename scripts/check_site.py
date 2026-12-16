@@ -610,6 +610,33 @@ def main() -> int:
         else:
             errors.append(f"{rel}: page not found")
 
+    # Article detail pages use a Google-supported Article vocabulary type.
+    # Keep author, headline, image and publication dates present and regression-tested.
+    article_pages = (
+        "articles/multi-camera-monitoring.html",
+        "articles/auditable-portfolio-calculations.html",
+        "articles/django-rest-framework-family-scoped-access.html",
+        "articles/duplicate-safe-data-imports.html",
+        "articles/power-bi-indian-digit-grouping-and-summed-prices.html",
+        "articles/power-bi-project-cost-india.html",
+    )
+    for rel in article_pages:
+        article_path = ROOT / rel
+        if not article_path.is_file():
+            errors.append(f"{rel}: article detail page not found")
+            continue
+        article = next((node for node in ld_nodes_all(read_file(article_path))
+                        if node.get("@type") in ("Article", "NewsArticle", "BlogPosting")), None)
+        if not article:
+            errors.append(f"{rel}: missing Google-supported Article structured data type")
+            continue
+        for field in ("headline", "image", "datePublished", "dateModified", "mainEntityOfPage"):
+            if not article.get(field):
+                errors.append(f"{rel}: Article structured data is missing {field}")
+        author = article.get("author") or {}
+        if author.get("@type") != "Person" or not author.get("name") or not author.get("url"):
+            errors.append(f"{rel}: Article author needs Person, name and url")
+
     # One "last updated" signal per page: the visible <time>, the structured data's dateModified and
     # the sitemap's lastmod must agree, so answer engines are never told two different dates.
     sitemap_dates = dict(re.findall(r"<loc>([^<]+)</loc><lastmod>([\d-]+)</lastmod>", read_file(ROOT / "sitemap.xml"))) if (ROOT / "sitemap.xml").is_file() else {}
