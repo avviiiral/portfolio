@@ -567,6 +567,44 @@ def main() -> int:
     if not re.search(r"(?m)^\[build\.processing\.html\]\s*\n\s*pretty_urls\s*=\s*true\s*$", netlify_text):
         errors.append("netlify.toml: explicitly enable pretty_urls=true to consolidate .html aliases")
 
+    # Search Console's newly discovered URLs: lock down their indexability signals,
+    # structured-data identity, sitemap membership and discovery links as regressions.
+    target_discovered_pages = {
+        "projects/index.html": (f"{SITE}/projects/", "CollectionPage", ("index.html", "services/index.html")),
+        "projects/ai-data-analyst-agent.html": (f"{SITE}/projects/ai-data-analyst-agent", "Article", ("index.html", "projects/index.html", "resume/index.html", "services/index.html")),
+        "projects/bgliin-ai.html": (f"{SITE}/projects/bgliin-ai", "Article", ("index.html", "projects/index.html", "resume/index.html", "services/index.html")),
+        "projects/personal-wealth-monitoring.html": (f"{SITE}/projects/personal-wealth-monitoring", "Article", ("index.html", "projects/index.html", "resume/index.html", "services/index.html")),
+        "resume/index.html": (f"{SITE}/resume/", "ProfilePage", ("index.html", "projects/index.html", "services/index.html")),
+        "services/3d-scroll-websites/index.html": (f"{SITE}/services/3d-scroll-websites/", "WebPage", ("index.html", "projects/index.html", "services/index.html")),
+    }
+    for rel, (canonical, schema_type, linking_pages) in target_discovered_pages.items():
+        page_path = ROOT / rel
+        parser = pages.get(page_path)
+        if parser is None:
+            errors.append(f"{rel}: Search Console target page not found")
+            continue
+        if "noindex" in parser.metas.get("robots", "").lower():
+            errors.append(f"{rel}: Search Console target page must remain indexable")
+        if parser.canonical_count != 1 or parser.canonical != canonical:
+            errors.append(f"{rel}: expected exactly one self-canonical URL {canonical}")
+        if parser.metas.get("og:url") != canonical:
+            errors.append(f"{rel}: og:url must match canonical {canonical}")
+        nodes = ld_nodes_all(read_file(page_path))
+        page_node = next((node for node in nodes if node.get("@type") == schema_type), None)
+        if not page_node:
+            errors.append(f"{rel}: missing {schema_type} structured data")
+        elif page_node.get("url") != canonical:
+            errors.append(f"{rel}: {schema_type}.url must match canonical {canonical}")
+        for source_rel in linking_pages:
+            source_path = ROOT / source_rel
+            if not source_path.is_file():
+                errors.append(f"{rel}: expected discovery source {source_rel} is missing")
+                continue
+            source = read_file(source_path)
+            target_path = urlparse(canonical).path
+            if f'href="{target_path}"' not in source:
+                errors.append(f"{source_rel}: missing internal link to {target_path}")
+
     # sitemap <-> files
     sm = ROOT / "sitemap.xml"
     if sm.is_file():
