@@ -217,8 +217,8 @@ def check_faq(rel: str, source: str, nodes: dict) -> list:
 
 def check_answer_page(rel: str, source: str) -> list:
     """Pages written for answer engines (the homepage and the audience pages): an FAQ that matches its
-    schema, an author and dates in the page's structured data, speakable selectors that exist, a
-    breadcrumb on inner pages, an id on every heading and links to About and Privacy."""
+    schema, an author and dates in the page's structured data, an optional speakable annotation,
+    a breadcrumb on inner pages, an id on every heading and links to About and Privacy."""
     problems = []
     nodes = ld_nodes(source)
     problems += check_faq(rel, source, nodes)
@@ -245,8 +245,8 @@ def check_answer_page(rel: str, source: str) -> list:
 
 
 def check_home_answers(source: str) -> list:
-    """The homepage's one "last updated" signal. The FAQ, headings and speakable sections are
-    covered by check_answer_page. (HowTo markup was removed: Google retired HowTo rich results.)"""
+    """The homepage's one "last updated" signal. FAQ parity and page structure are checked
+    separately. (HowTo markup was removed: Google retired HowTo rich results.)"""
     problems = check_answer_page("index.html", source)
 
     # One "last updated" date: the visible <time>, WebPage.dateModified and the sitemap's homepage lastmod.
