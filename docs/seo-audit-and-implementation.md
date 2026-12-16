@@ -7,7 +7,7 @@ Hosting: static HTML/CSS/vanilla JavaScript deployed from the repository root on
 
 The site already has useful SEO foundations: unique titles and descriptions, canonical URLs, Open Graph/Twitter metadata, Person/WebSite JSON-LD on the homepage, CreativeWork JSON-LD on project pages, crawlable case studies, robots.txt, sitemap.xml, a custom 404 page, and an offline site-check script.
 
-This branch expands the homepage's search positioning to include software development and web application architecture, activates the previously commented Netlify security headers, defines explicit cache policies, and records a repeatable optimization plan.
+The existing implementation already includes page metadata, canonicals, structured data, crawl controls and performance-oriented delivery headers. This branch tightens the offline SEO checks so they enforce content/schema consistency without imposing unsupported FAQ word-count targets or treating Speakable as a universal Google Search requirement.
 
 This is a repository audit, not a claim that Google rankings or Core Web Vitals have been measured. Run Lighthouse/PageSpeed Insights and Google Search Console after deployment.
 
