@@ -269,6 +269,18 @@ SAGE re-scanned five inner pages on the deploy preview: profile 65, articles 58,
 - A sitemap is a discovery hint, not an indexing guarantee. Keep only canonical, indexable, successful URLs in it, and update `lastmod` only for meaningful page changes. Verify deployed response codes and canonical destinations after publishing.
 - Treat Core Web Vitals as real-user experience metrics, not a ranking shortcut. Measure LCP, INP and CLS with PageSpeed Insights / Search Console field data; do not claim a page passes without measurement.
 
+
+### Editorial article structured data
+
+The six engineering article detail pages use Google's documented `Article` structured-data type rather than the more specific Schema.org `TechArticle` subtype. Each article node includes a concise headline, representative social image, canonical page URL, publication and modification dates, and a named Person author with a profile URL. The site checker validates these fields so later edits do not silently remove the article identity signals.
+
+Google's Article documentation lists `Article`, `NewsArticle` and `BlogPosting` as the supported types and recommends author identity, headline, image and date properties where applicable. This markup helps Google understand the article; it does not guarantee a rich result or ranking improvement.
+
+### Avoid arbitrary content-length rules
+
+The site checker no longer rejects meta descriptions based on a fixed character count or answer paragraphs based on a fixed word count. Google does not prescribe universal character or answer-length thresholds. Titles and descriptions should be concise, distinctive, accurate and useful; snippets can vary by query and device. Answer paragraphs should answer the visible question completely without padding or cutting useful context.
+
+
 ### Official Google references
 
 - [Google Search Essentials](https://developers.google.com/search/docs/essentials)
