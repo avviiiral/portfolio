@@ -652,15 +652,12 @@ def main() -> int:
         if len(dates) != 1 or not modified or not lastmod:
             errors.append(f"{rel}: visible 'Last updated', dateModified and sitemap lastmod must all be set and equal (found {sorted(dates)})")
 
-    # Answer-first sections: the paragraph under a question heading answers it in 40-60 words, the
-    # length answer engines quote, and the heading before it is phrased as the question.
+    # Answer-first sections: require question-shaped headings and a directly following
+    # answer paragraph, but do not impose an unsupported word-count target.
     for page_path in pages:
         page_source = read_file(page_path)
         rel = page_path.relative_to(ROOT).as_posix()
         for _, heading, answer in re.findall(ANSWER_LEAD, page_source, re.S):
-            words = len(visible_text(answer).split())
-            if not 40 <= words <= 60:
-                errors.append(f"{rel}: answer under '{visible_text(heading)}' has {words} words; keep it to 40-60")
             if not visible_text(heading).endswith("?"):
                 errors.append(f"{rel}: heading '{visible_text(heading)}' before an answer-lead should be a question")
         if page_source.count("answer-lead") != len(re.findall(ANSWER_LEAD, page_source, re.S)) + page_source.count('".answer-lead"'):
