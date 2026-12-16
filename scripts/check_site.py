@@ -210,17 +210,15 @@ def check_faq(rel: str, source: str, nodes: dict) -> list:
         problems.append(f"{rel}: missing the visible FAQ (#faq .home-faq-item / .page-faq-item)")
     elif schema_faq != visible_faq:
         problems.append(f"{rel}: FAQPage structured data does not match the visible FAQ questions and answers")
-    for question, answer in visible_faq:
-        words = len(answer.split())
-        if not 40 <= words <= 60:
-            problems.append(f"{rel}: FAQ answer to '{question}' has {words} words; keep answers about 40-60 words for answer engines")
+    # Google does not prescribe a fixed FAQ answer length. Keep schema aligned
+    # with visible content; avoid arbitrary word-count targets.
     return problems
 
 
 def check_answer_page(rel: str, source: str) -> list:
     """Pages written for answer engines (the homepage and the audience pages): an FAQ that matches its
-    schema, an author and dates in the page's structured data, speakable selectors that exist, a
-    breadcrumb on inner pages, an id on every heading and links to About and Privacy."""
+    schema, an author and dates in the page's structured data, an optional speakable annotation,
+    a breadcrumb on inner pages, an id on every heading and links to About and Privacy."""
     problems = []
     nodes = ld_nodes(source)
     problems += check_faq(rel, source, nodes)
@@ -236,12 +234,8 @@ def check_answer_page(rel: str, source: str) -> list:
             problems.append(f"{rel}: footer is missing the About link")
     if not page.get("datePublished") or not page.get("dateModified"):
         problems.append(f"{rel}: page structured data needs datePublished and dateModified")
-    for selector in (page.get("speakable") or {}).get("cssSelector", []):
-        found = f'id="{selector[1:]}"' in source if selector.startswith("#") else re.search(rf'class="[^"]*\b{re.escape(selector[1:])}\b', source)
-        if not found:
-            problems.append(f"{rel}: speakable selector {selector} matches nothing on the page")
-    if not page.get("speakable"):
-        problems.append(f"{rel}: page structured data is missing its speakable sections")
+    # Speakable is an optional, limited-availability feature, not a general
+    # requirement for indexability or eligibility in Google Search.
     for tag, attrs in re.findall(r"<(h[1-6])\b([^>]*)>", source):
         if 'id="' not in attrs:
             problems.append(f"{rel}: <{tag}> without an id (every heading needs one for deep links)")
@@ -251,8 +245,8 @@ def check_answer_page(rel: str, source: str) -> list:
 
 
 def check_home_answers(source: str) -> list:
-    """The homepage's one "last updated" signal. The FAQ, headings and speakable sections are
-    covered by check_answer_page. (HowTo markup was removed: Google retired HowTo rich results.)"""
+    """The homepage's one "last updated" signal. FAQ parity and page structure are checked
+    separately. (HowTo markup was removed: Google retired HowTo rich results.)"""
     problems = check_answer_page("index.html", source)
 
     # One "last updated" date: the visible <time>, WebPage.dateModified and the sitemap's homepage lastmod.
@@ -616,6 +610,33 @@ def main() -> int:
         else:
             errors.append(f"{rel}: page not found")
 
+    # Article detail pages use a Google-supported Article vocabulary type.
+    # Keep author, headline, image and publication dates present and regression-tested.
+    article_pages = (
+        "articles/multi-camera-monitoring.html",
+        "articles/auditable-portfolio-calculations.html",
+        "articles/django-rest-framework-family-scoped-access.html",
+        "articles/duplicate-safe-data-imports.html",
+        "articles/power-bi-indian-digit-grouping-and-summed-prices.html",
+        "articles/power-bi-project-cost-india.html",
+    )
+    for rel in article_pages:
+        article_path = ROOT / rel
+        if not article_path.is_file():
+            errors.append(f"{rel}: article detail page not found")
+            continue
+        article = next((node for node in ld_nodes_all(read_file(article_path))
+                        if node.get("@type") in ("Article", "NewsArticle", "BlogPosting")), None)
+        if not article:
+            errors.append(f"{rel}: missing Google-supported Article structured data type")
+            continue
+        for field in ("headline", "image", "datePublished", "dateModified", "mainEntityOfPage"):
+            if not article.get(field):
+                errors.append(f"{rel}: Article structured data is missing {field}")
+        author = article.get("author") or {}
+        if author.get("@type") != "Person" or not author.get("name") or not author.get("url"):
+            errors.append(f"{rel}: Article author needs Person, name and url")
+
     # One "last updated" signal per page: the visible <time>, the structured data's dateModified and
     # the sitemap's lastmod must agree, so answer engines are never told two different dates.
     sitemap_dates = dict(re.findall(r"<loc>([^<]+)</loc><lastmod>([\d-]+)</lastmod>", read_file(ROOT / "sitemap.xml"))) if (ROOT / "sitemap.xml").is_file() else {}
@@ -631,15 +652,12 @@ def main() -> int:
         if len(dates) != 1 or not modified or not lastmod:
             errors.append(f"{rel}: visible 'Last updated', dateModified and sitemap lastmod must all be set and equal (found {sorted(dates)})")
 
-    # Answer-first sections: the paragraph under a question heading answers it in 40-60 words, the
-    # length answer engines quote, and the heading before it is phrased as the question.
+    # Answer-first sections: require question-shaped headings and a directly following
+    # answer paragraph, but do not impose an unsupported word-count target.
     for page_path in pages:
         page_source = read_file(page_path)
         rel = page_path.relative_to(ROOT).as_posix()
         for _, heading, answer in re.findall(ANSWER_LEAD, page_source, re.S):
-            words = len(visible_text(answer).split())
-            if not 40 <= words <= 60:
-                errors.append(f"{rel}: answer under '{visible_text(heading)}' has {words} words; keep it to 40-60")
             if not visible_text(heading).endswith("?"):
                 errors.append(f"{rel}: heading '{visible_text(heading)}' before an answer-lead should be a question")
         if page_source.count("answer-lead") != len(re.findall(ANSWER_LEAD, page_source, re.S)) + page_source.count('".answer-lead"'):

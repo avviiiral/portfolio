@@ -7,7 +7,7 @@ Hosting: static HTML/CSS/vanilla JavaScript deployed from the repository root on
 
 The site already has useful SEO foundations: unique titles and descriptions, canonical URLs, Open Graph/Twitter metadata, Person/WebSite JSON-LD on the homepage, CreativeWork JSON-LD on project pages, crawlable case studies, robots.txt, sitemap.xml, a custom 404 page, and an offline site-check script.
 
-This branch expands the homepage's search positioning to include software development and web application architecture, activates the previously commented Netlify security headers, defines explicit cache policies, and records a repeatable optimization plan.
+The existing implementation already includes page metadata, canonicals, structured data, crawl controls and performance-oriented delivery headers. This branch tightens the offline SEO checks so they enforce content/schema consistency without imposing unsupported FAQ word-count targets or treating Speakable as a universal Google Search requirement.
 
 This is a repository audit, not a claim that Google rankings or Core Web Vitals have been measured. Run Lighthouse/PageSpeed Insights and Google Search Console after deployment.
 
@@ -257,3 +257,37 @@ SAGE re-scanned five inner pages on the deploy preview: profile 65, articles 58,
 - **Hero images without `loading="lazy"`**: the light drawing of each hero plate is above the fold and is the likely largest paint, so it stays eager. Only the profile page's below-the-fold toolkit drawing was changed.
 - **Reading ease**: new copy uses short, plain sentences (estimated reading ease rose on every page), but names such as Django, PostgreSQL and TensorFlow keep technical pages below a voice-assistant score.
 - **Keyword density ("data" at 3.4% on the profile)**: the new text dilutes it naturally; no words were added only to change the ratio.
+
+
+## Google Search policy guardrails (December 2026 review)
+
+- Write for people first. Use the terms a prospective client or recruiter would naturally use only where they accurately describe the page and the work. Do not create near-duplicate landing pages, repeat keyword variants, or add text solely to manipulate rankings.
+- Keep structured data accurate, visible-content-aligned and relevant to the page. Valid JSON-LD does not guarantee a rich result, indexing or ranking. Do not add unsupported review, rating, employment, credential or performance claims.
+- FAQ markup may remain useful as a machine-readable description when it accurately represents visible FAQs, but Google limits FAQ rich-result display primarily to well-known, authoritative government- and health-focused sites. Do not forecast FAQ rich snippets for this personal portfolio.
+- Speakable markup is an optional feature with limited availability, not a general SEO requirement. Its presence is not a substitute for crawlable text, clear page structure or useful content.
+- Google does not prescribe a 40–60-word FAQ answer length. Keep answers as concise or detailed as the reader needs; validate that structured answers match the visible page rather than enforcing arbitrary word counts.
+- A sitemap is a discovery hint, not an indexing guarantee. Keep only canonical, indexable, successful URLs in it, and update `lastmod` only for meaningful page changes. Verify deployed response codes and canonical destinations after publishing.
+- Treat Core Web Vitals as real-user experience metrics, not a ranking shortcut. Measure LCP, INP and CLS with PageSpeed Insights / Search Console field data; do not claim a page passes without measurement.
+
+
+### Editorial article structured data
+
+The six engineering article detail pages use Google's documented `Article` structured-data type rather than the more specific Schema.org `TechArticle` subtype. Each article node includes a concise headline, representative social image, canonical page URL, publication and modification dates, and a named Person author with a profile URL. The site checker validates these fields so later edits do not silently remove the article identity signals.
+
+Google's Article documentation lists `Article`, `NewsArticle` and `BlogPosting` as the supported types and recommends author identity, headline, image and date properties where applicable. This markup helps Google understand the article; it does not guarantee a rich result or ranking improvement.
+
+### Avoid arbitrary content-length rules
+
+The site checker no longer rejects meta descriptions based on a fixed character count or answer paragraphs based on a fixed word count. Google does not prescribe universal character or answer-length thresholds. Titles and descriptions should be concise, distinctive, accurate and useful; snippets can vary by query and device. Answer paragraphs should answer the visible question completely without padding or cutting useful context.
+
+
+### Official Google references
+
+- [Google Search Essentials](https://developers.google.com/search/docs/essentials)
+- [Spam policies for Google Web Search](https://developers.google.com/search/docs/essentials/spam-policies)
+- [Influencing title links in Search](https://developers.google.com/search/docs/appearance/title-link)
+- [How to write meta descriptions](https://developers.google.com/search/docs/appearance/snippet)
+- [Structured data policies](https://developers.google.com/search/docs/appearance/structured-data/sd-policies)
+- [FAQ structured data](https://developers.google.com/search/docs/appearance/structured-data/faqpage)
+- [Speakable structured data](https://developers.google.com/search/docs/appearance/structured-data/speakable)
+- [Core Web Vitals](https://developers.google.com/search/docs/appearance/core-web-vitals)
