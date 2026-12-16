@@ -670,6 +670,7 @@ def main() -> int:
         ("/articles/power-bi-indian-digit-grouping-and-summed-prices.html", "/articles/power-bi-indian-digit-grouping-and-summed-prices", "301"),
         ("/articles/power-bi-project-cost-india.html", "/articles/power-bi-project-cost-india", "301"),
         ("/services/factory-camera-counting/index.html", "/services/factory-camera-counting/", "301"),
+        ("/services/3d-scroll-websites/index.html", "/services/3d-scroll-websites/", "301"),
     }
     if not redirects_file.is_file():
         errors.append("_redirects not found")
