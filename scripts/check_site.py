@@ -571,9 +571,11 @@ def main() -> int:
     # structured-data identity, sitemap membership and discovery links as regressions.
     target_discovered_pages = {
         "projects/index.html": (f"{SITE}/projects/", "CollectionPage", ("index.html", "services/index.html")),
-        "projects/ai-data-analyst-agent.html": (f"{SITE}/projects/ai-data-analyst-agent", "Article", ("index.html", "projects/index.html", "resume/index.html", "services/index.html")),
-        "projects/bgliin-ai.html": (f"{SITE}/projects/bgliin-ai", "Article", ("index.html", "projects/index.html", "resume/index.html", "services/index.html")),
-        "projects/personal-wealth-monitoring.html": (f"{SITE}/projects/personal-wealth-monitoring", "Article", ("index.html", "projects/index.html", "resume/index.html", "services/index.html")),
+        # Project case studies publish schema.org TechArticle nodes.
+        # Validate their actual, more-specific type instead of requiring generic Article.
+        "projects/ai-data-analyst-agent.html": (f"{SITE}/projects/ai-data-analyst-agent", "TechArticle", ("index.html", "projects/index.html", "resume/index.html", "services/index.html")),
+        "projects/bgliin-ai.html": (f"{SITE}/projects/bgliin-ai", "TechArticle", ("index.html", "projects/index.html", "resume/index.html", "services/index.html")),
+        "projects/personal-wealth-monitoring.html": (f"{SITE}/projects/personal-wealth-monitoring", "TechArticle", ("index.html", "projects/index.html", "resume/index.html", "services/index.html")),
         "resume/index.html": (f"{SITE}/resume/", "ProfilePage", ("index.html", "projects/index.html", "services/index.html")),
         "services/3d-scroll-websites/index.html": (f"{SITE}/services/3d-scroll-websites/", "WebPage", ("index.html", "projects/index.html", "services/index.html")),
     }
