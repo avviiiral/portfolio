@@ -494,8 +494,8 @@ def main() -> int:
             indexable.append(p)
             if pg.canonical_count != 1:
                 errors.append(f"{rel}: expected exactly one canonical link, found {pg.canonical_count}")
-            elif pg.canonical.rstrip("/") != url_for(p).rstrip("/"):
-                errors.append(f"{rel}: canonical {pg.canonical} does not match {url_for(p)}")
+            elif pg.canonical != url_for(p):
+                errors.append(f"{rel}: canonical {pg.canonical} does not exactly match {url_for(p)}")
         errors += [f"{rel}: {m}" for m in pg.problems]
         if pg.stack:
             errors.append(f"{rel}: unclosed tags: {[t for t, _ in pg.stack]}")
@@ -523,6 +523,49 @@ def main() -> int:
                 tid = ids_by_page.get(target)
                 if tid is not None and frag not in tid:
                     errors.append(f"{rel}: link {href} -> missing #{frag} in {target.relative_to(ROOT)}")
+
+    # The two articles reported in Search Console must have one exact, self-referential
+    # canonical across HTML, Open Graph, Article JSON-LD, sitemap and internal links.
+    target_articles = {
+        "articles/multi-camera-monitoring.html": f"{SITE}/articles/multi-camera-monitoring",
+        "articles/auditable-portfolio-calculations.html": f"{SITE}/articles/auditable-portfolio-calculations",
+    }
+    for rel, canonical in target_articles.items():
+        article_path = ROOT / rel
+        parser = pages.get(article_path)
+        if parser is None:
+            errors.append(f"{rel}: target article page not found")
+            continue
+        if parser.canonical_count != 1 or parser.canonical != canonical:
+            errors.append(f"{rel}: expected one self-canonical URL {canonical}")
+        if parser.metas.get("og:url") != canonical:
+            errors.append(f"{rel}: og:url must match canonical {canonical}")
+        article_node = next((node for node in ld_nodes_all(read_file(article_path))
+                             if node.get("@type") in ("Article", "NewsArticle", "BlogPosting")), None)
+        if not article_node:
+            errors.append(f"{rel}: missing Article structured data")
+        else:
+            if article_node.get("url") != canonical or article_node.get("mainEntityOfPage") != canonical:
+                errors.append(f"{rel}: Article url and mainEntityOfPage must match canonical {canonical}")
+        if "noindex" in parser.metas.get("robots", "").lower():
+            errors.append(f"{rel}: target article must remain indexable")
+    article_index = ROOT / "articles" / "index.html"
+    if article_index.is_file():
+        index_source = read_file(article_index)
+        for canonical in target_articles.values():
+            path = urlparse(canonical).path
+            if f'href="{path}"' not in index_source:
+                errors.append(f"articles/index.html: missing canonical internal link {path}")
+    redirect_path = ROOT / "_redirects"
+    redirect_text = read_file(redirect_path) if redirect_path.is_file() else ""
+    for rel, canonical in target_articles.items():
+        legacy = "/" + rel
+        target = urlparse(canonical).path
+        if not re.search(r"^" + re.escape(legacy) + r"\s+" + re.escape(target) + r"\s+301$", redirect_text, re.M):
+            errors.append(f"_redirects: missing permanent redirect {legacy} -> {target}")
+    netlify_text = read_file(ROOT / "netlify.toml") if (ROOT / "netlify.toml").is_file() else ""
+    if not re.search(r"(?m)^\[build\.processing\.html\]\s*\n\s*pretty_urls\s*=\s*true\s*$", netlify_text):
+        errors.append("netlify.toml: explicitly enable pretty_urls=true to consolidate .html aliases")
 
     # sitemap <-> files
     sm = ROOT / "sitemap.xml"
