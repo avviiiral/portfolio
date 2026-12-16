@@ -13,10 +13,10 @@ const CATEGORIES = {
   fix: { label: "Fix or feature for an existing app", min: null, max: 25000, type: "Bug fix or feature improvement" },
   website: { label: "Business website", min: 10000, max: 25000, type: "Website or web application" },
   dashboard: { label: "Power BI dashboard", min: 10000, max: 50000, type: "Data analytics or Power BI" },
-  cv: { label: "Computer vision proof of concept", min: 25000, max: 50000, type: "AI, data or automation" },
+  cv: { label: "Computer vision proof of concept", min: 25000, max: 50000, type: "Computer vision or production monitoring" },
   "3d": { label: "3D or scroll-led page", min: 25000, max: 50000, type: "3D or interactive web experience" },
   app: { label: "Full-stack web application", min: 50000, max: null, type: "Website or web application" },
-  multicam: { label: "Multi-camera monitoring system", min: 50000, max: null, type: "AI, data or automation" },
+  multicam: { label: "Multi-camera monitoring system", min: 50000, max: null, type: "Computer vision or production monitoring" },
   unsure: { label: "Not sure yet", min: null, max: null, type: "Other / not sure yet" }
 };
 // shortcut: fixed reference rate (checked 10 December 2026), not live; update it every few months or drop the US dollar option.

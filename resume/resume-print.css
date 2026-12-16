@@ -40,7 +40,7 @@ body {
 }
 .resume h3 { margin: 14px 0 2px; font-size: .98rem; }
 .resume-meta { margin: 0 0 4px; color: var(--muted); font-size: .86rem; }
-.resume p, .resume li { margin: 0 0 4px; }
+.resume p, .resume li { margin: 0 0 4px; overflow-wrap: break-word; }
 .resume ul { margin: 4px 0 0; padding-left: 1.1em; }
 .resume-skills p { margin-bottom: 3px; }
 @media (max-width: 640px) {

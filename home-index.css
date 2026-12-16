@@ -34,6 +34,34 @@
   display: block;
   margin: 18px 0 0;
 }
+.hero-statement {
+  max-width: 600px;
+  margin: 0 0 12px;
+  color: var(--ink);
+  font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -.02em;
+}
+/* Two audiences, two labelled button pairs: clients on the left, recruiters on the right. */
+.hero-paths {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  gap: 18px 36px;
+  margin-bottom: 26px;
+}
+.hero-path .hero-btns { display: grid; margin-bottom: 0; }
+.hero-path-label {
+  margin: 0 0 8px;
+  color: var(--accent-strong);
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+@media (max-width: 900px) {
+  .hero-paths { grid-template-columns: minmax(0, 1fr); }
+}
 .home-section-heading .home-section-lead { margin-top: 14px; }
 .home-section-heading-row {
   display: flex;

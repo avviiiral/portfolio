@@ -63,7 +63,7 @@ Best-fit requests include:
 - Prototyping a defined ML or computer-vision workflow.
 - Detecting or counting objects from image/video sources.
 - Automating repeatable data or business processes.
-- Making AI-generated explanations reviewable against deterministic calculations.
+- Profiling a dataset and answering grouped questions with reproducible Pandas calculations.
 
 ### 3D scroll-led websites
 
@@ -129,7 +129,7 @@ Evidence boundary: this is a software project case study, not an audited financi
 Page: https://aviral-goyal.netlify.app/projects/ai-data-analyst-agent  
 Repository: https://github.com/avviiiral/AI-Data-Analyst-Agent_v1
 
-A Python and Streamlit workflow supports interactive dataset exploration. The described stages are dataset input, inspection and quality checks, Python calculations, optional AI explanation and user review.
+A Python and Streamlit workflow supports interactive dataset exploration. It profiles the file (missing values, duplicates, statistics, correlations), flags IQR outliers and answers simple typed questions by matching keywords and column names with RapidFuzz, then running a Pandas group-by. No language model is used; summaries are filled in from fixed templates.
 
 The page highlights reproducibility, inspection before interpretation, traceable inputs and a separation between deterministic calculations and generated narrative. It also notes data-protection considerations when external AI services are involved.
 

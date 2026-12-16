@@ -364,7 +364,7 @@ pre {
    "image": "https://aviral-goyal.netlify.app/assets/social/visioncount.jpg",
    "inLanguage": "en-IN",
    "datePublished": "2026-12-10",
-   "dateModified": "2026-12-10",
+   "dateModified": "2026-12-12",
    "author": {
     "@type": "Person",
     "@id": "https://aviral-goyal.netlify.app/#person",
@@ -440,7 +440,7 @@ try {
 <div class="eyebrow">Selected work / Computer vision</div>
 <h1 id="visioncount-one-model-per-camera">VisionCount Multi-Model: one YOLOv8 model per camera</h1>
 <p class="lead">An open-source Python application that watches up to ten RTSP cameras, runs a separate YOLOv8 model for each one, logs counts to CSV every minute and charts them in Streamlit. It is a configurable starting point for sites where each camera sees a different scene.</p>
-<p class="byline">By <a href="/#about">Aviral Goyal</a> · Published <time datetime="2026-12-10">10 December 2026</time> · Last updated <time datetime="2026-12-10">10 December 2026</time></p>
+<p class="byline">By <a href="/#about">Aviral Goyal</a> · Published <time datetime="2026-12-10">10 December 2026</time> · Last updated <time datetime="2026-12-12">12 December 2026</time></p>
 <div class="chips"><span>Python</span><span>YOLOv8</span><span>OpenCV</span><span>Streamlit</span><span>Pandas</span><span>Plotly</span><span>RTSP</span></div>
 <figure class="page-figure page-figure--wide" data-page-scene="visioncount" data-scene-mode="static">
   <figcaption class="page-figure-caption">
@@ -469,6 +469,19 @@ try {
 <li>Each camera loads its own YOLOv8 weights on its first frame, with one lock per camera so two threads never load the same model.</li>
 </ul>
 </aside>
+<div class="compare-table-wrap">
+<table class="compare-table">
+<caption>Project facts, from the public repository. “Not measured” means no figure exists yet.</caption>
+<tbody>
+<tr><th scope="row">Type</th><td>Open-source multi-camera counting app</td></tr>
+<tr><th scope="row">My role</th><td>Sole developer: every commit in the repository (March to December 2026)</td></tr>
+<tr><th scope="row">Testing and validation</th><td>No automated tests in the repository; see the <a href="#model-card">model card</a> for what has and has not been measured</td></tr>
+<tr><th scope="row">Verified outcomes</th><td>Not measured. No count accuracy or frame rate is published.</td></tr>
+<tr><th scope="row">Demo</th><td>None public: it needs RTSP cameras on your network</td></tr>
+<tr><th scope="row">Code</th><td><a href="https://github.com/avviiiral/visioncount-multi-model" target="_blank" rel="noopener noreferrer">github.com/avviiiral/visioncount-multi-model</a></td></tr>
+</tbody>
+</table>
+</div>
 <h2 id="what-is-visioncount">What is VisionCount Multi-Model?</h2>
 <p class="answer-lead">VisionCount is a Streamlit application for counting objects across several IP cameras when each camera needs its own detector, for example a gate, a conveyor and a packing table. Every camera gets its own YOLOv8 weights, class filter and confidence threshold, and every count is logged to CSV for hourly, daily and monthly charts.</p>
 

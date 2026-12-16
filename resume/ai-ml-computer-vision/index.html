@@ -66,20 +66,30 @@
     <li>Line-crossing counter per camera: a part counts only after moving more than 12 pixels across the line, followed by a 20-frame cooldown; known limits are documented in the case study.</li>
     <li>Django REST Framework API with session authentication and live MJPEG view; Angular dashboard with station, day and monthly history.</li>
     <li>Case study: aviral-goyal.netlify.app/projects/bgliin-ai</li>
+    <li>Code: github.com/avviiiral/bgliin.ai</li>
   </ul>
   <h3 id="visioncount">VisionCount Multi-Model — YOLOv8, OpenCV, Streamlit, Pandas</h3>
   <ul>
     <li>A separate YOLOv8 model per RTSP camera, loaded lazily through a registry with double-checked locking, with per-camera class filter and confidence threshold.</li>
     <li>Counts logged to CSV every 60 seconds and charted by hour, day and month in Streamlit and Plotly.</li>
     <li>Case study: aviral-goyal.netlify.app/projects/visioncount-multi-model</li>
+    <li>Code: github.com/avviiiral/visioncount-multi-model</li>
   </ul>
   <h3 id="ai-data-analyst">AI Data Analyst Agent — Python, Pandas, Streamlit</h3>
   <ul>
-    <li>Interactive dataset inspection with reproducible calculations and optional AI-written explanations.</li>
+    <li>Streamlit app that profiles an uploaded CSV or Excel file, flags IQR outliers and answers typed questions such as “average sales by region” by matching keywords and column names (RapidFuzz), then running a Pandas group-by.</li>
+    <li>Case study: aviral-goyal.netlify.app/projects/ai-data-analyst-agent</li>
+    <li>Code: github.com/avviiiral/AI-Data-Analyst-Agent_v1</li>
   </ul>
   <h3 id="practice">Machine learning practice projects (GitHub)</h3>
   <ul>
     <li>Plant disease prediction with a CNN, MNIST digit classification with a neural network, machine learning stock forecasting, and classification and regression exercises.</li>
+    <li>Code: github.com/avviiiral</li>
+  </ul>
+
+  <h2 id="writing">Engineering notes</h2>
+  <ul>
+    <li>How to design a multi-camera YOLOv8 monitoring pipeline: aviral-goyal.netlify.app/articles/multi-camera-monitoring</li>
   </ul>
 
   <h2 id="education">Education</h2>

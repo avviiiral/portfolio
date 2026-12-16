@@ -8,7 +8,14 @@ The site uses the existing Google Tag Manager web container `GTM-TT9Q7MHF`. Its 
 
 1. In Google Tag Manager, open the `GTM-TT9Q7MHF` container and create or select the GA4 Google tag.
 2. Set that tag's Measurement ID (format: `G-XXXXXXXXXX`) and use an **All Pages** trigger. The Measurement ID belongs in the GTM workspace; do not add a second Google snippet to the website.
-3. To collect the portfolio's existing custom events, create GA4 Event tags and Custom Event triggers for `contact_cta_click` and `outbound_contact_or_project_click`. The 3D plates, case-study enquiry bar and contact form add five more (parameters contain no personal data):
+3. To collect the portfolio's custom events, create GA4 Event tags and Custom Event triggers for each event below. (The `contact_cta_click` and `outbound_contact_or_project_click` events named in earlier versions of this guide are no longer sent; remove their triggers if they exist.) Parameters contain no personal data.
+
+   Contact and proof clicks, sent by `assets/js/contact-links.js` on every page that loads it (one listener; `placement` is `page`, `footer` or `floating`):
+   - `email_click`, `whatsapp_click`, `linkedin_click`, `github_click` (`placement`).
+   - `resume_download`: a click on any PDF on the site (`placement`, `file`, for example `Aviral_Goyal_Full_Stack_Python_Resume.pdf`).
+   - `generate_lead`: the thank-you page after a Netlify Forms submission (`form` = `contact`). Mark it as a **key event** in GA4 (Admin → Events). The printable resume pages do not load the script, so clicks there are not counted.
+
+   The homepage sends `audience_path_click` (`path` = `/contact/`, `/services/` or `/resume/`) for the hero and audience-path links. The 3D plates, case-study enquiry bar and contact form add these:
    - `plate_interaction`: the first time a visitor picks a station on a page's 3D plate (`plate`, `interaction` = `key` or `model`, `mode` = `webgl` or `static`).
    - `plate_cta_click`: the plate's "Get a 3D experience for your product" link (`plate`).
    - `enquiry_bar_click`: the sticky "Discuss a similar project" bar on a case study (`topic`). Compared with `enquiry_context`, it shows how many contact-page visits came from the bar rather than the page's closing link.
@@ -31,6 +38,16 @@ The `_headers` policy permits:
 - `frame-src`: `https://www.googletagmanager.com`
 
 The policy does not add `unsafe-eval`, a blanket `*` source permission, or advertising domains. If you later add Google Ads or other GTM tags, extend the relevant CSP directives only for the hosts those tags actually require. Netlify RUM is production-only; validate its requests on the live deployment, not only on a local preview.
+
+### Page visits that need no custom event
+
+Case-study views, service-page visits and recruiter-profile visits are ordinary GA4 `page_view` events. Build them in GA4 (Explore → Free form, or Admin → Audiences) from `page_path`, rather than adding events that would double-count:
+
+| Question | GA4 condition |
+|---|---|
+| Case-study views | `page_path` starts with `/projects/` and is not `/projects/` |
+| Service page visits | `page_path` starts with `/services/` |
+| Recruiter profile visits | `page_path` starts with `/resume/` |
 
 ## 2. Configure Google Search Console
 

@@ -5,6 +5,8 @@
  * button on phones (not on pages that already have a sticky enquiry bar or the contact form),
  * and, on the thank-you page, a booking link when BOOKING_URL is set. WhatsApp messages are
  * prefilled with the page's context. Without JavaScript the footers still link to /contact/.
+ * It also sends the site's contact and proof analytics events (email, WhatsApp, LinkedIn, GitHub,
+ * resume PDF) and the thank-you page's lead event; see docs/portfolio-analytics-and-leads.md.
  */
 const CONTACT = {
   email: "aviralgoyal739@gmail.com",
@@ -49,9 +51,32 @@ function link(href, text, external) {
   return anchor;
 }
 
-function trackWhatsApp(placement) {
-  if (typeof window.gtag === "function") window.gtag("event", "whatsapp_click", { event_category: "contact", placement });
+// One click listener for every page: which way did the visitor choose to get in touch or check the work?
+// Parameters name the link type and where it sits, never anything the visitor typed.
+const CLICK_EVENTS = [
+  [(link) => link.protocol === "mailto:", "email_click"],
+  [(link) => link.hostname === "wa.me", "whatsapp_click"],
+  [(link) => /(^|\.)linkedin\.com$/.test(link.hostname), "linkedin_click"],
+  [(link) => link.hostname === "github.com", "github_click"],
+  [(link) => link.origin === window.location.origin && link.pathname.endsWith(".pdf"), "resume_download"]
+];
+
+function track(name, parameters) {
+  if (typeof window.gtag === "function") window.gtag("event", name, { event_category: "contact", ...parameters });
 }
+
+document.addEventListener("click", (event) => {
+  // An <a> exposes protocol, hostname, origin and pathname itself, so no URL parsing is needed.
+  const anchor = event.target.closest?.("a[href]");
+  if (!anchor) return;
+  const match = CLICK_EVENTS.find(([test]) => test(anchor));
+  if (!match) return;
+  const placement = anchor.classList.contains("whatsapp-fab") ? "floating" : anchor.closest(".site-contact") ? "footer" : "page";
+  track(match[1], match[1] === "resume_download" ? { placement, file: anchor.pathname.split("/").pop() } : { placement });
+});
+
+// The contact form redirects here after Netlify accepts a submission: count it once as a lead.
+if (/^\/thank-you(\.html)?$/.test(path)) track("generate_lead", { form: "contact" });
 
 function render() {
   const footer = document.querySelector(".audience-footer-inner, .home-footer-inner, main > footer, .site-footer");
@@ -60,7 +85,6 @@ function render() {
     line.className = "site-contact";
     const whatsapp = link(whatsappUrl, "WhatsApp", true);
     whatsapp.setAttribute("aria-label", "WhatsApp (opens in a new tab)");
-    whatsapp.addEventListener("click", () => trackWhatsApp("footer"));
     line.append(link(`mailto:${CONTACT.email}`, CONTACT.email), link(`tel:+${CONTACT.whatsapp}`, CONTACT.phone), whatsapp);
     footer.append(line);
   }
@@ -71,7 +95,6 @@ function render() {
     fab.className = "whatsapp-fab";
     fab.setAttribute("aria-label", "Message Aviral on WhatsApp (opens in a new tab)");
     fab.innerHTML = `${WHATSAPP_ICON}<span>WhatsApp</span>`;
-    fab.addEventListener("click", () => trackWhatsApp("floating"));
     document.body.append(fab);
   }
 
