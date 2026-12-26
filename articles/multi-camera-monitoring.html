@@ -23,7 +23,7 @@
 <link rel="canonical" href="https://aviral-goyal.netlify.app/articles/multi-camera-monitoring">
 <meta property="og:type" content="article">
 <meta property="article:published_time" content="2026-10-13">
-<meta property="article:modified_time" content="2026-12-10"><meta property="og:title" content="How to Design a Multi-Camera YOLOv8 Monitoring Pipeline | Aviral Goyal"><meta property="og:description" content="Field notes on splitting RTSP capture, YOLOv8 inference and MJPEG streaming, plus frame queues, line-crossing counts and the metrics worth logging first."><meta property="og:url" content="https://aviral-goyal.netlify.app/articles/multi-camera-monitoring">
+<meta property="article:modified_time" content="2026-12-25"><meta property="og:title" content="How to Design a Multi-Camera YOLOv8 Monitoring Pipeline | Aviral Goyal"><meta property="og:description" content="Field notes on splitting RTSP capture, YOLOv8 inference and MJPEG streaming, plus frame queues, line-crossing counts and the metrics worth logging first."><meta property="og:url" content="https://aviral-goyal.netlify.app/articles/multi-camera-monitoring">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="How to Design a Multi-Camera YOLOv8 Monitoring Pipeline | Aviral Goyal">
 <meta name="twitter:description" content="Field notes on splitting RTSP capture, YOLOv8 inference and MJPEG streaming, plus frame queues, line-crossing counts and the metrics worth logging first.">
@@ -187,7 +187,7 @@ h3 {
    "image": "https://aviral-goyal.netlify.app/assets/social/multicam.jpg",
    "inLanguage": "en-IN",
    "datePublished": "2026-10-13",
-   "dateModified": "2026-12-10",
+   "dateModified": "2026-12-25",
    "author": {
     "@type": "Person",
     "@id": "https://aviral-goyal.netlify.app/#person",
@@ -251,7 +251,7 @@ try {
 <div class="eyebrow">Computer vision / Engineering notes</div>
 <h1 id="multi-camera-yolov8-pipeline">How to design a multi-camera YOLOv8 monitoring pipeline</h1>
 <p class="lead">Showing several live camera feeds and running detection on them in one loop makes debugging and capacity planning hard. These notes come from building two counting systems, BGLIIN.AI and VisionCount: separate the workloads first, decide what a count means, then measure under real network conditions.</p>
-<p class="byline">By <a href="/#about">Aviral Goyal</a> · Published <time datetime="2026-10-13">13 October 2026</time> · Last updated <time datetime="2026-12-10">10 December 2026</time></p>
+<p class="byline">By <a href="/#about">Aviral Goyal</a> · Published <time datetime="2026-10-13">13 October 2026</time> · Last updated <time datetime="2026-12-25">25 December 2026</time></p>
 <figure class="page-figure page-figure--wide" data-page-scene="multicam" data-scene-mode="static">
   <figcaption class="page-figure-caption">
     <span class="page-figure-title">Plate 10 — Three workloads, kept apart</span>
@@ -311,6 +311,18 @@ try {
 </table>
 </div>
 
+<h2 id="multiple-streams">How do you run YOLOv8 on multiple streams?</h2>
+<p class="answer-lead">To start, give Ultralytics a text file with a <code>.streams</code> extension and one RTSP URL per line. It reads each source in its own thread, runs the frames as one batch through one model, and by default keeps only the newest frame from each stream.</p>
+<pre><code>from ultralytics import YOLO
+
+# cameras.streams holds one RTSP URL or video path per line
+model = YOLO("yolov8n.pt")
+
+for result in model("cameras.streams", stream=True):
+    print(result.path, len(result.boxes))  # which source, how many detections
+</code></pre>
+<p>This is a minimal starting point, not the code behind BGLIIN.AI or VisionCount. Add counting, logging and reconnect monitoring around it, and test it with your own cameras before relying on it.</p>
+
 <h2 id="network-limits">Which network and browser limits matter?</h2>
 <p>RTSP quality depends on camera settings, the network path, packet loss and reconnect behaviour. Remote access through VPN relays adds latency. Reading RTSP over TCP with open and read timeouts turns a frozen stream into a reconnect you can log. Browsers also limit simultaneous connections, so test the target browser, protocol and number of feeds instead of assuming a single-feed demo scales.</p>
 
@@ -322,6 +334,7 @@ try {
 <ul>
 <li><a href="/projects/bgliin-ai">BGLIIN.AI: ten-camera production counting with one batched YOLOv8 model</a></li>
 <li><a href="/projects/visioncount-multi-model">VisionCount: a separate YOLOv8 model for each RTSP camera</a></li>
+<li><a href="/services/factory-camera-counting/">Factory camera counting and the single-camera pilot</a></li>
 <li><a href="/services/#ai-computer-vision">Computer vision services and typical budgets</a></li>
 </ul>
 <footer><a href="/articles/">All articles</a> · <a href="/contact/?topic=multicam">Discuss a similar system</a> · <a href="/resume/">Recruiter profile</a> · <a href="https://github.com/avviiiral" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/avviiiral" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="/privacy/">Privacy</a> · <a href="/sitemap/">Site map</a></footer>

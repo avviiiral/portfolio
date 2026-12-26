@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<link rel="preload" as="image" href="/profile.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="/profile.webp" imagesrcset="/profile-440.webp 440w, /profile.webp 720w" imagesizes="(max-width: 700px) 240px, 376px" type="image/webp" fetchpriority="high">
+<link rel="modulepreload" href="/assets/js/scene/layer-inspector.js">
 <!-- Google tag (gtm.js) -->
 <script>
   // Load GTM on first interaction or 3 s after load, keeping its ~180 KB off the main thread during first render (TBT/INP); dataLayer queues events until then.
@@ -387,7 +388,7 @@ try { if (localStorage.getItem('theme') === 'dark') document.body.classList.add(
       <div class="hero-visual">
   <div class="hero-portrait-frame">
     <picture>
-      <source srcset="profile.webp" type="image/webp">
+      <source srcset="/profile-440.webp 440w, /profile.webp 720w" sizes="(max-width: 700px) 240px, 376px" type="image/webp">
       <img class="hero-portrait" src="profile.jpg" alt="Aviral Goyal, Full Stack Developer in India" width="380" height="380" fetchpriority="high" decoding="async">
     </picture>
   </div>
